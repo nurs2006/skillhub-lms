@@ -40,9 +40,9 @@ export const teamMembers: TeamMember[] = [
 
 export const defaultStudent: StudentProfile = {
   id: "student-1",
-  name: "Jordan Lee",
-  email: "jordan.lee@email.com",
-  avatar: "JL",
+  name: "Zhigerli Nursulu",
+  email: "student@skillub.com",
+  avatar: "ZH",
   joinedDate: "2025-09-15",
   bio: "Lifelong learner passionate about productivity tools and data skills.",
 };

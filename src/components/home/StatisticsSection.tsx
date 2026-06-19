@@ -3,7 +3,9 @@
 import { Users, BookOpen, GraduationCap, Award } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { PlatformStats } from "@/lib/types";
+import { useLocaleContext } from "@/context/LocaleProvider";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/Motion";
+import { formatNumber } from "@/lib/utils/format-number";
 
 interface StatisticsSectionProps {
   stats: PlatformStats;
@@ -18,6 +20,7 @@ const statConfig = [
 
 export function StatisticsSection({ stats }: StatisticsSectionProps) {
   const t = useTranslations("home");
+  const { locale } = useLocaleContext();
 
   return (
     <section className="py-20">
@@ -31,7 +34,7 @@ export function StatisticsSection({ stats }: StatisticsSectionProps) {
                     <item.icon className="h-6 w-6" />
                   </div>
                   <div className="text-3xl font-bold text-slate-900 dark:text-white">
-                    {stats[item.key].toLocaleString()}
+                    {formatNumber(stats[item.key], locale)}
                     {item.suffix}
                   </div>
                   <div className="mt-1 text-sm text-slate-500 dark:text-slate-400">

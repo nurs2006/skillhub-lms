@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Course } from "@/lib/types";
+import { useLocaleContext } from "@/context/LocaleProvider";
 import { useLocalizedCourse } from "@/lib/i18n/hooks";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -20,6 +21,7 @@ import { Curriculum } from "@/components/courses/Curriculum";
 import { InstructorCard } from "@/components/courses/InstructorCard";
 import { FadeIn } from "@/components/ui/Motion";
 import { useProgress } from "@/context/ProgressContext";
+import { formatNumber } from "@/lib/utils/format-number";
 
 interface CourseDetailClientProps {
   course: Course;
@@ -29,6 +31,7 @@ export function CourseDetailClient({ course: courseProp }: CourseDetailClientPro
   const course = useLocalizedCourse(courseProp);
   const t = useTranslations("courses");
   const tCommon = useTranslations("common");
+  const { locale } = useLocaleContext();
   const { isEnrolled, enrollInCourse, getCourseProgress, mounted } = useProgress();
   const enrolled = mounted && isEnrolled(course.id);
   const progress = mounted ? getCourseProgress(course.id) : 0;
@@ -64,7 +67,7 @@ export function CourseDetailClient({ course: courseProp }: CourseDetailClientPro
               </span>
               <span className="flex items-center gap-1">
                 <Users className="h-4 w-4" />
-                {course.enrolledCount.toLocaleString()} {tCommon("students")}
+                {formatNumber(course.enrolledCount, locale)} {tCommon("students")}
               </span>
               <span className="flex items-center gap-1">
                 <BookOpen className="h-4 w-4" />

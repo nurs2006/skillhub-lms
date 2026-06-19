@@ -15,6 +15,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils/cn";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { LogoutButton } from "@/components/auth/LogoutButton";
 import { useTranslations } from "next-intl";
 
 export function AdminSidebar() {
@@ -117,6 +118,9 @@ export function AdminHeader({ title, description }: { title: string; description
       <div className="flex items-center gap-2">
         <LanguageSwitcher />
         <ThemeToggle />
+        <div className="hidden md:block">
+          <LogoutButton />
+        </div>
       </div>
     </div>
   );

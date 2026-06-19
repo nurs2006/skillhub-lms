@@ -2,9 +2,11 @@
 
 import { useTranslations } from "next-intl";
 import type { Instructor } from "@/lib/types";
+import { useLocaleContext } from "@/context/LocaleProvider";
 import { Avatar } from "@/components/ui/Avatar";
 import { Card } from "@/components/ui/Card";
 import { BookOpen, Users } from "lucide-react";
+import { formatNumber } from "@/lib/utils/format-number";
 
 interface InstructorCardProps {
   instructor: Instructor;
@@ -14,6 +16,7 @@ export function InstructorCard({ instructor }: InstructorCardProps) {
   const t = useTranslations("courses");
   const tCommon = useTranslations("common");
   const tNav = useTranslations("nav");
+  const { locale } = useLocaleContext();
 
   return (
     <Card className="p-6">
@@ -39,7 +42,7 @@ export function InstructorCard({ instructor }: InstructorCardProps) {
             </span>
             <span className="flex items-center gap-1">
               <Users className="h-4 w-4" />
-              {instructor.studentsCount.toLocaleString()} {tCommon("students")}
+              {formatNumber(instructor.studentsCount, locale)} {tCommon("students")}
             </span>
           </div>
         </div>

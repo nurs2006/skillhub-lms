@@ -4,10 +4,12 @@ import Link from "next/link";
 import { Star, Clock, Users, BookOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Course } from "@/lib/types";
+import { useLocaleContext } from "@/context/LocaleProvider";
 import { useLocalizedCourses } from "@/lib/i18n/hooks";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/Motion";
+import { formatNumber } from "@/lib/utils/format-number";
 
 interface FeaturedCoursesProps {
   courses: Course[];
@@ -16,6 +18,7 @@ interface FeaturedCoursesProps {
 export function FeaturedCourses({ courses }: FeaturedCoursesProps) {
   const t = useTranslations("home");
   const tCommon = useTranslations("common");
+  const { locale } = useLocaleContext();
   const localizedCourses = useLocalizedCourses(courses);
 
   if (localizedCourses.length === 0) return null;
@@ -70,7 +73,7 @@ export function FeaturedCourses({ courses }: FeaturedCoursesProps) {
                         </span>
                         <span className="flex items-center gap-1">
                           <Users className="h-3.5 w-3.5" />
-                          {course.enrolledCount.toLocaleString()}
+                          {formatNumber(course.enrolledCount, locale)}
                         </span>
                       </div>
                     </div>

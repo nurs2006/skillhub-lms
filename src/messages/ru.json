@@ -5,6 +5,7 @@
   },
   "nav": {
     "home": "Главная",
+    "login": "Войти",
     "courses": "Курсы",
     "resources": "Ресурсы",
     "dashboard": "Панель обучения",
@@ -40,6 +41,7 @@
     "success": "Успешно!",
     "error": "Ошибка",
     "retry": "Повторить",
+    "logout": "Выйти",
     "today": "Сегодня",
     "yesterday": "Вчера",
     "daysAgo": "{count} дн. назад",
@@ -215,6 +217,31 @@
     "title": "Страница не найдена",
     "description": "Запрашиваемая страница не существует или была перемещена.",
     "backHome": "На главную"
+  },
+  "login": {
+    "badge": "Авторизация",
+    "title": "Войдите в свой аккаунт",
+    "subtitle": "Получите доступ к своим курсам и прогрессу на SkillHub.",
+    "email": "Email",
+    "password": "Пароль",
+    "rememberMe": "Запомнить меня",
+    "forgotPassword": "Забыли пароль?",
+    "loginButton": "Войти",
+    "showPassword": "Показать",
+    "hidePassword": "Скрыть",
+    "registerPrompt": "Нет аккаунта?",
+    "registerLink": "Зарегистрироваться",
+    "roleLabel": "Войти как",
+    "student": "Студент",
+    "administrator": "Администратор",
+    "redirecting": "Проверка доступа...",
+    "errors": {
+      "emailRequired": "Email обязателен.",
+      "emailInvalid": "Введите корректный email.",
+      "passwordRequired": "Пароль обязателен.",
+      "passwordMin": "Пароль должен быть не менее 6 символов.",
+      "invalidCredentials": "Email, пароль или роль указаны неверно."
+    }
   },
   "admin": {
     "panel": "Панель администратора",

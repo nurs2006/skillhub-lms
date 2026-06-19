@@ -2,19 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Menu, X, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
-import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Button } from "@/components/ui/Button";
+import { LogoutButton } from "@/components/auth/LogoutButton";
+import { getSession } from "@/lib/auth";
 
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [session, setSession] = useState(() => getSession());
   const t = useTranslations("nav");
+  const tCommon = useTranslations("common");
 
   const navLinks = [
     { href: "/", label: t("home") },
@@ -23,6 +27,21 @@ export function Header() {
     { href: "/dashboard", label: t("dashboard") },
     { href: "/about", label: t("about") },
   ];
+
+  useEffect(() => {
+    const current = getSession();
+    setLoggedIn(Boolean(current));
+    setSession(current);
+
+    const onStorage = () => {
+      const s = getSession();
+      setLoggedIn(Boolean(s));
+      setSession(s);
+    };
+    window.addEventListener("storage", onStorage);
+
+    return () => window.removeEventListener("storage", onStorage);
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 glass border-b border-slate-200 dark:border-slate-800">
@@ -55,10 +74,22 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher className="hidden sm:flex" />
-          <ThemeToggle />
-          <Link href="/admin" className="hidden text-sm text-slate-500 hover:text-brand-600 lg:block dark:text-slate-400">
-            {t("admin")}
-          </Link>
+          {loggedIn ? (
+            <div className="hidden sm:flex items-center gap-3">
+              {session ? (
+                <div className="text-sm text-slate-700 dark:text-slate-300">
+                  {session.name} {"("}{session.role}{")"}
+                </div>
+              ) : null}
+              <div>
+                <LogoutButton />
+              </div>
+            </div>
+          ) : (
+            <Link href="/login" className="hidden sm:block">
+              <Button variant="outline" size="sm">{t("login") ?? "Login"}</Button>
+            </Link>
+          )}
           <Link href="/courses" className="hidden sm:block">
             <Button size="sm">{t("exploreCourses")}</Button>
           </Link>
@@ -102,6 +133,17 @@ export function Header() {
                   {t("exploreCourses")}
                 </Button>
               </Link>
+              {loggedIn ? (
+                <div className="mt-2">
+                  <LogoutButton />
+                </div>
+              ) : (
+                <Link href="/login" onClick={() => setMobileOpen(false)} className="mt-2">
+                  <Button className="w-full" size="sm">
+                    {t("login")}
+                  </Button>
+                </Link>
+              )}
             </nav>
           </motion.div>
         )}

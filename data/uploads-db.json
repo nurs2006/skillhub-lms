@@ -1,1 +1,167 @@
-[]
+[
+  {
+    "id": "upload-1781826476095-pa9u173",
+    "filename": "file-1781826476086-ls82wuk.pptx",
+    "originalName": "1.pptx",
+    "url": "/uploads/presentations/file-1781826476086-ls82wuk.pptx",
+    "type": "presentation",
+    "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "fileSize": "78.0 KB",
+    "fileSizeBytes": 79862,
+    "uploadedAt": "2026-06-18T23:47:56.095Z"
+  },
+  {
+    "id": "upload-1781826488418-grz4iry",
+    "filename": "file-1781826488411-xubiqik.pdf",
+    "originalName": "Excel_1_Sabak_Transkripti.pdf",
+    "url": "/uploads/pdfs/file-1781826488411-xubiqik.pdf",
+    "type": "pdf",
+    "mimeType": "application/pdf",
+    "fileSize": "48.6 KB",
+    "fileSizeBytes": 49731,
+    "uploadedAt": "2026-06-18T23:48:08.418Z"
+  },
+  {
+    "id": "upload-1781827079254-ff695lt",
+    "filename": "file-1781827078718-rxm6ebo.mp4",
+    "originalName": "Освоение_Excel_с_нуля.mp4",
+    "url": "/uploads/videos/file-1781827078718-rxm6ebo.mp4",
+    "type": "video",
+    "mimeType": "video/mp4",
+    "fileSize": "31.3 MB",
+    "fileSizeBytes": 32823295,
+    "uploadedAt": "2026-06-18T23:57:59.256Z"
+  },
+  {
+    "id": "upload-1781827117783-cvodt67",
+    "filename": "file-1781827117775-ksya94z.pdf",
+    "originalName": "Excel_2_Sabak_Formattau_Negizderi.pdf",
+    "url": "/uploads/pdfs/file-1781827117775-ksya94z.pdf",
+    "type": "pdf",
+    "mimeType": "application/pdf",
+    "fileSize": "69.4 KB",
+    "fileSizeBytes": 71053,
+    "uploadedAt": "2026-06-18T23:58:37.783Z"
+  },
+  {
+    "id": "upload-1781827123325-tt2mj3u",
+    "filename": "file-1781827123317-h9j48yw.pptx",
+    "originalName": "excel-lesson-02-formatting.pptx",
+    "url": "/uploads/presentations/file-1781827123317-h9j48yw.pptx",
+    "type": "presentation",
+    "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "fileSize": "88.6 KB",
+    "fileSizeBytes": 90698,
+    "uploadedAt": "2026-06-18T23:58:43.325Z"
+  },
+  {
+    "id": "upload-1781827164068-ny7wqdc",
+    "filename": "file-1781827164064-gwzqquk.pdf",
+    "originalName": "Excel_3_Sabak_Malimetterdi_Engizu.pdf",
+    "url": "/uploads/pdfs/file-1781827164064-gwzqquk.pdf",
+    "type": "pdf",
+    "mimeType": "application/pdf",
+    "fileSize": "60.4 KB",
+    "fileSizeBytes": 61811,
+    "uploadedAt": "2026-06-18T23:59:24.068Z"
+  },
+  {
+    "id": "upload-1781827168790-qrxx8c3",
+    "filename": "file-1781827168786-3f81h6d.pptx",
+    "originalName": "3.pptx",
+    "url": "/uploads/presentations/file-1781827168786-3f81h6d.pptx",
+    "type": "presentation",
+    "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "fileSize": "57.5 KB",
+    "fileSizeBytes": 58874,
+    "uploadedAt": "2026-06-18T23:59:28.790Z"
+  },
+  {
+    "id": "upload-1781827199527-zctddkt",
+    "filename": "file-1781827199518-2gxujsr.pptx",
+    "originalName": "4.pptx",
+    "url": "/uploads/presentations/file-1781827199518-2gxujsr.pptx",
+    "type": "presentation",
+    "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "fileSize": "53.7 KB",
+    "fileSizeBytes": 55011,
+    "uploadedAt": "2026-06-18T23:59:59.527Z"
+  },
+  {
+    "id": "upload-1781827215784-y4516ka",
+    "filename": "file-1781827215776-wt5kj38.pdf",
+    "originalName": "Excel_Esep_Konspekt_3_Sabak.pdf",
+    "url": "/uploads/pdfs/file-1781827215776-wt5kj38.pdf",
+    "type": "pdf",
+    "mimeType": "application/pdf",
+    "fileSize": "64.0 KB",
+    "fileSizeBytes": 65541,
+    "uploadedAt": "2026-06-19T00:00:15.784Z"
+  },
+  {
+    "id": "upload-1781827653048-kotxggw",
+    "filename": "file-1781827652511-4r42cb9.mp4",
+    "originalName": "Excel_Superpowers.mp4",
+    "url": "/uploads/videos/file-1781827652511-4r42cb9.mp4",
+    "type": "video",
+    "mimeType": "video/mp4",
+    "fileSize": "34.8 MB",
+    "fileSizeBytes": 36503029,
+    "uploadedAt": "2026-06-19T00:07:33.048Z"
+  },
+  {
+    "id": "upload-1781827933519-sfftgep",
+    "filename": "file-1781827933514-o294wpr.pdf",
+    "originalName": "Excel_Oqu_Esebi_Pishimdeu.pdf",
+    "url": "/uploads/pdfs/file-1781827933514-o294wpr.pdf",
+    "type": "pdf",
+    "mimeType": "application/pdf",
+    "fileSize": "61.8 KB",
+    "fileSizeBytes": 63244,
+    "uploadedAt": "2026-06-19T00:12:13.519Z"
+  },
+  {
+    "id": "upload-1781827937945-h9bgoxy",
+    "filename": "file-1781827937942-s9c4ehs.pptx",
+    "originalName": "5.pptx",
+    "url": "/uploads/presentations/file-1781827937942-s9c4ehs.pptx",
+    "type": "presentation",
+    "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "fileSize": "59.3 KB",
+    "fileSizeBytes": 60695,
+    "uploadedAt": "2026-06-19T00:12:17.945Z"
+  },
+  {
+    "id": "upload-1781860454850-73gaobl",
+    "filename": "file-1781860451851-t3qd7ba.mp4",
+    "originalName": "Excel_Superpowers.mp4",
+    "url": "/uploads/videos/file-1781860451851-t3qd7ba.mp4",
+    "type": "video",
+    "mimeType": "video/mp4",
+    "fileSize": "34.8 MB",
+    "fileSizeBytes": 36503029,
+    "uploadedAt": "2026-06-19T09:14:14.851Z"
+  },
+  {
+    "id": "upload-1781861191956-ukah781",
+    "filename": "file-1781861189882-q8tw7lb.mp4",
+    "originalName": "Excel_Superpowers.mp4",
+    "url": "/uploads/videos/file-1781861189882-q8tw7lb.mp4",
+    "type": "video",
+    "mimeType": "video/mp4",
+    "fileSize": "34.8 MB",
+    "fileSizeBytes": 36503029,
+    "uploadedAt": "2026-06-19T09:26:31.958Z"
+  },
+  {
+    "id": "upload-1781881187444-lwi617d",
+    "filename": "file-1781881187129-c411e93.mp4",
+    "originalName": "Excel_Superpowers.mp4",
+    "url": "/uploads/videos/file-1781881187129-c411e93.mp4",
+    "type": "video",
+    "mimeType": "video/mp4",
+    "fileSize": "34.8 MB",
+    "fileSizeBytes": 36503029,
+    "uploadedAt": "2026-06-19T14:59:47.444Z"
+  }
+]

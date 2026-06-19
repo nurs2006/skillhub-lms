@@ -4,11 +4,13 @@ import Link from "next/link";
 import { Star, Clock, Users, BookOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Course } from "@/lib/types";
+import { useLocaleContext } from "@/context/LocaleProvider";
 import { useLocalizedCourse } from "@/lib/i18n/hooks";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useProgress } from "@/context/ProgressContext";
+import { formatNumber } from "@/lib/utils/format-number";
 
 interface CourseCardProps {
   course: Course;
@@ -18,6 +20,7 @@ interface CourseCardProps {
 export function CourseCard({ course: courseProp, showProgress = false }: CourseCardProps) {
   const course = useLocalizedCourse(courseProp);
   const tCommon = useTranslations("common");
+  const { locale } = useLocaleContext();
   const { getCourseProgress, mounted } = useProgress();
   const progress = mounted ? getCourseProgress(course.id) : 0;
 
@@ -68,7 +71,7 @@ export function CourseCard({ course: courseProp, showProgress = false }: CourseC
               </span>
               <span className="flex items-center gap-1">
                 <Users className="h-3.5 w-3.5" />
-                {course.enrolledCount.toLocaleString()}
+                {formatNumber(course.enrolledCount, locale)}
               </span>
             </div>
           </div>
