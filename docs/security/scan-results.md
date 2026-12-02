@@ -5,8 +5,8 @@
 | `npm audit --omit=dev` (до) | локально | 1 critical (next ≤ 15.5.x), 2 high (postcss в next, sharp) |
 | `npm audit fix` | локально | next → 15.5.29, sharp → 0.35.6 |
 | `npm audit --omit=dev` (после) | локально | 0 critical; 1 high (postcss внутри next, только во время сборки собственного CSS), 1 moderate |
-| gitleaks | CI (`security` job) | настроено; результат первого прогона **[?]** после push |
-| Trivy fs (CRITICAL) | CI | настроено; результат **[?]** после push |
+| GitHub Actions `build-test` | CI, push 21ff16f | ✅ успешно (линт, типы, i18n, unit, миграции, сборка, e2e) |
+| gitleaks + Trivy | CI (`security` job) | ❌ первые прогоны падали на шаге «Set up job»: тег `aquasecurity/trivy-action@0.28.0` не существует. Исправлено: действие закреплено по SHA версии v0.36.0. Результат — в следующем прогоне |
 | Ручная проверка истории git | локально | в репозитории нет `.env`; демо-пароли заданы только переменными окружения |
 
 Решение по оставшемуся high: принятый риск R-17 — уязвимость эксплуатируется через стороннюю CSS, которой в сборке нет; устранение требует перехода на Next 16 (breaking change) — после релиза пилота.
