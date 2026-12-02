@@ -22,7 +22,7 @@ async function login(page: Page, email: string, password = PW) {
 d("UAT (браузер)", () => {
   beforeAll(async () => {
     browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
-  });
+  }, 60000); // первый запуск Chrome на раннере CI дольше 10 с
   afterAll(async () => {
     await browser?.close();
   });
