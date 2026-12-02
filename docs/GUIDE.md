@@ -28,6 +28,7 @@ INSECURE_COOKIES=1
 ```bash
 docker compose up -d --build                    # первая сборка ~3–5 минут
 docker compose exec app node scripts/db-seed.mjs   # создаёт администратора и демо-данные
+docker compose exec app node scripts/db-seed-faq.mjs   # 20 стартовых статей FAQ (US-19)
 ```
 Откройте **http://localhost:3000**.
 

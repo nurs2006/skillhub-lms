@@ -13,7 +13,8 @@
     "check:i18n": "node scripts/check-i18n.mjs",
     "db:migrate": "node --env-file-if-exists=.env scripts/db-migrate.mjs",
     "db:seed": "node --env-file-if-exists=.env scripts/db-seed.mjs",
-    "test:uat": "vitest run tests/browser"
+    "test:uat": "vitest run tests/browser",
+    "db:seed-faq": "node --env-file-if-exists=.env scripts/db-seed-faq.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

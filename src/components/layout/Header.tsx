@@ -24,6 +24,7 @@ export function Header() {
     { href: "/", label: t("home") },
     { href: "/courses", label: t("courses") },
     { href: "/resources", label: t("resources") },
+    ...(session ? [{ href: "/faq", label: t("faq") }] : []),
     { href: "/dashboard", label: t("dashboard") },
     ...(session?.role === "mentor" || session?.role === "admin"
       ? [{ href: "/mentor", label: t("mentor") }]
