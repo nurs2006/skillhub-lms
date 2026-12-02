@@ -22,4 +22,4 @@
 | Автоматизация (Workflows) | Item added → Backlog · PR merged → Done · Issue closed → Done |
 
 Типы задач — метки `story`, `bug`, `tech`, `risk`; приоритет — `MVP` / `Should` / `Could`; шаблоны — `.github/ISSUE_TEMPLATE/`.
-Ссылка на доску: [?] вставить после создания.
+Доска: https://github.com/users/nurs2006/projects/2 (создана 02.12.2026; задачи #1–#25 на доске, статусы: Done — сделано, Blocked — ждёт сервера пилота или заказчика).

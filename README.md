@@ -6,7 +6,7 @@
 - 🚀 **Как запустить, задеплоить и что показать преподавателю: [docs/GUIDE.md](docs/GUIDE.md)**
 - 📁 Документация по всем 15 лабораторным: [docs/README.md](docs/README.md)
 - 📄 Итоговый отчёт (kk): [docs/portfolio/SkillHub_for_Teams_esep.docx](docs/portfolio/SkillHub_for_Teams_esep.docx)
-- 🗂 Бэклог: [GitHub Issues](https://github.com/nurs2006/skillhub-lms/issues) (истории US-01…US-17, вехи M3–M5) · Вики: исходники страниц в [docs/wiki](docs/wiki)
+- 🗂 Доска: [GitHub Projects — SkillHub for Teams](https://github.com/users/nurs2006/projects/2) · бэклог: [Issues](https://github.com/nurs2006/skillhub-lms/issues) (US-01…US-17, вехи M3–M5) · Вики: исходники страниц в [docs/wiki](docs/wiki)
 
 ## Что умеет
 | Роль | Возможности |
