@@ -118,3 +118,37 @@ d("ЛЗ 12: вопрос сотрудника маршрутизируется �
     expect(res.status).toBe(401);
   });
 });
+
+d("US-18 / угроза № 4: анонимный вопрос не раскрывает автора наставнику", () => {
+  it("наставник не получает имя и user_id, администратор — получает", async () => {
+    const emp = await loginAs("employee2@demo.local");
+    const created = await (
+      await fetch(`${BASE}/api/questions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", cookie: emp },
+        body: JSON.stringify({ courseId: "course-excel", lessonId: "lesson-1", text: "Можно перенести дедлайн? (анонимно)", anonymous: true }),
+      })
+    ).json();
+    expect(created.question.isAnonymous).toBe(true);
+
+    const mentor = await loginAs("mentor@demo.local");
+    const forMentor = await (await fetch(`${BASE}/api/mentor/questions`, { headers: { cookie: mentor } })).json();
+    const q = forMentor.questions.find((x: { id: number }) => x.id === created.question.id);
+    expect(q).toBeTruthy();
+    expect(q.userName).toBeNull();
+    expect(q.userId).toBeNull();
+    expect(JSON.stringify(q)).not.toContain("employee2");
+
+    if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+      const res = await fetch(`${BASE}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD }),
+      });
+      const admin = (res.headers.get("set-cookie") ?? "").split(";")[0];
+      const forAdmin = await (await fetch(`${BASE}/api/mentor/questions`, { headers: { cookie: admin } })).json();
+      const qa = forAdmin.questions.find((x: { id: number }) => x.id === created.question.id);
+      expect(qa.userName).toBeTruthy();
+    }
+  });
+});

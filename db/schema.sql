@@ -72,3 +72,6 @@ CREATE TABLE IF NOT EXISTS questions (
 );
 CREATE INDEX IF NOT EXISTS questions_user_idx ON questions(user_id);
 CREATE INDEX IF NOT EXISTS questions_status_idx ON questions(status);
+
+-- US-18: анонимный вопрос. Автор хранится (виден только администратору — журнал, разбор жалоб), наставнику не отдаётся.
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS is_anonymous BOOLEAN NOT NULL DEFAULT false;

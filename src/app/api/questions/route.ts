@@ -18,7 +18,7 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await requireUser();
   if (!auth.ok) return auth.response;
-  const body = (await request.json().catch(() => ({}))) as { courseId?: string; lessonId?: string; text?: string };
+  const body = (await request.json().catch(() => ({}))) as { courseId?: string; lessonId?: string; text?: string; anonymous?: boolean };
   const text = typeof body.text === "string" ? body.text.trim() : "";
   if (text.length < 3 || text.length > 1000) {
     return NextResponse.json({ error: "invalid_text" }, { status: 400 });
@@ -33,11 +33,11 @@ export async function POST(request: Request) {
   const hasLesson = topic !== "mentor" && Boolean(TOPIC_LESSON[courseId]?.[topic]);
   const status = hasLesson ? "suggested" : "open";
   const rows = await query(
-    `INSERT INTO questions (user_id, course_id, lesson_id, text, label, source, status)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)
+    `INSERT INTO questions (user_id, course_id, lesson_id, text, label, source, status, is_anonymous)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
      RETURNING id, user_id AS "userId", course_id AS "courseId", lesson_id AS "lessonId", text, label, source, status,
-               answer, created_at AS "createdAt", answered_at AS "answeredAt"`,
-    [auth.user.id, courseId, lessonId ?? null, text, topic, source, status]
+               answer, is_anonymous AS "isAnonymous", created_at AS "createdAt", answered_at AS "answeredAt"`,
+    [auth.user.id, courseId, lessonId ?? null, text, topic, source, status, body.anonymous === true]
   );
   await touchActivity(auth.user.id);
   const [question] = await withSuggestions(rows as never);
