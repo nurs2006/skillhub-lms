@@ -1,0 +1,22 @@
+{
+ "period": "2026-11-01 — 2026-12-02",
+ "weeks": 4.4,
+ "releases": 0,
+ "deploys_per_week": 0.0,
+ "main_integrations": 21,
+ "main_integrations_per_week": 4.7,
+ "merged_prs": 4,
+ "lead_time_hours_median": 1.1,
+ "change_failure_rate": 0.19,
+ "main_ci_runs": 21,
+ "main_ci_failed": 4,
+ "time_to_restore_hours_median": 0.58,
+ "hours_main_red_total": 0.58,
+ "exported_at": "2026-12-02T20:36:25+00:00",
+ "levels": {
+  "deployment_frequency": "low",
+  "lead_time": "elite",
+  "change_failure_rate": "low",
+  "time_to_restore": "elite"
+ }
+}
