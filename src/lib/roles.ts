@@ -31,6 +31,7 @@ export const ACCESS_RULES: { prefix: string; roles: Role[] | null }[] = [
   { prefix: "/api/mentor", roles: ["mentor", "admin"] },
   { prefix: "/api/progress", roles: null },
   { prefix: "/api/me", roles: null },
+  { prefix: "/api/questions", roles: null },
   { prefix: "/admin", roles: ["admin"] },
   { prefix: "/mentor", roles: ["mentor", "admin"] },
   { prefix: "/dashboard", roles: null },

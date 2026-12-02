@@ -28,7 +28,7 @@ export function setup() {
 export default function (data) {
   const headers = { cookie: data.cookie };
   check(http.get(`${BASE}/courses`), { "catalog 200": (r) => r.status === 200 });
-  check(http.get(`${BASE}/courses/excel-from-scratch/lessons/lesson-1`), { "lesson 200": (r) => r.status === 200 });
+  check(http.get(`${BASE}/courses/excel-from-scratch/lessons/introduction-to-excel`), { "lesson 200": (r) => r.status === 200 });
   check(http.get(`${BASE}/api/progress`, { headers }), { "progress 200": (r) => r.status === 200 });
   sleep(1);
 }

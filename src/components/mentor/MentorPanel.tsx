@@ -9,6 +9,7 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import type { Course } from "@/lib/types";
 import type { MenteeRow } from "@/lib/mentor-utils";
 import { STUCK_DAYS } from "@/lib/mentor-utils";
+import { MentorQuestions } from "@/components/mentor/MentorQuestions";
 
 const inputClass =
   "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200/70 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100";
@@ -238,6 +239,8 @@ export function MentorPanel() {
           </div>
         )}
       </Card>
+
+      <MentorQuestions />
 
       <Card className="p-4 sm:p-6">
         <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">

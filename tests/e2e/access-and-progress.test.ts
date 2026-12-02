@@ -87,3 +87,34 @@ d("US-04/US-05/НФТ-03: прогресс на сервере пережива�
     expect(data.mentees.length).toBe(5);
   });
 });
+
+d("ЛЗ 12: вопрос сотрудника маршрутизируется и виден наставнику", () => {
+  it("вопрос про диаграмму → урок; организационный → наставнику; наставник отвечает", async () => {
+    const emp = await loginAs("employee4@demo.local");
+    const post = (text: string) =>
+      fetch(`${BASE}/api/questions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", cookie: emp },
+        body: JSON.stringify({ courseId: "course-excel", lessonId: "lesson-1", text }),
+      }).then((r) => r.json());
+    const chart = await post("Как построить круговую диаграмму?");
+    expect(chart.question.status).toBe("suggested");
+    expect(chart.question.suggestion.lessonSlug).toBe("charts-and-visualization");
+    const org = await post("Можно перенести дедлайн по курсу?");
+    expect(org.question.status).toBe("open");
+
+    const mentor = await loginAs("mentor@demo.local");
+    const res = await fetch(`${BASE}/api/mentor/questions/${org.question.id}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", cookie: mentor },
+      body: JSON.stringify({ answer: "Да, до пятницы." }),
+    });
+    expect(res.status).toBe(200);
+    const mine = await (await fetch(`${BASE}/api/questions`, { headers: { cookie: emp } })).json();
+    expect(mine.questions.find((q: { id: number }) => q.id === org.question.id).status).toBe("answered");
+  });
+  it("без входа — 401", async () => {
+    const res = await fetch(`${BASE}/api/questions`);
+    expect(res.status).toBe(401);
+  });
+});

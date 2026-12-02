@@ -1,0 +1,20 @@
+{"id": 201, "question": "Как вставить строку между 5 и 6?", "label": "data_entry", "lang": "ru", "hard": false}
+{"id": 202, "question": "Ұяшықтағы мәтінді қалай жоямын?", "label": "data_entry", "lang": "kk", "hard": false}
+{"id": 203, "question": "Не видно вкладку Разработчик", "label": "interface", "lang": "ru", "hard": true}
+{"id": 204, "question": "Жаңа жұмыс кітабын қалай ашамын?", "label": "interface", "lang": "kk", "hard": false}
+{"id": 205, "question": "Как зафиксировать первый столбец при прокрутке?", "label": "interface", "lang": "ru", "hard": false}
+{"id": 206, "question": "Как посчитать количество непустых ячеек?", "label": "formulas", "lang": "ru", "hard": false}
+{"id": 207, "question": "Формуладағы $ белгісі не үшін керек?", "label": "formulas", "lang": "kk", "hard": false}
+{"id": 208, "question": "ПРОСМОТРX или ВПР — что лучше?", "label": "formulas", "lang": "ru", "hard": true}
+{"id": 209, "question": "Как сделать перенос текста в ячейке?", "label": "formatting", "lang": "ru", "hard": true}
+{"id": 210, "question": "Сандарды мың бөлгішпен көрсету", "label": "formatting", "lang": "kk", "hard": false}
+{"id": 211, "question": "Как подсветить дубликаты цветом?", "label": "formatting", "lang": "ru", "hard": true}
+{"id": 212, "question": "Линейный график по годам", "label": "charts", "lang": "ru", "hard": false}
+{"id": 213, "question": "Диаграммадағы түстерді өзгерту", "label": "charts", "lang": "kk", "hard": false}
+{"id": 214, "question": "Как сгруппировать данные по месяцам и посчитать итог?", "label": "analysis", "lang": "ru", "hard": true}
+{"id": 215, "question": "Кестені күні бойынша сұрыптау", "label": "analysis", "lang": "kk", "hard": false}
+{"id": 216, "question": "Как убрать пустые строки из списка через фильтр?", "label": "analysis", "lang": "ru", "hard": false}
+{"id": 217, "question": "Кто мой наставник?", "label": "mentor", "lang": "ru", "hard": false}
+{"id": 218, "question": "Курс бітті ме, қалай білемін?", "label": "mentor", "lang": "kk", "hard": true}
+{"id": 219, "question": "У меня нет доступа к уроку 5", "label": "mentor", "lang": "ru", "hard": false}
+{"id": 220, "question": "Excel лицензиясы қайдан алынады?", "label": "mentor", "lang": "kk", "hard": true}

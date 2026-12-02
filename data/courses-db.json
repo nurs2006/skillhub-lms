@@ -42,7 +42,7 @@
       {
         "id": "lesson-2",
         "slug": "excel-interface",
-        "title": "Excel кіріспе",
+        "title": "Excel интерфейсі",
         "description": "Excel жұмыс кеңістігінде сенімді бағдар алыңыз -  ұяшықтар, жолдар, бағандар және парақтар.",
         "duration": 30,
         "order": 2,
@@ -134,7 +134,7 @@
       {
         "id": "lesson-5",
         "slug": "table-formatting",
-        "title": "Кестені форматтау",
+        "title": "Кесте пішімдеу",
         "description": "Шикі деректерді пішімдеу, стильдер және шартты пішімдеу (conditional formatting) арқылы кәсіби, оқуға оңай кестелерге айналдырыңыз.",
         "duration": 30,
         "order": 5,
@@ -160,7 +160,7 @@
       {
         "id": "lesson-6",
         "slug": "charts-and-visualization",
-        "title": "Шартты пішімдеу",
+        "title": "Диаграммалар мен визуализация",
         "description": "Create compelling charts and graphs to communicate data insights visually and effectively.",
         "duration": 40,
         "order": 6,
@@ -171,7 +171,7 @@
       {
         "id": "lesson-7",
         "slug": "data-analysis",
-        "title": "Data Analysis",
+        "title": "Деректерді талдау",
         "description": "Use Excel's built-in analysis tools — sorting, filtering, pivot tables, and data validation.",
         "duration": 50,
         "order": 7,
@@ -197,7 +197,7 @@
       {
         "id": "lesson-8",
         "slug": "final-project",
-        "title": "Final Project",
+        "title": "Қорытынды жоба",
         "description": "Apply everything you've learned in a comprehensive real-world project building a complete business report.",
         "duration": 60,
         "order": 8,

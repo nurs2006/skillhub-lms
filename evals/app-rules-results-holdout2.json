@@ -1,0 +1,62 @@
+{
+  "n": 20,
+  "accuracy": 0.55,
+  "macro_f1": 0.519,
+  "dangerous_org_to_lesson": 0,
+  "errors": [
+    {
+      "id": 202,
+      "q": "Ұяшықтағы мәтінді қалай жоямын?",
+      "gold": "data_entry",
+      "pred": "mentor"
+    },
+    {
+      "id": 203,
+      "q": "Не видно вкладку Разработчик",
+      "gold": "interface",
+      "pred": "mentor"
+    },
+    {
+      "id": 204,
+      "q": "Жаңа жұмыс кітабын қалай ашамын?",
+      "gold": "interface",
+      "pred": "mentor"
+    },
+    {
+      "id": 205,
+      "q": "Как зафиксировать первый столбец при прокрутке?",
+      "gold": "interface",
+      "pred": "mentor"
+    },
+    {
+      "id": 206,
+      "q": "Как посчитать количество непустых ячеек?",
+      "gold": "formulas",
+      "pred": "mentor"
+    },
+    {
+      "id": 209,
+      "q": "Как сделать перенос текста в ячейке?",
+      "gold": "formatting",
+      "pred": "mentor"
+    },
+    {
+      "id": 210,
+      "q": "Сандарды мың бөлгішпен көрсету",
+      "gold": "formatting",
+      "pred": "mentor"
+    },
+    {
+      "id": 211,
+      "q": "Как подсветить дубликаты цветом?",
+      "gold": "formatting",
+      "pred": "analysis"
+    },
+    {
+      "id": 215,
+      "q": "Кестені күні бойынша сұрыптау",
+      "gold": "analysis",
+      "pred": "mentor"
+    }
+  ]
+}

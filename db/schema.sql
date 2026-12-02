@@ -54,3 +54,21 @@ CREATE TABLE IF NOT EXISTS audit_log (
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS audit_created_idx ON audit_log(created_at DESC);
+
+-- ЛЗ 12: вопросы сотрудников и их маршрутизация (ИИ-маршрутизатор с запасным вариантом на правилах)
+CREATE TABLE IF NOT EXISTS questions (
+  id           BIGSERIAL PRIMARY KEY,
+  user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  course_id    TEXT NOT NULL,
+  lesson_id    TEXT,
+  text         TEXT NOT NULL,
+  label        TEXT NOT NULL,                 -- interface | data_entry | formulas | formatting | charts | analysis | mentor
+  source       TEXT NOT NULL,                 -- llm | rules
+  status       TEXT NOT NULL CHECK (status IN ('suggested', 'open', 'answered')),
+  answer       TEXT,
+  answered_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  answered_at  TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS questions_user_idx ON questions(user_id);
+CREATE INDEX IF NOT EXISTS questions_status_idx ON questions(status);

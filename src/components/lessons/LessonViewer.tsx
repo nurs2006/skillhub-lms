@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { useProgress } from "@/context/ProgressContext";
 import { FadeIn } from "@/components/ui/Motion";
+import { AskQuestion } from "@/components/questions/AskQuestion";
 
 interface LessonViewerProps {
   course: Course;
@@ -221,6 +222,8 @@ export function LessonViewer({ course: courseProp, lesson: lessonProp, previous,
           </Card>
         </section>
       </FadeIn>
+
+      <AskQuestion courseId={courseProp.id} lessonId={lessonProp.id} />
 
       <div className="flex items-center justify-between border-t border-slate-200 pt-6 dark:border-slate-800">
         {previous ? (
