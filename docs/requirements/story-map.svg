@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="682" font-family="Virgil, Comic Sans MS, sans-serif">
+<rect width="1620" height="682" fill="#fff"/>
+<text x="220" y="34" font-size="22" font-weight="bold">Story map — SkillHub for Teams (ЛЗ 4)</text>
+<rect x="220" y="60" width="205" height="56" rx="8" fill="#a5d8ff" stroke="#1e1e1e"/>
+<text x="322.5" y="84.5" text-anchor="middle" font-size="14">1. Наставник заводит</text>
+<text x="322.5" y="101.5" text-anchor="middle" font-size="14">новичка</text>
+<rect x="450" y="60" width="205" height="56" rx="8" fill="#a5d8ff" stroke="#1e1e1e"/>
+<text x="552.5" y="93.0" text-anchor="middle" font-size="14">2. Новичок входит</text>
+<rect x="680" y="60" width="205" height="56" rx="8" fill="#a5d8ff" stroke="#1e1e1e"/>
+<text x="782.5" y="93.0" text-anchor="middle" font-size="14">3. Проходит урок</text>
+<rect x="910" y="60" width="205" height="56" rx="8" fill="#a5d8ff" stroke="#1e1e1e"/>
+<text x="1012.5" y="93.0" text-anchor="middle" font-size="14">4. Задаёт вопрос</text>
+<rect x="1140" y="60" width="205" height="56" rx="8" fill="#a5d8ff" stroke="#1e1e1e"/>
+<text x="1242.5" y="84.5" text-anchor="middle" font-size="14">5. Наставник видит</text>
+<text x="1242.5" y="101.5" text-anchor="middle" font-size="14">прогресс</text>
+<rect x="1370" y="60" width="205" height="56" rx="8" fill="#a5d8ff" stroke="#1e1e1e"/>
+<text x="1472.5" y="93.0" text-anchor="middle" font-size="14">6. Эксплуатация</text>
+<text x="10" y="254.0" font-size="15" font-weight="bold">MVP</text>
+<text x="10" y="272.0" font-size="12">сквозной сценарий</text>
+<rect x="220" y="158" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="322.5" y="191.0" text-anchor="middle" font-size="14">US-08 Назначить курс</text>
+<rect x="220" y="226" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="322.5" y="250.5" text-anchor="middle" font-size="14">US-01 Вход (аккаунт от</text>
+<text x="322.5" y="267.5" text-anchor="middle" font-size="14">наставника)</text>
+<rect x="450" y="158" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="552.5" y="191.0" text-anchor="middle" font-size="14">US-02 Роли</text>
+<rect x="450" y="226" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="552.5" y="259.0" text-anchor="middle" font-size="14">US-03 Закрытая админка</text>
+<rect x="450" y="294" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="552.5" y="327.0" text-anchor="middle" font-size="14">US-06 Язык в профиле</text>
+<rect x="680" y="158" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="782.5" y="182.5" text-anchor="middle" font-size="14">US-04 Прогресс на</text>
+<text x="782.5" y="199.5" text-anchor="middle" font-size="14">сервере</text>
+<rect x="680" y="226" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="782.5" y="259.0" text-anchor="middle" font-size="14">US-05 Продолжить с места</text>
+<rect x="680" y="294" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="782.5" y="327.0" text-anchor="middle" font-size="14">US-11 Курс заказчика</text>
+<rect x="1140" y="158" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="1242.5" y="182.5" text-anchor="middle" font-size="14">US-07 Панель: % и</text>
+<text x="1242.5" y="199.5" text-anchor="middle" font-size="14">незавершённые</text>
+<rect x="1370" y="158" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="1472.5" y="182.5" text-anchor="middle" font-size="14">US-14 Бэкап и</text>
+<text x="1472.5" y="199.5" text-anchor="middle" font-size="14">восстановление</text>
+<rect x="1370" y="226" width="205" height="56" rx="8" fill="#b2f2bb" stroke="#1e1e1e"/>
+<text x="1472.5" y="259.0" text-anchor="middle" font-size="14">US-16 Runbook kk/ru</text>
+<line x1="10" y1="370" x2="1610" y2="370" stroke="#e03131" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="1608" y="390" text-anchor="end" font-size="13" fill="#e03131">▲ срез MVP: путь «наставник → новичок → урок → панель» работает целиком</text>
+<text x="10" y="476.0" font-size="15" font-weight="bold">Should</text>
+<rect x="680" y="414" width="205" height="56" rx="8" fill="#ffec99" stroke="#1e1e1e"/>
+<text x="782.5" y="447.0" text-anchor="middle" font-size="14">US-12 Проверка файлов</text>
+<rect x="910" y="414" width="205" height="56" rx="8" fill="#ffec99" stroke="#1e1e1e"/>
+<text x="1012.5" y="438.5" text-anchor="middle" font-size="14">US-17 ИИ подсказывает</text>
+<text x="1012.5" y="455.5" text-anchor="middle" font-size="14">урок</text>
+<rect x="1140" y="414" width="205" height="56" rx="8" fill="#ffec99" stroke="#1e1e1e"/>
+<text x="1242.5" y="447.0" text-anchor="middle" font-size="14">US-09 «Застрял» 7 дней</text>
+<rect x="1140" y="482" width="205" height="56" rx="8" fill="#ffec99" stroke="#1e1e1e"/>
+<text x="1242.5" y="515.0" text-anchor="middle" font-size="14">US-10 Экспорт CSV</text>
+<rect x="1370" y="414" width="205" height="56" rx="8" fill="#ffec99" stroke="#1e1e1e"/>
+<text x="1472.5" y="447.0" text-anchor="middle" font-size="14">US-15 Журнал действий</text>
+<text x="10" y="606.0" font-size="15" font-weight="bold">Could</text>
+<rect x="680" y="578" width="205" height="56" rx="8" fill="#e9ecef" stroke="#1e1e1e" stroke-dasharray="6 4"/>
+<text x="782.5" y="611.0" text-anchor="middle" font-size="14">US-13 Тест после урока</text>
+</svg>
