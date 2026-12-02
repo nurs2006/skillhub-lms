@@ -46,9 +46,8 @@ jobs:
           for i in $(seq 1 30); do curl -sf localhost:3000/api/health && break; sleep 1; done
           APP_URL=http://localhost:3000 npm run test:e2e
       - name: Browser UAT (вход каждой ролью, сценарии UAT, вопрос к ИИ)
-        run: |
-          npx playwright install --with-deps chromium
-          APP_URL=http://localhost:3000 UAT_SCREENSHOTS=uat-shots npm run test:uat
+        # Используем Google Chrome, предустановленный на ubuntu-latest (без apt-установки зависимостей).
+        run: CHROME_PATH=$(which google-chrome) APP_URL=http://localhost:3000 UAT_SCREENSHOTS=uat-shots npm run test:uat
       - uses: actions/upload-artifact@v4
         if: always()
         with:

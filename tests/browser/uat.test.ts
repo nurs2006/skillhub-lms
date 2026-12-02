@@ -21,7 +21,7 @@ async function login(page: Page, email: string, password = PW) {
 
 d("UAT (браузер)", () => {
   beforeAll(async () => {
-    browser = await chromium.launch();
+    browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   });
   afterAll(async () => {
     await browser?.close();
