@@ -1,0 +1,1079 @@
+{
+ "version": "2.3.0",
+ "summary": {
+  "title": "SkillHub for Teams — вход, вопросы и прогресс",
+  "owner": "Досмахан Ұлдана",
+  "description": "ЛЗ 7: упрощённая STRIDE-модель одного ключевого компонента. Красным — открытые угрозы.",
+  "id": 0
+ },
+ "detail": {
+  "contributors": [
+   {
+    "name": "Досмахан Ұлдана"
+   },
+   {
+    "name": "Жігерлі Нұрсұлу"
+   }
+  ],
+  "diagrams": [
+   {
+    "version": "2.3.0",
+    "title": "Вход, вопросы наставнику и прогресс",
+    "description": "",
+    "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+    "diagramType": "STRIDE",
+    "id": 0,
+    "cells": [
+     {
+      "position": {
+       "x": 300,
+       "y": 20
+      },
+      "size": {
+       "width": 700,
+       "height": 560
+      },
+      "attrs": {
+       "label": {
+        "text": "Сервер в РК (граница доверия)"
+       },
+       "body": {
+        "stroke": "#e74c3c",
+        "strokeWidth": 2,
+        "strokeDasharray": "10 5"
+       }
+      },
+      "shape": "trust-boundary-box",
+      "zIndex": -1,
+      "id": "9bf62cf1-4bff-52d2-8aa7-aae88ff2c654",
+      "data": {
+       "type": "tm.BoundaryBox",
+       "name": "Сервер в РК (граница доверия)",
+       "description": "",
+       "isTrustBoundary": true,
+       "hasOpenThreats": false
+      }
+     },
+     {
+      "position": {
+       "x": 20,
+       "y": 230
+      },
+      "size": {
+       "width": 160,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "Новичок / наставник (браузер)"
+       },
+       "body": {
+        "stroke": "#333333",
+        "strokeWidth": 1.5,
+        "strokeDasharray": ""
+       }
+      },
+      "visible": true,
+      "shape": "actor",
+      "zIndex": 1,
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "d21a9ab4-9501-5d7c-aa69-8989032bcaed"
+        },
+        {
+         "group": "right",
+         "id": "5d337c27-de6d-5b41-8f0f-0e37305ad3d4"
+        },
+        {
+         "group": "bottom",
+         "id": "742949e4-4d75-5414-a28f-db45574af621"
+        },
+        {
+         "group": "left",
+         "id": "86e48779-efd4-5b1b-b4de-30497dbf84a2"
+        }
+       ]
+      },
+      "id": "9c0bdb52-9be4-53a1-afa9-6a82d52fcf4b",
+      "data": {
+       "name": "Новичок / наставник (браузер)",
+       "description": "",
+       "type": "tm.Actor",
+       "isTrustBoundary": false,
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [],
+       "hasOpenThreats": false
+      }
+     },
+     {
+      "position": {
+       "x": 400,
+       "y": 220
+      },
+      "size": {
+       "width": 120,
+       "height": 120
+      },
+      "attrs": {
+       "text": {
+        "text": "Next.js: middleware + API"
+       },
+       "body": {
+        "stroke": "red",
+        "strokeWidth": 1.5,
+        "strokeDasharray": ""
+       }
+      },
+      "visible": true,
+      "shape": "process",
+      "zIndex": 1,
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "b1fe1b0e-2a3a-5bf9-a017-153c5979b63d"
+        },
+        {
+         "group": "right",
+         "id": "2c75cfc3-5764-50df-a660-ae1447b4fe25"
+        },
+        {
+         "group": "bottom",
+         "id": "5c43a2ef-a871-5687-ba6b-5825b6bb8b89"
+        },
+        {
+         "group": "left",
+         "id": "4f8f166e-9e3d-5cca-84d4-0dabcddebd0f"
+        }
+       ]
+      },
+      "id": "719af30d-c813-5c1c-acd0-e106fb572100",
+      "data": {
+       "name": "Next.js: middleware + API",
+       "description": "",
+       "type": "tm.Process",
+       "isTrustBoundary": false,
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [
+        {
+         "status": "Mitigated",
+         "severity": "High",
+         "title": "Подделка роли",
+         "type": "Spoofing",
+         "description": "В исходной версии роль хранилась в localStorage — пользователь мог назначить себе роль администратора.",
+         "mitigation": "Роль берётся из БД по сессии на сервере; e2e: 401/403 на всех закрытых маршрутах (НФТ-06).",
+         "modelType": "STRIDE",
+         "number": 1,
+         "score": "",
+         "id": "07303c32-9bb8-51cd-a78c-5cd61af03ea9"
+        },
+        {
+         "status": "Mitigated",
+         "severity": "Medium",
+         "title": "Подбор пароля",
+         "type": "Spoofing",
+         "description": "Перебор паролей к /api/auth/login.",
+         "mitigation": "bcrypt; блокировка 5 неудачных попыток за 10 минут; ответ не раскрывает, существует ли e-mail.",
+         "modelType": "STRIDE",
+         "number": 2,
+         "score": "",
+         "id": "a9908884-77c4-55d4-b5cd-3789b8637995"
+        },
+        {
+         "status": "Mitigated",
+         "severity": "High",
+         "title": "Наставник управляет чужими новичками",
+         "type": "Elevation of privilege",
+         "description": "Наставник меняет назначения или читает вопросы не своих подопечных через API.",
+         "mitigation": "Проверка mentor_id в каждом запросе к /api/mentor/*.",
+         "modelType": "STRIDE",
+         "number": 3,
+         "score": "",
+         "id": "9299c0b0-60f7-55e9-9b7c-a74020622f3c"
+        },
+        {
+         "status": "Open",
+         "severity": "High",
+         "title": "Раскрытие автора анонимного вопроса",
+         "type": "Information disclosure",
+         "description": "US-18: наставник или посторонний узнаёт автора анонимного вопроса через API, логи или экспорт CSV.",
+         "mitigation": "Не отдавать user_id в ответах /api/mentor/questions для анонимных вопросов; исключить их из CSV; автор виден только администратору в журнале. Проверить автотестом до релиза (задача US-18, #26).",
+         "modelType": "STRIDE",
+         "number": 4,
+         "score": "",
+         "id": "fb9be188-1d03-541d-bb5f-434ecb15d5ed"
+        },
+        {
+         "status": "Open",
+         "severity": "Medium",
+         "title": "Спам и оскорбления под прикрытием анонимности",
+         "type": "Repudiation",
+         "description": "Анонимные вопросы используют для оскорблений; без следа нельзя разобрать жалобу (риск R-21).",
+         "mitigation": "Журнал: автор хранится и виден администратору; кнопка «пожаловаться»; правила общения.",
+         "modelType": "STRIDE",
+         "number": 5,
+         "score": "",
+         "id": "a298f0bb-b7a8-5041-b384-bf55017e2e7d"
+        },
+        {
+         "status": "Open",
+         "severity": "Low",
+         "title": "Перегрузка API запросами",
+         "type": "Denial of service",
+         "description": "Массовые запросы к /api/questions и /api/auth/login.",
+         "mitigation": "Лимит размера тела и частоты запросов на прокси Caddy; мониторинг /api/health (НФТ-02).",
+         "modelType": "STRIDE",
+         "number": 6,
+         "score": "",
+         "id": "38630d44-3661-5416-8a3d-e489c64c4258"
+        }
+       ],
+       "hasOpenThreats": true
+      }
+     },
+     {
+      "position": {
+       "x": 680,
+       "y": 120
+      },
+      "size": {
+       "width": 200,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "PostgreSQL: пользователи, сессии, вопросы, прогресс"
+       },
+       "topLine": {
+        "stroke": "#333333",
+        "strokeWidth": 1.5,
+        "strokeDasharray": ""
+       },
+       "bottomLine": {
+        "stroke": "#333333",
+        "strokeWidth": 1.5,
+        "strokeDasharray": ""
+       }
+      },
+      "visible": true,
+      "shape": "store",
+      "zIndex": 1,
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "f1f7163d-7f0f-502f-9b97-4a4afb65a570"
+        },
+        {
+         "group": "right",
+         "id": "6ab08110-1f2f-5de7-9592-d1333a03dde1"
+        },
+        {
+         "group": "bottom",
+         "id": "44404d39-cbb6-5333-bc47-baabaa6c4de9"
+        },
+        {
+         "group": "left",
+         "id": "b0fc0304-ffdc-5f33-aa61-7933150374ba"
+        }
+       ]
+      },
+      "id": "8371c556-9c2b-56c4-9a89-46616dc393c6",
+      "data": {
+       "name": "PostgreSQL: пользователи, сессии, вопросы, прогресс",
+       "description": "",
+       "type": "tm.Store",
+       "isTrustBoundary": false,
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [
+        {
+         "status": "Mitigated",
+         "severity": "High",
+         "title": "Утечка паролей и токенов при краже дампа",
+         "type": "Information disclosure",
+         "description": "Резервная копия или дамп БД попадает к постороннему.",
+         "mitigation": "Пароли — bcrypt; в БД хранится только SHA-256 токена сессии; копии с контрольными суммами на сервере в РК.",
+         "modelType": "STRIDE",
+         "number": 7,
+         "score": "",
+         "id": "080dc976-6c52-5f6b-8ee7-eda5d050e753"
+        },
+        {
+         "status": "Mitigated",
+         "severity": "Medium",
+         "title": "Изменение чужого прогресса",
+         "type": "Tampering",
+         "description": "Запрос отмечает уроки за другого пользователя.",
+         "mitigation": "user_id берётся только из сессии; курс и урок проверяются по каталогу.",
+         "modelType": "STRIDE",
+         "number": 8,
+         "score": "",
+         "id": "9a2a5218-cf75-531a-a21d-25becb15a8a5"
+        }
+       ],
+       "hasOpenThreats": false
+      }
+     },
+     {
+      "position": {
+       "x": 680,
+       "y": 330
+      },
+      "size": {
+       "width": 200,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "Файлы курсов (public/uploads)"
+       },
+       "topLine": {
+        "stroke": "#333333",
+        "strokeWidth": 1.5,
+        "strokeDasharray": ""
+       },
+       "bottomLine": {
+        "stroke": "#333333",
+        "strokeWidth": 1.5,
+        "strokeDasharray": ""
+       }
+      },
+      "visible": true,
+      "shape": "store",
+      "zIndex": 1,
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "8b5d22e7-9e4d-52cf-bc38-31e76ae4c211"
+        },
+        {
+         "group": "right",
+         "id": "0529c4ee-5a7d-503a-9064-55a203071cf1"
+        },
+        {
+         "group": "bottom",
+         "id": "42f1d0d6-e92d-5c9d-b3e6-78a6aebba673"
+        },
+        {
+         "group": "left",
+         "id": "0b4a12f3-a899-542e-959b-e881c2c8fa9e"
+        }
+       ]
+      },
+      "id": "1449523f-85b7-50c4-a741-8d4225dae651",
+      "data": {
+       "name": "Файлы курсов (public/uploads)",
+       "description": "",
+       "type": "tm.Store",
+       "isTrustBoundary": false,
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [
+        {
+         "status": "Mitigated",
+         "severity": "Medium",
+         "title": "Вредоносный файл под видом PDF",
+         "type": "Tampering",
+         "description": "Администратор загружает исполняемый файл с расширением .pdf.",
+         "mitigation": "Белый список PDF/MP4/PPTX + проверка сигнатуры (US-12, браузерный UAT-11).",
+         "modelType": "STRIDE",
+         "number": 9,
+         "score": "",
+         "id": "f4c3e15d-0f71-5717-ac52-56a87f928459"
+        }
+       ],
+       "hasOpenThreats": false
+      }
+     },
+     {
+      "position": {
+       "x": 420,
+       "y": 430
+      },
+      "size": {
+       "width": 140,
+       "height": 100
+      },
+      "attrs": {
+       "text": {
+        "text": "ИИ-маршрутизатор (Ollama, локально)"
+       },
+       "body": {
+        "stroke": "#333333",
+        "strokeWidth": 1.5,
+        "strokeDasharray": ""
+       }
+      },
+      "visible": true,
+      "shape": "process",
+      "zIndex": 1,
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "99983f8c-644c-5391-afc8-43b470ba7004"
+        },
+        {
+         "group": "right",
+         "id": "c516fbef-af12-59b6-aa97-a805d6a39b71"
+        },
+        {
+         "group": "bottom",
+         "id": "c7085e57-e8c9-5c68-8b63-38309666a302"
+        },
+        {
+         "group": "left",
+         "id": "ecd4bc95-5e98-543c-acd0-adec2bba409b"
+        }
+       ]
+      },
+      "id": "4bd9620d-84f2-5952-90d5-39cf8cdcc27d",
+      "data": {
+       "name": "ИИ-маршрутизатор (Ollama, локально)",
+       "description": "",
+       "type": "tm.Process",
+       "isTrustBoundary": false,
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [
+        {
+         "status": "Mitigated",
+         "severity": "High",
+         "title": "Передача ПДн из вопросов во внешний сервис",
+         "type": "Information disclosure",
+         "description": "Текст вопроса может содержать имена и контакты; облачный API вынес бы их за пределы РК.",
+         "mitigation": "Только локальная модель (OLLAMA_URL на сервере); внешние API для ИИ не используются (ADR-0003).",
+         "modelType": "STRIDE",
+         "number": 10,
+         "score": "",
+         "id": "23edb69e-9c41-5cc2-ad2b-e02a5dcf6909"
+        },
+        {
+         "status": "Mitigated",
+         "severity": "Low",
+         "title": "Неверная маршрутизация",
+         "type": "Tampering",
+         "description": "Модель отправляет организационный вопрос к уроку — новичок остаётся без ответа.",
+         "mitigation": "Правило отказа: ответ вне списка → наставник; кнопка «не помогло»; evals: 0 опасных ошибок.",
+         "modelType": "STRIDE",
+         "number": 11,
+         "score": "",
+         "id": "ed6f523a-df99-5137-afc1-22691af27285"
+        }
+       ],
+       "hasOpenThreats": false
+      }
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "targetMarker": {
+         "name": "block"
+        },
+        "strokeDasharray": ""
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "Вход, вопросы, прогресс (HTTPS, cookie httpOnly)",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": 0.5
+       }
+      ],
+      "connector": "smooth",
+      "data": {
+       "type": "tm.Flow",
+       "name": "Вход, вопросы, прогресс (HTTPS, cookie httpOnly)",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": false,
+       "isBidirectional": false,
+       "isEncrypted": true,
+       "isPublicNetwork": true,
+       "protocol": "HTTPS",
+       "threats": [
+        {
+         "status": "Mitigated",
+         "severity": "High",
+         "title": "Перехват сессии",
+         "type": "Information disclosure",
+         "description": "Токен сессии перехватывают в сети или крадут через XSS.",
+         "mitigation": "HTTPS через Caddy; cookie httpOnly, SameSite=Lax, Secure в production.",
+         "modelType": "STRIDE",
+         "number": 12,
+         "score": "",
+         "id": "344e71c0-05ec-5324-b583-59ff92600e25"
+        },
+        {
+         "status": "Mitigated",
+         "severity": "Low",
+         "title": "Открытый редирект после входа",
+         "type": "Spoofing",
+         "description": "Параметр ?next= уводит на фишинговый сайт.",
+         "mitigation": "Разрешены только внутренние пути.",
+         "modelType": "STRIDE",
+         "number": 13,
+         "score": "",
+         "id": "2ebe02b8-fab3-5073-a1b8-4aba65c03046"
+        }
+       ],
+       "isTrustBoundary": false
+      },
+      "id": "e2451275-6123-5e45-b5e3-9d67dda87d32",
+      "source": {
+       "cell": "9c0bdb52-9be4-53a1-afa9-6a82d52fcf4b"
+      },
+      "target": {
+       "cell": "719af30d-c813-5c1c-acd0-e106fb572100"
+      }
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "targetMarker": {
+         "name": "block"
+        },
+        "strokeDasharray": ""
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "SQL-запросы",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": 0.5
+       }
+      ],
+      "connector": "smooth",
+      "data": {
+       "type": "tm.Flow",
+       "name": "SQL-запросы",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": false,
+       "isBidirectional": false,
+       "isEncrypted": false,
+       "isPublicNetwork": false,
+       "protocol": "TCP (внутренняя сеть Docker)",
+       "threats": [],
+       "isTrustBoundary": false
+      },
+      "id": "46b9101b-e675-505f-b7ca-e6a56e4cd72e",
+      "source": {
+       "cell": "719af30d-c813-5c1c-acd0-e106fb572100"
+      },
+      "target": {
+       "cell": "8371c556-9c2b-56c4-9a89-46616dc393c6"
+      }
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "targetMarker": {
+         "name": "block"
+        },
+        "strokeDasharray": ""
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "Чтение и загрузка файлов",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": 0.5
+       }
+      ],
+      "connector": "smooth",
+      "data": {
+       "type": "tm.Flow",
+       "name": "Чтение и загрузка файлов",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": false,
+       "isBidirectional": false,
+       "isEncrypted": false,
+       "isPublicNetwork": false,
+       "protocol": "файловая система",
+       "threats": [],
+       "isTrustBoundary": false
+      },
+      "id": "f5ecbeeb-5603-5c1a-8720-723cf36a4c31",
+      "source": {
+       "cell": "719af30d-c813-5c1c-acd0-e106fb572100"
+      },
+      "target": {
+       "cell": "1449523f-85b7-50c4-a741-8d4225dae651"
+      }
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "targetMarker": {
+         "name": "block"
+        },
+        "strokeDasharray": ""
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "Текст вопроса → тема",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": 0.5
+       }
+      ],
+      "connector": "smooth",
+      "data": {
+       "type": "tm.Flow",
+       "name": "Текст вопроса → тема",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": false,
+       "isBidirectional": false,
+       "isEncrypted": false,
+       "isPublicNetwork": false,
+       "protocol": "HTTP (localhost)",
+       "threats": [],
+       "isTrustBoundary": false
+      },
+      "id": "736d4af5-f94e-5708-847e-472f6579df39",
+      "source": {
+       "cell": "719af30d-c813-5c1c-acd0-e106fb572100"
+      },
+      "target": {
+       "cell": "4bd9620d-84f2-5952-90d5-39cf8cdcc27d"
+      }
+     }
+    ]
+   }
+  ],
+  "diagramTop": 1,
+  "reviewer": "",
+  "threatTop": 13
+ }
+}
