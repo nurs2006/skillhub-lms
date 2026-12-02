@@ -5,8 +5,9 @@ import { TOPIC_LESSON, type Topic } from "@/lib/question-router";
 
 export interface QuestionRow {
   id: number;
-  userId: number;
-  userName?: string;
+  userId: number | null;
+  userName?: string | null;
+  isAnonymous: boolean;
   courseId: string;
   lessonId: string | null;
   text: string;
@@ -20,7 +21,7 @@ export interface QuestionRow {
 }
 
 const COLS = `q.id, q.user_id AS "userId", q.course_id AS "courseId", q.lesson_id AS "lessonId", q.text, q.label, q.source,
-  q.status, q.answer, q.created_at AS "createdAt", q.answered_at AS "answeredAt"`;
+  q.status, q.answer, q.is_anonymous AS "isAnonymous", q.created_at AS "createdAt", q.answered_at AS "answeredAt"`;
 
 export async function withSuggestions(rows: Omit<QuestionRow, "suggestion">[]): Promise<QuestionRow[]> {
   const courses = await readCourses();
@@ -41,10 +42,19 @@ export async function questionsOfUser(userId: number) {
   );
 }
 
-/** Вопросы подопечных наставника (администратор видит все). */
+/**
+ * Вопросы подопечных наставника (администратор видит все).
+ * US-18 / угроза № 4: для анонимного вопроса наставнику не отдаются ни имя, ни user_id.
+ * Администратор видит автора — для разбора жалоб (R-21).
+ */
 export async function questionsForMentor(mentorId: number, isAdmin: boolean) {
   const rows = await query(
-    `SELECT ${COLS}, u.name AS "userName" FROM questions q JOIN users u ON u.id = q.user_id
+    `SELECT q.id,
+            CASE WHEN q.is_anonymous AND NOT $2::boolean THEN NULL ELSE q.user_id END AS "userId",
+            CASE WHEN q.is_anonymous AND NOT $2::boolean THEN NULL ELSE u.name END AS "userName",
+            q.course_id AS "courseId", q.lesson_id AS "lessonId", q.text, q.label, q.source, q.status, q.answer,
+            q.is_anonymous AS "isAnonymous", q.created_at AS "createdAt", q.answered_at AS "answeredAt"
+       FROM questions q JOIN users u ON u.id = q.user_id
       WHERE ($2::boolean OR u.mentor_id = $1)
       ORDER BY (q.status = 'open') DESC, q.created_at DESC LIMIT 200`,
     [mentorId, isAdmin]

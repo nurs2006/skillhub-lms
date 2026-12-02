@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/Button";
 
 interface Q {
   id: number;
-  userName: string;
+  userName: string | null;
+  isAnonymous: boolean;
   text: string;
   label: string;
   source: "llm" | "rules";
@@ -80,7 +81,7 @@ export function MentorQuestions() {
               }`}
             >
               <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-500">
-                <span>{q.userName} · {new Date(q.createdAt).toLocaleString()}</span>
+                <span>{q.userName ?? t("anonymousAuthor")}{q.isAnonymous && q.userName ? ` (${t("anonymousAuthor")})` : ""} · {new Date(q.createdAt).toLocaleString()}</span>
                 <span>
                   {t(`status.${q.status}`)} · {q.source === "llm" ? "AI" : t("rules")}
                   {q.suggestion && q.status !== "open" ? ` → ${lessonTitle(q.suggestion)}` : ""}
