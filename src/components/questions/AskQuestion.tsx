@@ -18,7 +18,7 @@ interface Question {
 }
 
 /** ЛЗ 12: «Задать вопрос» — ИИ предлагает урок или передаёт вопрос наставнику. */
-export function AskQuestion({ courseId, lessonId }: { courseId: string; lessonId: string }) {
+export function AskQuestion({ courseId, lessonId }: { courseId: string; lessonId?: string }) {
   const t = useTranslations("ask");
   const tRoot = useTranslations();
   // Название урока берём из переводов (kk/ru), а не из файла курса — там заголовки могут расходиться с локализацией.

@@ -28,6 +28,7 @@ const PROTECTED_API = [
   ["GET", "/api/progress"],
   ["GET", "/api/me"],
   ["GET", "/api/me/mentor"],
+  ["GET", "/api/faq"],
   ["GET", "/api/mentor/unassigned"],
 ] as const;
 
@@ -38,7 +39,7 @@ d("НФТ-06: закрытые маршруты без входа", () => {
       expect(res.status).toBe(401);
     });
   }
-  for (const page of ["/admin", "/admin/users", "/mentor", "/dashboard"]) {
+  for (const page of ["/admin", "/admin/users", "/mentor", "/dashboard", "/faq"]) {
     it(`${page} → редирект на /login (US-03)`, async () => {
       const res = await fetch(`${BASE}${page}`, { redirect: "manual" });
       expect([302, 307, 308]).toContain(res.status);
@@ -201,5 +202,30 @@ d("US-18 / угроза № 4: анонимный вопрос не раскры
       const qa = forAdmin.questions.find((x: { id: number }) => x.id === created.question.id);
       expect(qa.userName).toBeTruthy();
     }
+  });
+});
+
+d("US-19: FAQ с поиском", () => {
+  it("поиск «ВПР» находит статью за ≤ 1 с; пустой результат — пустой список", async () => {
+    const emp = await loginAs("employee1@demo.local");
+    const t0 = Date.now();
+    const res = await (await fetch(`${BASE}/api/faq?q=${encodeURIComponent("ВПР")}`, { headers: { cookie: emp } })).json();
+    expect(Date.now() - t0).toBeLessThanOrEqual(1000);
+    expect(res.items.length).toBeGreaterThan(0);
+    expect(res.items[0].question).toMatch(/ВПР/);
+    const none = await (await fetch(`${BASE}/api/faq?q=zzzqqq`, { headers: { cookie: emp } })).json();
+    expect(none.items).toEqual([]);
+  });
+  it("сотрудник не может добавлять статьи (403), наставник — может (201)", async () => {
+    const body = JSON.stringify({ question: `Тестовый вопрос ${Date.now()}`, answer: "Тестовый ответ", lang: "ru" });
+    const emp = await loginAs("employee1@demo.local");
+    const r1 = await fetch(`${BASE}/api/faq`, { method: "POST", headers: { "Content-Type": "application/json", cookie: emp }, body });
+    expect(r1.status).toBe(403);
+    const mentor = await loginAs("mentor@demo.local");
+    const r2 = await fetch(`${BASE}/api/faq`, { method: "POST", headers: { "Content-Type": "application/json", cookie: mentor }, body });
+    expect(r2.status).toBe(201);
+    const { id } = await r2.json();
+    const del = await fetch(`${BASE}/api/faq/${id}`, { method: "DELETE", headers: { cookie: mentor } });
+    expect(del.status).toBe(200);
   });
 });

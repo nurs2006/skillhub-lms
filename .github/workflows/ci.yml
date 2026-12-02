@@ -38,7 +38,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run check:i18n
       - run: npm test
-      - run: npm run db:migrate && npm run db:seed
+      - run: npm run db:migrate && npm run db:seed && npm run db:seed-faq
       - run: npm run build
       - name: Integration tests (НФТ-03, НФТ-06)
         run: |

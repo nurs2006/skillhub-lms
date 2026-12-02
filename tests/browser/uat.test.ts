@@ -148,4 +148,19 @@ d("UAT (браузер)", () => {
     }
     await page.close();
   }, 30000);
+
+  it("US-19: FAQ — поиск находит ответ, при пустом результате сразу предлагается вопрос наставнику", async () => {
+    const page = await browser.newPage();
+    await login(page, "employee3@demo.local");
+    await page.waitForURL("**/dashboard");
+    await page.goto(`${BASE}/faq`, { waitUntil: "networkidle" });
+    await page.getByTestId("faq-search").fill("ВПР");
+    // поиск срабатывает с задержкой 250 мс — ждём, пока первым станет результат запроса
+    await page.getByTestId("faq-item").first().filter({ hasText: "ВПР" }).waitFor({ timeout: 10000 });
+    const dir = process.env.UAT_SCREENSHOTS;
+    if (dir) await page.screenshot({ path: path.join(dir, "faq-search.png") });
+    await page.getByTestId("faq-search").fill("zzzqqq");
+    await page.getByTestId("faq-empty").waitFor({ timeout: 10000 });
+    await page.close();
+  }, 30000);
 });

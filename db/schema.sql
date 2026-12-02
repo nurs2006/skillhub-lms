@@ -75,3 +75,14 @@ CREATE INDEX IF NOT EXISTS questions_status_idx ON questions(status);
 
 -- US-18: анонимный вопрос. Автор хранится (виден только администратору — журнал, разбор жалоб), наставнику не отдаётся.
 ALTER TABLE questions ADD COLUMN IF NOT EXISTS is_anonymous BOOLEAN NOT NULL DEFAULT false;
+
+-- US-19: FAQ / база знаний с поиском (наполняют наставники и администратор)
+CREATE TABLE IF NOT EXISTS faq (
+  id          SERIAL PRIMARY KEY,
+  question    TEXT NOT NULL,
+  answer      TEXT NOT NULL,
+  lang        TEXT NOT NULL DEFAULT 'ru' CHECK (lang IN ('kz', 'ru')),
+  created_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
