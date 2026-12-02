@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Пароли CI-окружения — не секреты, используются только во временном контейнере"
+regexes = ['''ci-(admin|demo)-password''', '''ci-only-password''', '''change-me''']

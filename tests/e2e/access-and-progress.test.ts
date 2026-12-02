@@ -1,0 +1,89 @@
+// Интеграционные проверки против запущенного сервера: APP_URL=http://localhost:3000.
+// Нужны демо-данные (SEED_DEMO=1) и пароль в SEED_DEMO_PASSWORD. Без APP_URL тесты пропускаются.
+import { describe, expect, it } from "vitest";
+
+const BASE = process.env.APP_URL;
+const PW = process.env.SEED_DEMO_PASSWORD ?? "";
+const d = BASE ? describe : describe.skip;
+
+async function loginAs(email: string): Promise<string> {
+  const res = await fetch(`${BASE}/api/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password: PW }),
+  });
+  expect(res.status).toBe(200);
+  const cookie = res.headers.get("set-cookie") ?? "";
+  return cookie.split(";")[0];
+}
+
+const PROTECTED_API = [
+  ["GET", "/api/admin/courses"],
+  ["GET", "/api/admin/users"],
+  ["GET", "/api/admin/audit"],
+  ["GET", "/api/uploads"],
+  ["POST", "/api/upload"],
+  ["GET", "/api/mentor/mentees"],
+  ["GET", "/api/mentor/export"],
+  ["GET", "/api/progress"],
+  ["GET", "/api/me"],
+] as const;
+
+d("НФТ-06: закрытые маршруты без входа", () => {
+  for (const [method, path] of PROTECTED_API) {
+    it(`${method} ${path} → 401`, async () => {
+      const res = await fetch(`${BASE}${path}`, { method, redirect: "manual" });
+      expect(res.status).toBe(401);
+    });
+  }
+  for (const page of ["/admin", "/admin/users", "/mentor", "/dashboard"]) {
+    it(`${page} → редирект на /login (US-03)`, async () => {
+      const res = await fetch(`${BASE}${page}`, { redirect: "manual" });
+      expect([302, 307, 308]).toContain(res.status);
+      expect(res.headers.get("location") ?? "").toContain("/login");
+    });
+  }
+});
+
+d("US-02: сотрудник не видит панель наставника и админку", () => {
+  it("403 на чужие API", async () => {
+    const cookie = await loginAs("employee1@demo.local");
+    for (const path of ["/api/mentor/mentees", "/api/admin/users", "/api/uploads"]) {
+      const res = await fetch(`${BASE}${path}`, { headers: { cookie } });
+      expect(res.status).toBe(403);
+    }
+  });
+  it("неверный пароль → 401", async () => {
+    const res = await fetch(`${BASE}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "employee2@demo.local", password: "wrong-password" }),
+    });
+    expect(res.status).toBe(401);
+  });
+});
+
+d("US-04/US-05/НФТ-03: прогресс на сервере переживает смену устройства", () => {
+  it("урок, отмеченный в одной сессии, виден в другой", async () => {
+    const laptop = await loginAs("employee3@demo.local");
+    const res = await fetch(`${BASE}/api/progress`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", cookie: laptop },
+      body: JSON.stringify({ action: "complete", courseId: "course-excel", lessonId: "lesson-3" }),
+    });
+    expect(res.status).toBe(200);
+
+    const phone = await loginAs("employee3@demo.local"); // новая сессия = «другое устройство»
+    const progress = await (await fetch(`${BASE}/api/progress`, { headers: { cookie: phone } })).json();
+    expect(progress.courses["course-excel"].completedLessonIds).toContain("lesson-3");
+    expect(progress.courses["course-excel"].lastLessonId).toBe("lesson-3");
+  });
+
+  it("наставник видит процент подопечного (US-07)", async () => {
+    const cookie = await loginAs("mentor@demo.local");
+    const data = await (await fetch(`${BASE}/api/mentor/mentees`, { headers: { cookie } })).json();
+    const row = data.mentees.find((m: { email: string }) => m.email === "employee3@demo.local");
+    expect(row.courses[0].completedLessons).toBeGreaterThanOrEqual(1);
+    expect(data.mentees.length).toBe(5);
+  });
+});

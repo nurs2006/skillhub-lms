@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
+import { withAdmin } from "@/lib/server/with-admin";
 import type { Course } from "@/lib/types";
 import { readCourses, writeCourses } from "@/lib/db/store";
 import { formToCourse } from "@/lib/db/course-helpers";
 import type { CourseFormData } from "@/lib/types/admin";
 import { generateId, slugify } from "@/lib/utils/slugify";
 
-export async function GET() {
+async function handleGET() {
   try {
     const courses = await readCourses();
     return NextResponse.json(courses);
@@ -14,7 +15,7 @@ export async function GET() {
   }
 }
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   try {
     const body = (await request.json()) as CourseFormData;
     if (!body.title?.trim()) {
@@ -42,3 +43,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Failed to create course" }, { status: 500 });
   }
 }
+
+export const runtime = "nodejs";
+
+export const GET = withAdmin(handleGET);
+export const POST = withAdmin(handlePOST, "create_course");

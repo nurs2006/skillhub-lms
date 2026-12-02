@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withAdmin } from "@/lib/server/with-admin";
 import path from "path";
 import { writeFile } from "fs/promises";
 import {
@@ -6,14 +7,14 @@ import {
   ensureUploadDirs,
   getUploadsDir,
 } from "@/lib/db/store";
-import { validateFile, getUploadSubdir } from "@/lib/utils/file-validation";
+import { validateFile, getUploadSubdir, contentMatchesType } from "@/lib/utils/file-validation";
 import { formatFileSize } from "@/lib/utils/format-file-size";
 import { generateId } from "@/lib/utils/slugify";
 import type { UploadFileType } from "@/lib/utils/file-validation";
 
 export const runtime = "nodejs";
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   try {
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
@@ -43,6 +44,12 @@ export async function POST(request: Request) {
     const filePath = path.join(getUploadsDir(subdir), filename);
 
     const buffer = Buffer.from(await file.arrayBuffer());
+    if (!contentMatchesType(buffer, type)) {
+      return NextResponse.json(
+        { error: "File content does not match its type" },
+        { status: 400 }
+      );
+    }
     await writeFile(filePath, buffer);
 
     const upload = await addUpload({
@@ -63,3 +70,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Upload failed" }, { status: 500 });
   }
 }
+
+export const POST = withAdmin(handlePOST, "upload_file");

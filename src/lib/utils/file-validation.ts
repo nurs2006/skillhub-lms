@@ -17,9 +17,8 @@ const ALLOWED_TYPES: Record<
   presentation: {
     mimeTypes: [
       "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-      "application/vnd.ms-powerpoint",
     ],
-    extensions: [".pptx", ".ppt"],
+    extensions: [".pptx"], // НФТ-14: только PDF, MP4, PPTX
     maxSize: 100 * 1024 * 1024,
   },
 };
@@ -62,4 +61,17 @@ export function getUploadSubdir(type: UploadFileType): string {
     presentation: "presentations",
   };
   return map[type];
+}
+
+/**
+ * US-12 / НФТ-14: проверка содержимого по сигнатуре («магическим байтам»),
+ * чтобы исполняемый файл с переименованным расширением не прошёл проверку.
+ */
+export function contentMatchesType(bytes: Uint8Array, type: UploadFileType): boolean {
+  const ascii = (start: number, text: string) =>
+    text.split("").every((ch, i) => bytes[start + i] === ch.charCodeAt(0));
+  if (type === "pdf") return ascii(0, "%PDF-");
+  if (type === "video") return bytes.length > 12 && ascii(4, "ftyp"); // ISO BMFF (MP4)
+  if (type === "presentation") return bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04; // ZIP (OOXML)
+  return false;
 }

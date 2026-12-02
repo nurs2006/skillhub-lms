@@ -1,5 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { useSession } from "@/context/SessionContext";
+
 import Link from "next/link";
 import {
   Star,
@@ -37,7 +40,14 @@ export function CourseDetailClient({ course: courseProp }: CourseDetailClientPro
   const progress = mounted ? getCourseProgress(course.id) : 0;
   const firstLesson = course.lessons[0];
 
+  const { user } = useSession();
+  const router = useRouter();
+
   const handleStart = () => {
+    if (!user) {
+      router.push(`/login?next=${encodeURIComponent(`/courses/${course.slug}`)}`);
+      return;
+    }
     if (!enrolled) {
       enrollInCourse(course.id);
     }

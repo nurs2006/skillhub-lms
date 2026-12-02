@@ -107,6 +107,8 @@ export interface CourseProgress {
   completedLessonIds: string[];
   startedAt: string;
   lastAccessedAt: string;
+  /** Последний открытый урок — для «продолжить с места» (US-05). */
+  lastLessonId?: string;
 }
 
 export interface StudentProgress {

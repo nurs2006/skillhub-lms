@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
+import { withAdmin } from "@/lib/server/with-admin";
 import type { Lesson } from "@/lib/types";
 import { readCourses, writeCourses } from "@/lib/db/store";
 import { buildMaterials, computeDuration } from "@/lib/db/course-helpers";
 import type { LessonFormData } from "@/lib/types/admin";
 import { generateId, slugify } from "@/lib/utils/slugify";
 
-export async function POST(
+async function handlePOST(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -60,3 +61,7 @@ export async function POST(
     return NextResponse.json({ error: "Failed to create lesson" }, { status: 500 });
   }
 }
+
+export const runtime = "nodejs";
+
+export const POST = withAdmin(handlePOST, "create_lesson");

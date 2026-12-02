@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
 import { FadeIn } from "@/components/ui/Motion";
 import { useTheme } from "@/context/ThemeContext";
-import { mockAuthenticate } from "@/lib/auth";
+import { login, LoginError } from "@/lib/auth";
 
 interface FormErrors {
   email?: string;
@@ -19,13 +18,20 @@ const inputClass =
   "w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition duration-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200/70 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20";
 
 export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
+  );
+}
+
+function LoginForm() {
   const t = useTranslations("login");
-  const router = useRouter();
+  const searchParams = useSearchParams();
   const { theme } = useTheme();
 
   const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-  const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [loginError, setLoginError] = useState("");
@@ -42,8 +48,6 @@ export default function LoginPage() {
 
     if (!password) {
       nextErrors.password = t("errors.passwordRequired");
-    } else if (password.length < 6) {
-      nextErrors.password = t("errors.passwordMin");
     }
 
     setErrors(nextErrors);
@@ -60,10 +64,19 @@ export default function LoginPage() {
     setLoginError("");
 
     try {
-      const session = mockAuthenticate(email, password, rememberMe);
-      router.push(session.role === "admin" ? "/admin" : "/dashboard");
+      const { redirectTo } = await login(email, password);
+      const next = searchParams.get("next");
+      // Разрешаем только внутренние пути, чтобы ?next= нельзя было использовать для редиректа на чужой сайт.
+      const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+      // Полная навигация: сбрасывает клиентский кэш маршрутов, где могли остаться
+      // ответы-редиректы, полученные до входа (prefetch закрытых страниц).
+      window.location.assign(safeNext ?? redirectTo);
     } catch (error) {
-      setLoginError(t("errors.invalidCredentials"));
+      setLoginError(
+        error instanceof LoginError && error.message === "too_many_attempts"
+          ? t("errors.tooManyAttempts")
+          : t("errors.invalidCredentials")
+      );
       setSubmitting(false);
     }
   };
@@ -137,21 +150,6 @@ export default function LoginPage() {
                   ) : null}
                 </div>
 
-                <div className="flex items-center justify-between gap-4 text-sm sm:text-base">
-                  <label className="inline-flex items-center gap-2 text-slate-700 dark:text-slate-200">
-                    <input
-                      type="checkbox"
-                      checked={rememberMe}
-                      onChange={(event) => setRememberMe(event.target.checked)}
-                      className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-slate-600"
-                    />
-                    {t("rememberMe")}
-                  </label>
-                  <Link href="/forgot-password" className="font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
-                    {t("forgotPassword")}
-                  </Link>
-                </div>
-
                 {loginError ? (
                   <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/20 dark:bg-red-950/20 dark:text-red-200">
                     {loginError}
@@ -164,11 +162,8 @@ export default function LoginPage() {
               </form>
             </CardContent>
 
-            <CardFooter className="flex flex-col gap-3 px-8 pb-8 pt-0 text-sm text-slate-600 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-              <p>{t("registerPrompt")}</p>
-              <Link href="/register" className="font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
-                {t("registerLink")}
-              </Link>
+            <CardFooter className="px-8 pb-8 pt-0 text-sm text-slate-600 dark:text-slate-400">
+              <p>{t("accountsByMentor")}</p>
             </CardFooter>
           </Card>
         </FadeIn>

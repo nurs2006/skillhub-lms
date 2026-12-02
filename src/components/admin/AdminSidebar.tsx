@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Users,
+  ScrollText,
   LayoutDashboard,
   BookOpen,
   Upload,
@@ -27,6 +29,9 @@ export function AdminSidebar() {
     { href: "/admin", label: t("dashboard"), icon: LayoutDashboard, exact: true },
     { href: "/admin/courses", label: t("courses"), icon: BookOpen, exact: false },
     { href: "/admin/uploads", label: t("fileLibrary"), icon: Upload, exact: false },
+    { href: "/admin/users", label: t("users"), icon: Users, exact: false },
+    { href: "/admin/audit", label: t("auditLog"), icon: ScrollText, exact: false },
+    { href: "/mentor", label: t("mentorPanel"), icon: GraduationCap, exact: false },
   ];
 
   const isActive = (href: string, exact: boolean) =>

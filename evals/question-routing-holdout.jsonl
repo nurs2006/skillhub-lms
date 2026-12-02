@@ -1,0 +1,20 @@
+{"id": 101, "question": "Как скрыть столбец B?", "label": "interface", "lang": "ru", "hard": false}
+{"id": 102, "question": "Масштабты қалай үлкейтемін, бәрі кішкентай көрінеді", "label": "interface", "lang": "kk", "hard": false}
+{"id": 103, "question": "Где кнопка сохранить как?", "label": "interface", "lang": "ru", "hard": false}
+{"id": 104, "question": "Ұяшыққа жазған санымды қалай түзетемін?", "label": "data_entry", "lang": "kk", "hard": false}
+{"id": 105, "question": "Копировать и вставить только значения без формул", "label": "data_entry", "lang": "ru", "hard": true}
+{"id": 106, "question": "Автозаполнение дней недели не работает", "label": "data_entry", "lang": "ru", "hard": false}
+{"id": 107, "question": "ЕСЛИ функциясын қалай жазамын?", "label": "formulas", "lang": "kk", "hard": false}
+{"id": 108, "question": "Как найти среднее значение по диапазону?", "label": "formulas", "lang": "ru", "hard": false}
+{"id": 109, "question": "Ошибка #ДЕЛ/0! что это значит", "label": "formulas", "lang": "ru", "hard": false}
+{"id": 110, "question": "Как поменять формат чисел на проценты?", "label": "formatting", "lang": "ru", "hard": false}
+{"id": 111, "question": "Мәтінді ортаға туралау", "label": "formatting", "lang": "kk", "hard": false}
+{"id": 112, "question": "Сделать шрифт жирным во всей строке", "label": "formatting", "lang": "ru", "hard": false}
+{"id": 113, "question": "Гистограмма жасау керек айлар бойынша", "label": "charts", "lang": "kk", "hard": true}
+{"id": 114, "question": "Как поменять цвет столбцов на графике?", "label": "charts", "lang": "ru", "hard": true}
+{"id": 115, "question": "Как оставить в таблице только строки за март?", "label": "analysis", "lang": "ru", "hard": true}
+{"id": 116, "question": "Итоги по отделам посчитать быстро", "label": "analysis", "lang": "ru", "hard": true}
+{"id": 117, "question": "Қай бөлімде ең көп сатылым болғанын табу", "label": "analysis", "lang": "kk", "hard": true}
+{"id": 118, "question": "Мне не открывается видео урока", "label": "mentor", "lang": "ru", "hard": false}
+{"id": 119, "question": "Сертификат беріле ме курс соңында?", "label": "mentor", "lang": "kk", "hard": false}
+{"id": 120, "question": "помогите срочно", "label": "mentor", "lang": "ru", "hard": true}

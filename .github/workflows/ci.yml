@@ -1,0 +1,66 @@
+# ЛЗ 10: пайплайн — линт, типы, i18n, модульные тесты, сборка, интеграционные тесты против PostgreSQL,
+# сканирование секретов (gitleaks) и уязвимостей (Trivy). Цель по времени — ≤ 10 минут.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: skillhub
+          POSTGRES_USER: skillhub
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U skillhub" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://skillhub:ci-only-password@localhost:5432/skillhub
+      ADMIN_EMAIL: admin@ci.local
+      ADMIN_PASSWORD: ci-admin-password
+      SEED_DEMO: "1"
+      SEED_DEMO_PASSWORD: ci-demo-password
+      INSECURE_COOKIES: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run check:i18n
+      - run: npm test
+      - run: npm run db:migrate && npm run db:seed
+      - run: npm run build
+      - name: Integration tests (НФТ-03, НФТ-06)
+        run: |
+          npx next start -p 3000 &
+          for i in $(seq 1 30); do curl -sf localhost:3000/api/health && break; sleep 1; done
+          APP_URL=http://localhost:3000 npm run test:e2e
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (НФТ-05)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Trivy (НФТ-05)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL
+          exit-code: "1"

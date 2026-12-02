@@ -1,0 +1,14 @@
+# НФТ-02: проверка доступности пилота каждые 15 минут в рабочие часы (Asia/Almaty = UTC+5).
+# Адрес стенда задаётся в Settings → Secrets and variables → Actions → Variables → PILOT_URL.
+name: Uptime
+on:
+  schedule:
+    - cron: "*/15 3-13 * * 1-5"
+  workflow_dispatch:
+jobs:
+  ping:
+    if: ${{ vars.PILOT_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/healthcheck.sh "${{ vars.PILOT_URL }}"

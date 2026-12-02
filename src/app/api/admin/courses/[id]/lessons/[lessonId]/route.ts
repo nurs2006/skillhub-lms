@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
+import { withAdmin } from "@/lib/server/with-admin";
 import { readCourses, writeCourses } from "@/lib/db/store";
 import { buildMaterials, computeDuration } from "@/lib/db/course-helpers";
 import type { LessonFormData } from "@/lib/types/admin";
 import { slugify } from "@/lib/utils/slugify";
 
-export async function PUT(
+async function handlePUT(
   request: Request,
   { params }: { params: Promise<{ id: string; lessonId: string }> }
 ) {
@@ -63,7 +64,7 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
+async function handleDELETE(
   _request: Request,
   { params }: { params: Promise<{ id: string; lessonId: string }> }
 ) {
@@ -99,3 +100,8 @@ export async function DELETE(
     return NextResponse.json({ error: "Failed to delete lesson" }, { status: 500 });
   }
 }
+
+export const runtime = "nodejs";
+
+export const PUT = withAdmin(handlePUT, "update_lesson");
+export const DELETE = withAdmin(handleDELETE, "delete_lesson");

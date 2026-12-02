@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { ProgressProvider } from "@/context/ProgressContext";
 import { LocaleProvider } from "@/context/LocaleProvider";
+import { SessionProvider } from "@/context/SessionContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     default: "SkillHub",
     template: "%s | SkillHub",
   },
-  description: "SkillHub — modern online learning platform",
+  description: "SkillHub for Teams — корпоративная платформа обучения (kk/ru)",
 };
 
 export default function RootLayout({
@@ -21,9 +22,11 @@ export default function RootLayout({
     <html lang="kk" suppressHydrationWarning>
       <body className="font-sans">
         <LocaleProvider>
-          <ThemeProvider>
-            <ProgressProvider>{children}</ProgressProvider>
-          </ThemeProvider>
+          <SessionProvider>
+            <ThemeProvider>
+              <ProgressProvider>{children}</ProgressProvider>
+            </ThemeProvider>
+          </SessionProvider>
         </LocaleProvider>
       </body>
     </html>

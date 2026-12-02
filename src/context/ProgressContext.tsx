@@ -11,58 +11,97 @@ import {
 import type { StudentProgress, Activity, Course } from "@/lib/types";
 import { calculateProgress } from "@/lib/utils/cn";
 
-const STORAGE_KEY = "skillhub-progress";
+import { useSession } from "@/context/SessionContext";
 
-const defaultProgress: StudentProgress = {
-  enrolledCourseIds: ["course-excel"],
-  courses: {
-    "course-excel": {
-      courseId: "course-excel",
-      completedLessonIds: [],
-      startedAt: new Date().toISOString(),
-      lastAccessedAt: new Date().toISOString(),
-    },
-  },
-};
+/** Ключ старой версии, где прогресс жил только в браузере. Используется один раз для переноса на сервер (риск R-07). */
+const LEGACY_STORAGE_KEY = "skillhub-progress";
+
+const emptyProgress: StudentProgress = { enrolledCourseIds: [], courses: {} };
 
 interface ProgressContextType {
   progress: StudentProgress;
   isEnrolled: (courseId: string) => boolean;
   enrollInCourse: (courseId: string) => void;
   markLessonComplete: (courseId: string, lessonId: string) => void;
+  recordLessonVisit: (courseId: string, lessonId: string) => void;
   isLessonComplete: (courseId: string, lessonId: string) => boolean;
   getCourseProgress: (courseId: string) => number;
   getCompletedCount: (courseId: string) => number;
   getRecentActivity: () => Activity[];
   mounted: boolean;
+  saveError: boolean;
 }
 
 const ProgressContext = createContext<ProgressContextType | undefined>(undefined);
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [progress, setProgress] = useState<StudentProgress>(defaultProgress);
+  const { user, loading } = useSession();
+  const [progress, setProgress] = useState<StudentProgress>(emptyProgress);
   const [mounted, setMounted] = useState(false);
+  const [saveError, setSaveError] = useState(false);
   const [courses, setCourses] = useState<Course[]>([]);
 
   useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        setProgress(JSON.parse(stored));
-      } catch {
-        setProgress(defaultProgress);
-      }
-    }
     fetch("/api/courses")
       .then((r) => r.json())
       .then(setCourses)
       .catch(() => {});
   }, []);
 
+  // US-04: прогресс загружается с сервера после входа.
+  useEffect(() => {
+    if (loading) return;
+    if (!user) {
+      setProgress(emptyProgress);
+      setMounted(true);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacy) {
+          const res = await fetch("/api/progress/import", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: legacy,
+          });
+          if (res.ok) window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+        }
+      } catch {
+        // перенос не критичен — повторится при следующем входе
+      }
+      const res = await fetch("/api/progress", { cache: "no-store" });
+      if (!cancelled && res.ok) setProgress(await res.json());
+      if (!cancelled) setMounted(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [user, loading]);
+
+  const send = useCallback(
+    async (action: "enroll" | "visit" | "complete", courseId: string, lessonId?: string) => {
+      if (!user) return;
+      try {
+        const res = await fetch("/api/progress", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, courseId, lessonId }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        setProgress(await res.json());
+        setSaveError(false);
+      } catch {
+        setSaveError(true);
+      }
+    },
+    [user]
+  );
+
+  /** Оптимистичное обновление интерфейса; источник истины — ответ сервера. */
   const persist = useCallback((updated: StudentProgress) => {
     setProgress(updated);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   }, []);
 
   const isEnrolled = useCallback(
@@ -87,30 +126,47 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         },
       };
       persist(updated);
+      void send("enroll", courseId);
     },
-    [progress, persist]
+    [progress, persist, send]
   );
 
   const markLessonComplete = useCallback(
     (courseId: string, lessonId: string) => {
-      const courseProgress = progress.courses[courseId];
-      if (!courseProgress || courseProgress.completedLessonIds.includes(lessonId)) {
+      const courseProgress = progress.courses[courseId] ?? {
+        courseId,
+        completedLessonIds: [],
+        startedAt: new Date().toISOString(),
+        lastAccessedAt: new Date().toISOString(),
+      };
+      if (courseProgress.completedLessonIds.includes(lessonId)) {
         return;
       }
       const updated: StudentProgress = {
-        ...progress,
+        enrolledCourseIds: progress.enrolledCourseIds.includes(courseId)
+          ? progress.enrolledCourseIds
+          : [...progress.enrolledCourseIds, courseId],
         courses: {
           ...progress.courses,
           [courseId]: {
             ...courseProgress,
             completedLessonIds: [...courseProgress.completedLessonIds, lessonId],
             lastAccessedAt: new Date().toISOString(),
+            lastLessonId: lessonId,
           },
         },
       };
       persist(updated);
+      void send("complete", courseId, lessonId);
     },
-    [progress, persist]
+    [progress, persist, send]
+  );
+
+  const recordLessonVisit = useCallback(
+    (courseId: string, lessonId: string) => {
+      void send("visit", courseId, lessonId);
+    },
+    [send]
   );
 
   const isLessonComplete = useCallback(
@@ -185,11 +241,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         isEnrolled,
         enrollInCourse,
         markLessonComplete,
+        recordLessonVisit,
         isLessonComplete,
         getCourseProgress,
         getCompletedCount,
         getRecentActivity,
         mounted,
+        saveError,
       }}
     >
       {children}

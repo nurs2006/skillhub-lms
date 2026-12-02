@@ -8,6 +8,8 @@ import { FadeIn } from "@/components/ui/Motion";
 import { ClientRouteGuard } from "@/components/auth/ClientRouteGuard";
 import { getCourses, getStudentProfile } from "@/lib/api/courses";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Dashboard",
   description: "Track your learning progress on SkillHub",
@@ -20,7 +22,7 @@ export default async function DashboardPage() {
   ]);
 
   return (
-    <ClientRouteGuard allowedRoles={["student"]}>
+    <ClientRouteGuard allowedRoles={["employee", "mentor", "admin"]}>
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

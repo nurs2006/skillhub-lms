@@ -1,0 +1,27 @@
+{
+  "source": "data/throughput.csv",
+  "weeks_in_history": 78,
+  "mean": 1.42,
+  "median": 1.0,
+  "min": 0,
+  "max": 7,
+  "zero_weeks": 33,
+  "remaining_items": 16,
+  "runs": 10000,
+  "seed": 2026,
+  "forecast_start": "2026-11-09",
+  "percentiles_weeks": {
+    "50": 12,
+    "70": 14,
+    "85": 17,
+    "95": 20
+  },
+  "percentiles_dates": {
+    "50": "2027-02-01",
+    "70": "2027-02-15",
+    "85": "2027-03-08",
+    "95": "2027-03-29"
+  },
+  "naive_mean_weeks": 11.2,
+  "best_week_weeks": 2.3
+}

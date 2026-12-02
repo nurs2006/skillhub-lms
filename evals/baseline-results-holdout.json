@@ -1,0 +1,111 @@
+{
+  "n": 20,
+  "accuracy": 0.3,
+  "macro_f1": 0.269,
+  "f1_by_class": {
+    "analysis": 0.0,
+    "charts": 0.67,
+    "data_entry": 0.5,
+    "formatting": 0.0,
+    "formulas": 0.4,
+    "interface": 0.0,
+    "mentor": 0.32
+  },
+  "hard_accuracy": 0.286,
+  "hard_n": 7,
+  "errors": [
+    {
+      "id": 101,
+      "question": "Как скрыть столбец B?",
+      "gold": "interface",
+      "pred": "mentor"
+    },
+    {
+      "id": 102,
+      "question": "Масштабты қалай үлкейтемін, бәрі кішкентай көрінеді",
+      "gold": "interface",
+      "pred": "mentor"
+    },
+    {
+      "id": 103,
+      "question": "Где кнопка сохранить как?",
+      "gold": "interface",
+      "pred": "mentor"
+    },
+    {
+      "id": 104,
+      "question": "Ұяшыққа жазған санымды қалай түзетемін?",
+      "gold": "data_entry",
+      "pred": "mentor"
+    },
+    {
+      "id": 105,
+      "question": "Копировать и вставить только значения без формул",
+      "gold": "data_entry",
+      "pred": "formulas"
+    },
+    {
+      "id": 108,
+      "question": "Как найти среднее значение по диапазону?",
+      "gold": "formulas",
+      "pred": "mentor"
+    },
+    {
+      "id": 109,
+      "question": "Ошибка #ДЕЛ/0! что это значит",
+      "gold": "formulas",
+      "pred": "mentor"
+    },
+    {
+      "id": 110,
+      "question": "Как поменять формат чисел на проценты?",
+      "gold": "formatting",
+      "pred": "mentor"
+    },
+    {
+      "id": 111,
+      "question": "Мәтінді ортаға туралау",
+      "gold": "formatting",
+      "pred": "mentor"
+    },
+    {
+      "id": 112,
+      "question": "Сделать шрифт жирным во всей строке",
+      "gold": "formatting",
+      "pred": "mentor"
+    },
+    {
+      "id": 113,
+      "question": "Гистограмма жасау керек айлар бойынша",
+      "gold": "charts",
+      "pred": "mentor"
+    },
+    {
+      "id": 115,
+      "question": "Как оставить в таблице только строки за март?",
+      "gold": "analysis",
+      "pred": "mentor"
+    },
+    {
+      "id": 116,
+      "question": "Итоги по отделам посчитать быстро",
+      "gold": "analysis",
+      "pred": "mentor"
+    },
+    {
+      "id": 117,
+      "question": "Қай бөлімде ең көп сатылым болғанын табу",
+      "gold": "analysis",
+      "pred": "mentor"
+    }
+  ],
+  "confusion": {
+    "interface->mentor": 3,
+    "data_entry->mentor": 1,
+    "data_entry->formulas": 1,
+    "formulas->mentor": 2,
+    "formatting->mentor": 3,
+    "charts->mentor": 1,
+    "analysis->mentor": 3
+  }
+}

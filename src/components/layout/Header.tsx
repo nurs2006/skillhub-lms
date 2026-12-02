@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Menu, X, GraduationCap } from "lucide-react";
@@ -10,13 +10,13 @@ import { cn } from "@/lib/utils/cn";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Button } from "@/components/ui/Button";
 import { LogoutButton } from "@/components/auth/LogoutButton";
-import { getSession } from "@/lib/auth";
+import { useSession } from "@/context/SessionContext";
 
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [loggedIn, setLoggedIn] = useState(false);
-  const [session, setSession] = useState(() => getSession());
+  const { user: session } = useSession();
+  const loggedIn = Boolean(session);
   const t = useTranslations("nav");
   const tCommon = useTranslations("common");
 
@@ -25,23 +25,13 @@ export function Header() {
     { href: "/courses", label: t("courses") },
     { href: "/resources", label: t("resources") },
     { href: "/dashboard", label: t("dashboard") },
+    ...(session?.role === "mentor" || session?.role === "admin"
+      ? [{ href: "/mentor", label: t("mentor") }]
+      : []),
+    ...(session?.role === "admin" ? [{ href: "/admin", label: t("admin") }] : []),
     { href: "/about", label: t("about") },
   ];
 
-  useEffect(() => {
-    const current = getSession();
-    setLoggedIn(Boolean(current));
-    setSession(current);
-
-    const onStorage = () => {
-      const s = getSession();
-      setLoggedIn(Boolean(s));
-      setSession(s);
-    };
-    window.addEventListener("storage", onStorage);
-
-    return () => window.removeEventListener("storage", onStorage);
-  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 glass border-b border-slate-200 dark:border-slate-800">
@@ -78,7 +68,7 @@ export function Header() {
             <div className="hidden sm:flex items-center gap-3">
               {session ? (
                 <div className="text-sm text-slate-700 dark:text-slate-300">
-                  {session.name} {"("}{session.role}{")"}
+                  {session.name} {"("}{tCommon(`roles.${session.role}`)}{")"}
                 </div>
               ) : null}
               <div>

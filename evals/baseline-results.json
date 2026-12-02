@@ -1,0 +1,18 @@
+{
+  "n": 36,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "f1_by_class": {
+    "analysis": 1.0,
+    "charts": 1.0,
+    "data_entry": 1.0,
+    "formatting": 1.0,
+    "formulas": 1.0,
+    "interface": 1.0,
+    "mentor": 1.0
+  },
+  "hard_accuracy": 1.0,
+  "hard_n": 8,
+  "errors": [],
+  "confusion": {}
+}

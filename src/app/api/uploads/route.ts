@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
+import { withAdmin } from "@/lib/server/with-admin";
 import { readUploads, deleteUpload } from "@/lib/db/store";
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const type = searchParams.get("type");
@@ -18,7 +19,7 @@ export async function GET(request: Request) {
   }
 }
 
-export async function DELETE(request: Request) {
+async function handleDELETE(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
@@ -38,3 +39,8 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: "Failed to delete upload" }, { status: 500 });
   }
 }
+
+export const runtime = "nodejs";
+
+export const GET = withAdmin(handleGET);
+export const DELETE = withAdmin(handleDELETE, "delete_upload");

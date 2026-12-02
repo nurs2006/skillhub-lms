@@ -1,117 +1,30 @@
-export type AuthRole = "student" | "admin";
+// Клиентские помощники авторизации. Сессия хранится в httpOnly cookie на сервере;
+// браузер не хранит ни токен, ни роль (раньше — localStorage, что позволяло подделать роль).
+import type { PublicUser, Role } from "@/lib/roles";
 
-export interface AuthSession {
-  name: string;
-  email: string;
-  role: AuthRole;
-  token: string;
+export type AuthRole = Role;
+export type { PublicUser };
+
+export class LoginError extends Error {}
+
+export async function login(email: string, password: string): Promise<{ user: PublicUser; redirectTo: string }> {
+  const response = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new LoginError(data.error ?? "invalid_credentials");
+  return data;
 }
 
-export const AUTH_STORAGE_KEY = "skillhub-session";
-
-const mockUsers = [
-  {
-    email: "student@skillhub.com",
-    password: "student123",
-    role: "student" as const,
-    name: "SkillHub Learner",
-  },
-  {
-    email: "admin@skillhub.kz",
-    password: "admin123",
-    role: "admin" as const,
-    name: "SkillHub Admin",
-  },
-];
-
-const normalizeEmail = (email: string) => email.trim().toLowerCase();
-
-export function getSession(): AuthSession | null {
-  if (typeof window === "undefined") {
-    return null;
-  }
-
-  const stored = window.localStorage.getItem(AUTH_STORAGE_KEY) ?? window.sessionStorage.getItem(AUTH_STORAGE_KEY);
-  if (!stored) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(stored) as AuthSession;
-  } catch {
-    return null;
-  }
+export async function logout(): Promise<void> {
+  await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
 }
 
-export function setSession(session: AuthSession, remember = true) {
-  if (typeof window === "undefined") {
-    return;
-  }
-
-  window.localStorage.removeItem(AUTH_STORAGE_KEY);
-  window.sessionStorage.removeItem(AUTH_STORAGE_KEY);
-
-  const storage = remember ? window.localStorage : window.sessionStorage;
-  storage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
-}
-
-export function clearSession() {
-  if (typeof window === "undefined") {
-    return;
-  }
-
-  window.localStorage.removeItem(AUTH_STORAGE_KEY);
-  window.sessionStorage.removeItem(AUTH_STORAGE_KEY);
-}
-
-export function mockAuthenticate(email: string, password: string, remember = true): AuthSession {
-  const normalizedEmail = normalizeEmail(email);
-  // Try to match a mock user by normalized email (handles case/whitespace)
-  const matchedUser = mockUsers.find((u) => normalizeEmail(u.email) === normalizedEmail);
-  if (matchedUser) {
-    if (password !== matchedUser.password) {
-      throw new Error("invalid_credentials");
-    }
-    const session: AuthSession = {
-      name: matchedUser.name,
-      email: matchedUser.email,
-      role: matchedUser.role,
-      token: `mock-session-${Date.now()}`,
-    };
-    setSession(session, remember);
-    return session;
-  }
-
-  // Treat any other email as a student account for the mock system
-  if (password.length < 6) {
-    throw new Error("invalid_credentials");
-  }
-
-  const displayName = email.split("@")[0] || "Student";
-  const session: AuthSession = {
-    name: displayName,
-    email: normalizedEmail,
-    role: "student",
-    token: `mock-session-${Date.now()}`,
-  };
-
-  setSession(session, remember);
-  return session;
-}
-
-export function isAuthenticated(): boolean {
-  return Boolean(getSession());
-}
-
-export function hasRole(role: AuthRole | AuthRole[]): boolean {
-  const session = getSession();
-  if (!session) {
-    return false;
-  }
-
-  if (Array.isArray(role)) {
-    return role.includes(session.role);
-  }
-
-  return session.role === role;
+export async function fetchMe(): Promise<PublicUser | null> {
+  const response = await fetch("/api/me", { cache: "no-store" }).catch(() => null);
+  if (!response || !response.ok) return null;
+  const data = await response.json();
+  return data.user ?? null;
 }

@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useSession } from "@/context/SessionContext";
 import {
   ChevronLeft,
   ChevronRight,
@@ -34,8 +37,15 @@ export function LessonViewer({ course: courseProp, lesson: lessonProp, previous,
   const lesson = useLocalizedLesson(lessonProp, courseProp);
   const tLessons = useTranslations("lessons");
   const tCommon = useTranslations("common");
-  const { isLessonComplete, markLessonComplete, mounted } = useProgress();
+  const { isLessonComplete, markLessonComplete, recordLessonVisit, mounted, saveError } = useProgress();
+  const { user } = useSession();
+  const router = useRouter();
   const completed = mounted && isLessonComplete(course.id, lesson.id);
+
+  // US-05: запоминаем последний открытый урок на сервере.
+  useEffect(() => {
+    if (user) recordLessonVisit(courseProp.id, lessonProp.id);
+  }, [user, courseProp.id, lessonProp.id, recordLessonVisit]);
 
   const previousTitle =
     previous && course.lessons.find((l) => l.id === previous.id)?.title;
@@ -48,6 +58,10 @@ export function LessonViewer({ course: courseProp, lesson: lessonProp, previous,
   );
 
   const handleMarkComplete = () => {
+    if (!user) {
+      router.push(`/login?next=${encodeURIComponent(`/courses/${course.slug}/lessons/${lesson.slug}`)}`);
+      return;
+    }
     markLessonComplete(course.id, lesson.id);
   };
 
@@ -74,6 +88,11 @@ export function LessonViewer({ course: courseProp, lesson: lessonProp, previous,
             <CheckCircle2 className="h-4 w-4" />
             {completed ? tLessons("completed") : tLessons("markComplete")}
           </Button>
+          {saveError ? (
+            <p role="alert" className="w-full text-sm text-red-600 dark:text-red-400">
+              {tLessons("saveError")}
+            </p>
+          ) : null}
         </div>
       </FadeIn>
 

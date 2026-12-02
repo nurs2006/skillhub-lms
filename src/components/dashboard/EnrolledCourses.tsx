@@ -45,11 +45,17 @@ export function EnrolledCourses({ courses }: EnrolledCoursesProps) {
       {enrolled.map((course) => {
         const courseProgress = mounted ? getCourseProgress(course.id) : 0;
         const completed = mounted ? getCompletedCount(course.id) : 0;
+        // US-05: продолжить с последнего открытого урока (позиция хранится на сервере),
+        // иначе — с первого незавершённого.
+        const lastLesson = course.lessons.find(
+          (l) => l.id === progress.courses[course.id]?.lastLessonId
+        );
         const firstIncomplete = course.lessons.find(
           (l) => !progress.courses[course.id]?.completedLessonIds.includes(l.id)
         );
-        const continueUrl = firstIncomplete
-          ? `/courses/${course.slug}/lessons/${firstIncomplete.slug}`
+        const resumeLesson = lastLesson ?? firstIncomplete;
+        const continueUrl = resumeLesson
+          ? `/courses/${course.slug}/lessons/${resumeLesson.slug}`
           : `/courses/${course.slug}`;
 
         return (

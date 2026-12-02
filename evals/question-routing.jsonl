@@ -1,0 +1,36 @@
+{"id": 1, "question": "Excel-де жаңа парақты қалай қосамын?", "label": "interface", "lang": "kk", "hard": false}
+{"id": 2, "question": "Таспадағы Басты бет қойындысы қайда?", "label": "interface", "lang": "kk", "hard": false}
+{"id": 3, "question": "Как закрепить верхнюю строку, чтобы она не прокручивалась?", "label": "interface", "lang": "ru", "hard": false}
+{"id": 4, "question": "Где находится строка формул?", "label": "formulas", "lang": "ru", "hard": true}
+{"id": 5, "question": "Как переименовать лист?", "label": "interface", "lang": "ru", "hard": false}
+{"id": 6, "question": "Ұяшыққа күнді қалай енгіземін?", "label": "data_entry", "lang": "kk", "hard": false}
+{"id": 7, "question": "Как быстро заполнить столбец числами от 1 до 100?", "label": "data_entry", "lang": "ru", "hard": false}
+{"id": 8, "question": "Как отменить последнее действие, если я удалил данные?", "label": "data_entry", "lang": "ru", "hard": false}
+{"id": 9, "question": "Мәтінді бірнеше жолға қалай бөлемін бір ұяшықта?", "label": "data_entry", "lang": "kk", "hard": false}
+{"id": 10, "question": "Как удалить дубликаты в списке?", "label": "analysis", "lang": "ru", "hard": true}
+{"id": 11, "question": "ВПР қалай жұмыс істейді?", "label": "formulas", "lang": "kk", "hard": false}
+{"id": 12, "question": "Почему формула показывает #ЗНАЧ!?", "label": "formulas", "lang": "ru", "hard": false}
+{"id": 13, "question": "Как посчитать сумму столбца?", "label": "formulas", "lang": "ru", "hard": false}
+{"id": 14, "question": "СУММЕСЛИ мен СЧЁТЕСЛИ айырмашылығы қандай?", "label": "formulas", "lang": "kk", "hard": false}
+{"id": 15, "question": "Как сделать абсолютную ссылку $A$1?", "label": "formulas", "lang": "ru", "hard": false}
+{"id": 16, "question": "Формуланы басқа ұяшықтарға көшіргенде қате шығады", "label": "formulas", "lang": "kk", "hard": false}
+{"id": 17, "question": "Как сделать границы у таблицы?", "label": "formatting", "lang": "ru", "hard": false}
+{"id": 18, "question": "Ұяшықтың түсін қалай өзгертемін?", "label": "formatting", "lang": "kk", "hard": false}
+{"id": 19, "question": "Как объединить ячейки в заголовке?", "label": "formatting", "lang": "ru", "hard": false}
+{"id": 20, "question": "Как выделить красным все значения меньше нуля?", "label": "formatting", "lang": "ru", "hard": true}
+{"id": 21, "question": "Шартты пішімдеу арқылы ең үлкен 10 мәнді белгілеу", "label": "formatting", "lang": "kk", "hard": false}
+{"id": 22, "question": "Как построить круговую диаграмму?", "label": "charts", "lang": "ru", "hard": false}
+{"id": 23, "question": "Диаграммаға атау қалай қосамын?", "label": "charts", "lang": "kk", "hard": false}
+{"id": 24, "question": "График по месяцам выглядит неправильно, оси перепутаны", "label": "charts", "lang": "ru", "hard": false}
+{"id": 25, "question": "Как добавить подписи данных на столбцы?", "label": "charts", "lang": "ru", "hard": true}
+{"id": 26, "question": "Как сделать сводную таблицу?", "label": "analysis", "lang": "ru", "hard": false}
+{"id": 27, "question": "Деректерді сүзгі арқылы қалай іріктеймін?", "label": "analysis", "lang": "kk", "hard": false}
+{"id": 28, "question": "Как отсортировать по двум столбцам сразу?", "label": "analysis", "lang": "ru", "hard": false}
+{"id": 29, "question": "Жиынтық кестеде орташа мәнді қалай шығарамын?", "label": "analysis", "lang": "kk", "hard": false}
+{"id": 30, "question": "Не могу войти в SkillHub, пароль не подходит", "label": "mentor", "lang": "ru", "hard": false}
+{"id": 31, "question": "Қорытынды жобаны қашан тапсыру керек?", "label": "mentor", "lang": "kk", "hard": false}
+{"id": 32, "question": "Можно перенести дедлайн по курсу?", "label": "mentor", "lang": "ru", "hard": false}
+{"id": 33, "question": "Компанияда қандай есептер Excel-де жасалады?", "label": "mentor", "lang": "kk", "hard": true}
+{"id": 34, "question": "excel", "label": "mentor", "lang": "mix", "hard": true}
+{"id": 35, "question": "сводная кесте не обновляется", "label": "analysis", "lang": "mix", "hard": true}
+{"id": 36, "question": "формула не считает, просто текст видно", "label": "formulas", "lang": "ru", "hard": true}
