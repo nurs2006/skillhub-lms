@@ -8,7 +8,7 @@ docker compose up -d --build
 docker compose exec app node scripts/db-seed.mjs   # создать администратора
 ./scripts/healthcheck.sh http://localhost:3000
 ```
-Резервное копирование — cron на хосте: `15 2 * * * cd /opt/skillhub && ./scripts/backup.sh >> backups/backup.log 2>&1`.
+Резервное копирование в Docker-развёртывании — cron на хосте: `15 2 * * * cd /opt/skillhub-lms && ./scripts/docker-backup.sh >> backups/backup.log 2>&1` (восстановление — `./scripts/docker-restore.sh`). Без Docker — `scripts/backup.sh` / `restore.sh`. Production с HTTPS: `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build` (см. [GUIDE.md](../GUIDE.md)).
 
 ## Сценарий: «Сайт открывается, но вход не работает / прогресс не сохраняется»
 **Признак:** пользователи сообщают «после входа снова страница входа» или «урок не отмечается»; `/api/health` → 503 или `db: down`.

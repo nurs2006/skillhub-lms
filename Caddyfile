@@ -1,0 +1,9 @@
+# HTTPS-прокси для пилота: сертификат Let's Encrypt выпускается автоматически.
+# Домен задаётся переменной DOMAIN в .env (A-запись домена должна указывать на IP сервера).
+{$DOMAIN} {
+	encode gzip
+	request_body {
+		max_size 600MB
+	}
+	reverse_proxy app:3000
+}

@@ -10,7 +10,7 @@ docker compose up -d --build
 docker compose exec app node scripts/db-seed.mjs   # әкімшіні құру
 ./scripts/healthcheck.sh http://localhost:3000
 ```
-Күнделікті резервтік көшірме — хосттағы cron: `15 2 * * * cd /opt/skillhub && ./scripts/backup.sh >> backups/backup.log 2>&1`.
+Күнделікті резервтік көшірме (Docker) — хосттағы cron: `15 2 * * * cd /opt/skillhub-lms && ./scripts/docker-backup.sh >> backups/backup.log 2>&1`; қалпына келтіру — `./scripts/docker-restore.sh`. HTTPS-пен production: `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build`.
 
 ## Сценарий: «Сайт ашылады, бірақ кіру жұмыс істемейді / прогресс сақталмайды»
 **Белгісі:** пайдаланушылар «кіргеннен кейін қайтадан кіру беті шығады» немесе «сабақ белгіленбейді» дейді; `/api/health` → 503 немесе `db: down`.

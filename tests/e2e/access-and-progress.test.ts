@@ -84,7 +84,7 @@ d("US-04/US-05/НФТ-03: прогресс на сервере пережива�
     const data = await (await fetch(`${BASE}/api/mentor/mentees`, { headers: { cookie } })).json();
     const row = data.mentees.find((m: { email: string }) => m.email === "employee3@demo.local");
     expect(row.courses[0].completedLessons).toBeGreaterThanOrEqual(1);
-    expect(data.mentees.length).toBe(5);
+    expect(data.mentees.length).toBeGreaterThanOrEqual(5); // UAT может добавить подопечных
   });
 });
 
