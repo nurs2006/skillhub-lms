@@ -29,6 +29,7 @@ export function AskQuestion({ courseId, lessonId }: { courseId: string; lessonId
   const { user } = useSession();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [anonymous, setAnonymous] = useState(false);
   const [questions, setQuestions] = useState<Question[]>([]);
 
   useEffect(() => {
@@ -47,7 +48,7 @@ export function AskQuestion({ courseId, lessonId }: { courseId: string; lessonId
     const res = await fetch("/api/questions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ courseId, lessonId, text }),
+      body: JSON.stringify({ courseId, lessonId, text, anonymous }),
     });
     if (res.ok) {
       const { question } = await res.json();
@@ -82,6 +83,10 @@ export function AskQuestion({ courseId, lessonId }: { courseId: string; lessonId
           {busy ? t("sending") : t("send")}
         </Button>
       </form>
+      <label className="mt-2 inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+        <input type="checkbox" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} />
+        {t("anonymous")}
+      </label>
 
       {questions.length > 0 ? (
         <ul className="mt-5 space-y-3">
