@@ -1,0 +1,211 @@
+{
+ "noExperience": [
+  {
+   "title": "Программист 1С",
+   "from": 200000,
+   "to": 250000,
+   "type": "на руки",
+   "gross_mid": 250000
+  },
+  {
+   "title": "Full Stack Test Engineer Trainee",
+   "from": 300000,
+   "to": 300000,
+   "type": "до вычета налогов",
+   "gross_mid": 300000
+  },
+  {
+   "title": "IOS Trainee",
+   "from": 270000,
+   "to": 270000,
+   "type": "до вычета налогов",
+   "gross_mid": 270000
+  },
+  {
+   "title": "JavaScript Trainee",
+   "from": 270000,
+   "to": 270000,
+   "type": "до вычета налогов",
+   "gross_mid": 270000
+  },
+  {
+   "title": "JavaScript Trainee",
+   "from": 270000,
+   "to": 270000,
+   "type": "до вычета налогов",
+   "gross_mid": 270000
+  }
+ ],
+ "between1And3": [
+  {
+   "title": "AI-инженер / Forward Deployed Engineer",
+   "from": 600000,
+   "to": 1000000,
+   "type": "на руки",
+   "gross_mid": 888889
+  },
+  {
+   "title": "Инженер-программист",
+   "from": 250000,
+   "to": 500000,
+   "type": "на руки",
+   "gross_mid": 416667
+  },
+  {
+   "title": "Программист",
+   "from": 250000,
+   "to": 262000,
+   "type": "до вычета налогов",
+   "gross_mid": 256000
+  },
+  {
+   "title": "Программист",
+   "from": 250000,
+   "to": 250000,
+   "type": "на руки",
+   "gross_mid": 277778
+  },
+  {
+   "title": "Fullstack-разработчик",
+   "from": 600000,
+   "to": 1000000,
+   "type": "на руки",
+   "gross_mid": 888889
+  },
+  {
+   "title": "FullStack Web разработчик (PHP / Yii, Laravel, Middle)",
+   "from": 500000,
+   "to": 600000,
+   "type": "на руки",
+   "gross_mid": 611111
+  },
+  {
+   "title": "Программист 1С",
+   "from": 800000,
+   "to": 800000,
+   "type": "на руки",
+   "gross_mid": 888889
+  },
+  {
+   "title": "CAM-программист ЧПУ — hyperMILL, 3-осевое и 5-осевое фрезерование",
+   "from": 500000,
+   "to": 800000,
+   "type": "на руки",
+   "gross_mid": 722222
+  },
+  {
+   "title": "Разработчик/Программист 1С",
+   "from": 900000,
+   "to": 1200000,
+   "type": "на руки",
+   "gross_mid": 1166667
+  },
+  {
+   "title": "Shopify-специалист по созданию и развитию интернет-магазинов (AI / SEO / E-commerce)",
+   "from": 250000,
+   "to": 450000,
+   "type": "до вычета налогов",
+   "gross_mid": 350000
+  },
+  {
+   "title": "1С разработчик (только г,Алматы!!!)",
+   "from": 600000,
+   "to": 750000,
+   "type": "на руки",
+   "gross_mid": 750000
+  },
+  {
+   "title": "Full-Stack разработчик / Программист",
+   "from": 300000,
+   "to": 350000,
+   "type": "на руки",
+   "gross_mid": 361111
+  },
+  {
+   "title": "Программист 1С/IT Specialist",
+   "from": 500000,
+   "to": 600000,
+   "type": "на руки",
+   "gross_mid": 611111
+  },
+  {
+   "title": "Программист 1С",
+   "from": 252000,
+   "to": 631000,
+   "type": "до вычета налогов",
+   "gross_mid": 441500
+  },
+  {
+   "title": "Edtech developer",
+   "from": 50000,
+   "to": 300000,
+   "type": "до вычета налогов",
+   "gross_mid": 175000
+  }
+ ],
+ "between3And6": [
+  {
+   "title": "Python-разработчик",
+   "from": 500000,
+   "to": 750000,
+   "type": "до вычета налогов",
+   "gross_mid": 625000
+  },
+  {
+   "title": "Инженер-программист АСУ ТП",
+   "from": 450000,
+   "to": 1200000,
+   "type": "на руки",
+   "gross_mid": 916667
+  },
+  {
+   "title": "PHP Backend-разработчик Krisha.kz",
+   "from": 1350000,
+   "to": 1750000,
+   "type": "на руки",
+   "gross_mid": 1722222
+  },
+  {
+   "title": "Middle Frontend-разработчик",
+   "from": 400000,
+   "to": 700000,
+   "type": "на руки",
+   "gross_mid": 611111
+  },
+  {
+   "title": "Фронтенд-разработчик / Frontend Developer (React)",
+   "from": 320000,
+   "to": 540000,
+   "type": "до вычета налогов",
+   "gross_mid": 430000
+  },
+  {
+   "title": "Печатник в полиграфию / печатник на цифровое оборудование",
+   "from": 250000,
+   "to": 500000,
+   "type": "до вычета налогов",
+   "gross_mid": 375000
+  },
+  {
+   "title": "Программист 1C",
+   "from": 1000000,
+   "to": 1500000,
+   "type": "на руки",
+   "gross_mid": 1388889
+  },
+  {
+   "title": "Разработчик С++",
+   "from": 300000,
+   "to": 1000000,
+   "type": "на руки",
+   "gross_mid": 722222
+  },
+  {
+   "title": "Middle Backend Developer (Node.js)",
+   "from": 500000,
+   "to": 850000,
+   "type": "на руки",
+   "gross_mid": 750000
+  }
+ ]
+}
