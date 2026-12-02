@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProfileCard } from "@/components/dashboard/ProfileCard";
+import { MyMentor } from "@/components/dashboard/MyMentor";
 import { StatsOverview } from "@/components/dashboard/StatsOverview";
 import { EnrolledCourses } from "@/components/dashboard/EnrolledCourses";
 import { ProgressChart } from "@/components/dashboard/ProgressChart";
@@ -40,6 +41,7 @@ export default async function DashboardPage() {
         <div className="space-y-8">
           <FadeIn delay={0.05}>
             <ProfileCard profile={profile} />
+            <div className="mt-4"><MyMentor /></div>
           </FadeIn>
 
           <FadeIn delay={0.1}>

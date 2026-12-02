@@ -27,6 +27,8 @@ const PROTECTED_API = [
   ["GET", "/api/mentor/export"],
   ["GET", "/api/progress"],
   ["GET", "/api/me"],
+  ["GET", "/api/me/mentor"],
+  ["GET", "/api/mentor/unassigned"],
 ] as const;
 
 d("НФТ-06: закрытые маршруты без входа", () => {
@@ -116,5 +118,54 @@ d("ЛЗ 12: вопрос сотрудника маршрутизируется �
   it("без входа — 401", async () => {
     const res = await fetch(`${BASE}/api/questions`);
     expect(res.status).toBe(401);
+  });
+});
+
+d("US-20: наставник берёт новичка под крыло", () => {
+  it("новичок без наставника виден в списке, закрепляется один раз, видит имя наставника", async () => {
+    if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) return;
+    const res = await fetch(`${BASE}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD }),
+    });
+    const admin = (res.headers.get("set-cookie") ?? "").split(";")[0];
+    const email = `wing-${Date.now()}@demo.local`;
+    const created = await fetch(`${BASE}/api/admin/users`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", cookie: admin },
+      body: JSON.stringify({ name: "Новичок без наставника", email, password: PW, role: "employee" }),
+    });
+    expect(created.status).toBe(201);
+    const { id } = await created.json();
+
+    const mentor = await loginAs("mentor@demo.local");
+    const list = await (await fetch(`${BASE}/api/mentor/unassigned`, { headers: { cookie: mentor } })).json();
+    expect(list.users.some((u: { id: number }) => u.id === id)).toBe(true);
+
+    const take = () =>
+      fetch(`${BASE}/api/mentor/take`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", cookie: mentor },
+        body: JSON.stringify({ userId: id }),
+      });
+    expect((await take()).status).toBe(200);
+    expect((await take()).status).toBe(409); // негатив: у новичка уже есть наставник
+
+    const mentees = await (await fetch(`${BASE}/api/mentor/mentees`, { headers: { cookie: mentor } })).json();
+    expect(mentees.mentees.some((m: { id: number }) => m.id === id)).toBe(true);
+
+    const newbie = await loginAs(email);
+    const me = await (await fetch(`${BASE}/api/me/mentor`, { headers: { cookie: newbie } })).json();
+    expect(me.mentor.name).toBe("Демо наставник");
+  });
+  it("сотрудник не может брать под крыло (403)", async () => {
+    const emp = await loginAs("employee1@demo.local");
+    const res = await fetch(`${BASE}/api/mentor/take`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", cookie: emp },
+      body: JSON.stringify({ userId: 1 }),
+    });
+    expect(res.status).toBe(403);
   });
 });
