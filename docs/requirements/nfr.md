@@ -6,7 +6,7 @@
 | НФТ-02 | Доступность | ≥ 99 % в рабочие часы за 2 недели | `/api/health` + [uptime.yml](../../.github/workflows/uptime.yml) | 🟡 после развёртывания |
 | НФТ-03 | Целостность | 0 потерь в 100 прогонах «смена устройства» | e2e-тест | 🟡 тест есть (1 прогон); цикл ×100 [?] |
 | НФТ-04 | Пароли | Только хэш bcrypt | Код-ревью `src/lib/server/auth.ts` | ✅ |
-| НФТ-05 | Секреты и уязвимости | 0 критичных находок, 0 секретов | gitleaks + Trivy в CI | 🟡 `npm audit`: 0 critical; CI security-job исправлен 02.12 (версия trivy-action) — см. [scan-results](../security/scan-results.md) |
+| НФТ-05 | Секреты и уязвимости | 0 критичных находок, 0 секретов | gitleaks + Trivy в CI | ✅ CI 02.12: gitleaks — 0 секретов, Trivy — 0 critical; `npm audit` — 0 critical ([scan-results](../security/scan-results.md)) |
 | НФТ-06 | Контроль доступа | 100 % закрытых маршрутов → 401/403 без входа | e2e по списку маршрутов | ✅ 14/14 (+ /api/questions) |
 | НФТ-07 | Резервные копии | Ежедневно; восстановление ≤ 30 мин | `scripts/backup.sh`, `restore.sh` | ✅ локальные учения: < 1 с на тестовых данных |
 | НФТ-08 | Локализация | 100 % строк на kk и ru | `npm run check:i18n` | ✅ 416/416 ключей |
