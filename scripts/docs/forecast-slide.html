@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Когда будет готово</title>
+<style>
+body{margin:0;width:1600px;height:900px;font-family:Inter,Arial,sans-serif;background:#fff;color:#0f172a}
+.wrap{padding:56px 72px}
+h1{font-size:46px;margin:0 0 6px}
+.sub{color:#475569;font-size:22px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th,td{padding:12px 14px;border-bottom:1px solid #e2e8f0;text-align:left}
+th{background:#dcfce7;font-size:20px}
+.big{font-size:30px;font-weight:700;color:#15803d}
+.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:22px 26px;margin-bottom:18px;font-size:21px;line-height:1.45}
+.card h3{margin:0 0 8px;font-size:22px}
+.ask{background:#fef9c3;border-color:#facc15}
+.foot{position:absolute;bottom:30px;left:72px;font-size:16px;color:#64748b}
+</style>
+<div class="wrap">
+<h1>Когда будет готово: 6 оставшихся MVP-историй</h1>
+<div class="sub">SkillHub for Teams · прогноз Монте-Карло, 10 000 прогонов · отсчёт от 07.12.2026 (старт Спринта 1)</div>
+<div class="grid">
+<div>
+<table>
+<tr><th>Уверенность</th><th>Готово не позже</th></tr>
+<tr><td>50 %</td><td class="big">11.01.2027</td></tr>
+<tr><td>70 %</td><td>18.01.2027</td></tr>
+<tr><td>85 %</td><td class="big">01.02.2027</td></tr>
+<tr><td>95 %</td><td>15.02.2027</td></tr>
+</table>
+<p style="font-size:22px;margin-top:22px">К началу защиты (21.12) — вероятность <b>15 %</b>.<br>US-18 анонимный вопрос · US-19 FAQ · US-20 «под крыло» · US-11 курс · US-14 бэкап на сервере · US-16 runbook</p>
+</div>
+<div>
+<div class="card"><h3>Допущения</h3>Темп взят из истории открытого репозитория (78 недель, 42 % недель без результата). Наш реальный темп пока выше — прогноз осторожный.</div>
+<div class="card"><h3>Что может изменить прогноз</h3>Сервер пилота (D-01), список частых вопросов от наставников (D-05), реальный темп в Спринте 1.</div>
+<div class="card ask"><h3>Предложение</h3>14.12 — релиз v1.0 без US-18…20; к 21.12 — анонимный вопрос и «под крыло» (S); FAQ — к 11.01 (P50). Решение нужно до 09.12; по умолчанию режем объём, а не проверки.</div>
+</div>
+</div>
+</div>
+<div class="foot">Расчёт: notebooks/monte_carlo.ipynb · данные: data/throughput.csv · github.com/nurs2006/skillhub-lms</div>
+</html>
