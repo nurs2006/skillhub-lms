@@ -65,7 +65,7 @@ export function FaqSearch() {
       </div>
 
       <div className="relative">
-        <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+        <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}

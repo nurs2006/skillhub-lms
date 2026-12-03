@@ -200,7 +200,7 @@ export function MentorPanel() {
                     </td>
                     <td className="py-3 pr-4">
                       {m.courses.length === 0 ? (
-                        <span className="text-slate-400">{t("noCourses")}</span>
+                        <span className="text-slate-500">{t("noCourses")}</span>
                       ) : (
                         <ul className="space-y-1">
                           {m.courses.map((c) => (

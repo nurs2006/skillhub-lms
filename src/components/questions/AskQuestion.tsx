@@ -119,7 +119,7 @@ export function AskQuestion({ courseId, lessonId }: { courseId: string; lessonId
           ))}
         </ul>
       ) : null}
-      <p className="mt-4 text-xs text-slate-400">{t("disclosure")}</p>
+      <p className="mt-4 text-xs text-slate-600 dark:text-slate-400">{t("disclosure")}</p>
     </Card>
   );
 }
