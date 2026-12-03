@@ -76,6 +76,10 @@ CREATE INDEX IF NOT EXISTS questions_status_idx ON questions(status);
 -- US-18: анонимный вопрос. Автор хранится (виден только администратору — журнал, разбор жалоб), наставнику не отдаётся.
 ALTER TABLE questions ADD COLUMN IF NOT EXISTS is_anonymous BOOLEAN NOT NULL DEFAULT false;
 
+-- ИИ-помощник v2: ответ по материалам курса со ссылками на источники (ADR-0005). NULL — модель не ответила.
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS ai_answer TEXT;
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS ai_sources JSONB;
+
 -- US-19: FAQ / база знаний с поиском (наполняют наставники и администратор)
 CREATE TABLE IF NOT EXISTS faq (
   id          SERIAL PRIMARY KEY,

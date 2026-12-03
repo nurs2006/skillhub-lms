@@ -3,21 +3,31 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { MessageCircleQuestion, Sparkles } from "lucide-react";
+import { BookOpen, HelpCircle, MessageCircleQuestion, Sparkles } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { useSession } from "@/context/SessionContext";
+
+interface Source {
+  n: number;
+  kind: "notes" | "pdf" | "slides" | "faq";
+  title: string;
+  courseSlug?: string;
+  lessonSlug?: string;
+}
 
 interface Question {
   id: number;
   text: string;
   status: "suggested" | "open" | "answered";
   answer: string | null;
+  aiAnswer: string | null;
+  aiSources: Source[] | null;
   source: "llm" | "rules";
   suggestion: { courseSlug: string; lessonSlug: string; lessonTitle: string } | null;
 }
 
-/** ЛЗ 12: «Задать вопрос» — ИИ предлагает урок или передаёт вопрос наставнику. */
+/** «Задать вопрос»: ИИ-помощник отвечает по материалам курса со ссылками на источники, иначе — урок по теме или наставник. */
 export function AskQuestion({ courseId, lessonId }: { courseId: string; lessonId?: string }) {
   const t = useTranslations("ask");
   const tRoot = useTranslations();
@@ -58,6 +68,26 @@ export function AskQuestion({ courseId, lessonId }: { courseId: string; lessonId
     setBusy(false);
   };
 
+  const sourceList = (sources: Source[]) => (
+    <ul className="mt-1 space-y-1">
+      {sources.map((s) => (
+        <li key={s.n} className="flex items-start gap-1.5 text-xs">
+          {s.kind === "faq" ? <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" /> : <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" />}
+          <span className="text-slate-500">[{s.n}]</span>
+          {s.kind === "faq" ? (
+            <Link href="/faq" className="text-brand-700 hover:underline dark:text-brand-400">{t("faqSource")}: {s.title}</Link>
+          ) : s.courseSlug && s.lessonSlug ? (
+            <Link href={`/courses/${s.courseSlug}/lessons/${s.lessonSlug}`} className="text-brand-700 hover:underline dark:text-brand-400">
+              {t("lessonSource")}: {lessonTitle({ courseSlug: s.courseSlug, lessonSlug: s.lessonSlug, lessonTitle: s.title })}
+            </Link>
+          ) : (
+            <span>{s.title}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+
   const escalate = async (id: number) => {
     const res = await fetch(`/api/questions/${id}/escalate`, { method: "POST" });
     if (res.ok) setQuestions((prev) => prev.map((q) => (q.id === id ? { ...q, status: "open" } : q)));
@@ -93,7 +123,27 @@ export function AskQuestion({ courseId, lessonId }: { courseId: string; lessonId
           {questions.map((q) => (
             <li key={q.id} data-testid="question" className="rounded-lg border border-slate-100 p-3 text-sm dark:border-slate-800">
               <p className="font-medium text-slate-900 dark:text-white">{q.text}</p>
-              {q.status === "suggested" && q.suggestion ? (
+              {q.status === "suggested" && q.aiAnswer ? (
+                <div className="mt-2 rounded-lg bg-brand-50 p-3 dark:bg-brand-950/30" data-testid="ai-answer">
+                  <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-brand-800 dark:text-brand-300">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {t("aiAnswer")}
+                  </p>
+                  <p className="whitespace-pre-line text-slate-800 dark:text-slate-200">{q.aiAnswer}</p>
+                  {q.aiSources?.length ? (
+                    <div className="mt-2">
+                      <p className="text-xs font-medium text-slate-600 dark:text-slate-400">{t("sources")}:</p>
+                      {sourceList(q.aiSources)}
+                    </div>
+                  ) : null}
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs text-slate-500">{t("aiCheck")}</span>
+                    <button type="button" onClick={() => escalate(q.id)} className="text-xs text-slate-600 underline">
+                      {t("notHelpful")}
+                    </button>
+                  </div>
+                </div>
+              ) : q.status === "suggested" && q.suggestion ? (
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-slate-600 dark:text-slate-300">
                   <Sparkles className="h-4 w-4 text-brand-600" />
                   <span>{t("suggested")}</span>
@@ -108,7 +158,15 @@ export function AskQuestion({ courseId, lessonId }: { courseId: string; lessonId
                   </button>
                 </div>
               ) : q.status === "open" ? (
-                <p className="mt-2 text-amber-700 dark:text-amber-300">{t("sentToMentor")}</p>
+                <div className="mt-2">
+                  <p className="text-amber-700 dark:text-amber-300">{t("sentToMentor")}</p>
+                  {!q.aiAnswer && q.aiSources?.length ? (
+                    <div className="mt-2">
+                      <p className="text-xs text-slate-600 dark:text-slate-400">{t("maybeUseful")}</p>
+                      {sourceList(q.aiSources)}
+                    </div>
+                  ) : null}
+                </div>
               ) : (
                 <p className="mt-2 text-slate-700 dark:text-slate-300">
                   <span className="font-medium">{t("mentorAnswer")}: </span>

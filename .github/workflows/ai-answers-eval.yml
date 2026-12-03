@@ -1,0 +1,59 @@
+# ИИ-помощник: проверка ответов по материалам курса на настоящей модели (qwen2.5:7b в Ollama на раннере).
+# Запускается на PR, меняющих помощника, его промпт или базу знаний, и вручную. Результат — в Summary и артефакте.
+name: AI answers eval
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - src/lib/assistant.ts
+      - src/lib/server/assistant.ts
+      - data/knowledge.json
+      - data/faq-seed.json
+      - evals/answer-qa.jsonl
+      - evals/eval_answers.mjs
+      - .github/workflows/ai-answers-eval.yml
+permissions:
+  contents: read
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    services:
+      ollama:
+        image: ollama/ollama:0.40.19@sha256:937b59fe25ffdcc9da5bb392243d72f18b2b8e5ddfdd7a29f015ef8e79fb5ba3
+        ports:
+          - 11434:11434
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Загрузить модель qwen2.5:7b
+        run: |
+          for i in $(seq 1 30); do curl -sf http://localhost:11434/api/version && break; sleep 2; done
+          curl -sf --max-time 1200 http://localhost:11434/api/pull -d '{"model":"qwen2.5:7b","stream":false}'
+      - name: Прогон evals/answer-qa.jsonl
+        env:
+          OLLAMA_URL: http://localhost:11434
+          OLLAMA_MODEL: qwen2.5:7b
+        run: |
+          node --experimental-strip-types evals/eval_answers.mjs --out answers-results.json
+          node -e '
+            const r = require("./answers-results.json");
+            for (const x of r.results) console.log(JSON.stringify({ id: x.id, q: x.question, expect: x.expect, found: x.found, answered: x.answered, cited: x.cited, ms: x.ms, raw: x.raw }));
+          '
+      - name: Сводка
+        if: always()
+        run: |
+          {
+            echo "## ИИ-помощник: ответы по материалам курса"
+            echo '```json'
+            node -e 'console.log(JSON.stringify(require("./answers-results.json").summary, null, 1))' 2>/dev/null || echo "нет результата"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: answers-results
+          path: answers-results.json
+          retention-days: 90

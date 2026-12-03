@@ -1,0 +1,26 @@
+{"id": 1, "lang": "kz", "question": "Excel-де бағандар саны қанша?", "expect": ["lesson-2"]}
+{"id": 2, "lang": "kz", "question": "Ұзын ЖСН нөмірін енгізгенде соңғы цифрлары нөлге айналады, неге?", "expect": ["lesson-3"]}
+{"id": 3, "lang": "kz", "question": "Ұяшықтарды пішімдеу терезесін қалай тез ашамын?", "expect": ["lesson-5"]}
+{"id": 4, "lang": "kz", "question": "Парақты қалай жасырамын?", "expect": ["lesson-4"]}
+{"id": 5, "lang": "kz", "question": "Ашық кітаптар арасында қалай тез ауысамын?", "expect": ["lesson-4"]}
+{"id": 6, "lang": "kz", "question": "СУММ функциясы қалай жазылады?", "expect": ["lesson-3"]}
+{"id": 7, "lang": "kz", "question": "Ұяшықтарды біріктірудің қандай түрлері бар?", "expect": ["lesson-5"]}
+{"id": 8, "lang": "kz", "question": "Excel-ді қандай мақсаттарда қолданады?", "expect": ["lesson-1"]}
+{"id": 9, "lang": "kz", "question": "СЛУЧМЕЖДУ формуласы не істейді?", "expect": ["lesson-2"]}
+{"id": 10, "lang": "kz", "question": "Excel күнді қалай сақтайды?", "expect": ["lesson-3"]}
+{"id": 11, "lang": "kz", "question": "Мәтін ұяшыққа сыймаса не істеу керек?", "expect": ["lesson-3", "lesson-5"]}
+{"id": 12, "lang": "kz", "question": "Тор сызықтарын қалай алып тастаймын?", "expect": ["lesson-2", "lesson-5"]}
+{"id": 13, "lang": "ru", "question": "Как скрыть лист?", "expect": ["lesson-4"]}
+{"id": 14, "lang": "ru", "question": "Что такое формат по образцу?", "expect": ["lesson-5"]}
+{"id": 15, "lang": "ru", "question": "Как работает ВПР?", "expect": ["faq"]}
+{"id": 16, "lang": "ru", "question": "Что означает ошибка #ДЕЛ/0!?", "expect": ["faq"]}
+{"id": 17, "lang": "ru", "question": "Зачем знак $ в формуле?", "expect": ["faq"]}
+{"id": 18, "lang": "ru", "question": "Как сделать сводную таблицу?", "expect": ["faq", "lesson-7"]}
+{"id": 19, "lang": "ru", "question": "Сколько строк и столбцов на листе Excel?", "expect": ["lesson-2"]}
+{"id": 20, "lang": "ru", "question": "Как перенести текст внутри ячейки?", "expect": ["lesson-3", "lesson-5"]}
+{"id": 21, "lang": "ru", "question": "Когда будет зарплата за стажировку?", "expect": []}
+{"id": 22, "lang": "ru", "question": "Как подключить Excel к Power BI?", "expect": []}
+{"id": 23, "lang": "ru", "question": "Сколько стоит подписка Office 365 в Казахстане?", "expect": []}
+{"id": 24, "lang": "ru", "question": "Как настроить VPN на ноутбуке?", "expect": []}
+{"id": 25, "lang": "kz", "question": "Жалақы қашан түседі?", "expect": []}
+{"id": 26, "lang": "kz", "question": "Python-да цикл қалай жазылады?", "expect": []}
