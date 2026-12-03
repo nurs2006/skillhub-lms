@@ -1,0 +1,57 @@
+# ЛЗ 13. ИИ-ассистент руководителя проекта: еженедельный статус-отчёт по расписанию.
+# Числа считает scripts/status_report.py по GitHub API, текст пишет локальная модель qwen2.5:7b
+# в контейнере Ollama прямо на раннере GitHub — данные трекера не уходят во внешний API модели.
+# Результат: сводка запуска (Summary) + артефакт status-report (data.json, prompt.txt, report.md, verify.json, run.json).
+# Отчёт НЕ отправляется автоматически: руководитель проекта проверяет его по журналу (docs/process/ai-status-assistant.md).
+name: Status report
+on:
+  schedule:
+    - cron: "41 6 * * 5" # пятница 11:41 по Алматы (UTC+5), до обзора спринта
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/status_report.py
+      - docs/process/prompts/status-report.md
+      - .github/workflows/status-report.yml
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      ollama:
+        # та же версия, что в замерах ЛЗ 12; закреплено по digest образа linux/amd64
+        image: ollama/ollama:0.40.19@sha256:937b59fe25ffdcc9da5bb392243d72f18b2b8e5ddfdd7a29f015ef8e79fb5ba3
+        ports:
+          - 11434:11434
+    steps:
+      - uses: actions/checkout@v4
+      - name: Загрузить модель qwen2.5:7b
+        run: |
+          for i in $(seq 1 30); do curl -sf http://localhost:11434/api/version && break; sleep 2; done
+          curl -sf --max-time 1200 http://localhost:11434/api/pull -d '{"model":"qwen2.5:7b","stream":false}'
+      - name: Собрать данные и сгенерировать отчёт
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OLLAMA_URL: http://localhost:11434
+        run: python3 scripts/status_report.py "${{ github.repository }}" --days 7 --model qwen2.5:7b --out status-report
+      - name: Показать отчёт в сводке запуска
+        if: always()
+        run: |
+          {
+            echo "## Статус-отчёт (черновик — проверить перед отправкой)"
+            cat status-report/report.md 2>/dev/null || echo "Отчёт не сгенерирован — см. лог шага выше."
+            echo
+            echo '```json'
+            cat status-report/run.json 2>/dev/null
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: status-report
+          path: status-report/
+          retention-days: 90
