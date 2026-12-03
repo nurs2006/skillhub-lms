@@ -19,7 +19,7 @@ export async function classifyQuestion(question: string): Promise<Classification
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: process.env.OLLAMA_MODEL ?? "qwen2.5:3b",
+          model: process.env.OLLAMA_MODEL ?? "qwen2.5:7b",
           prompt: buildPrompt(question),
           stream: false,
           options: { temperature: 0, num_predict: 8 },
