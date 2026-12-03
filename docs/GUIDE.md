@@ -55,7 +55,7 @@ npm run dev        # http://localhost:3000, изменения в коде ви�
 ### Включить ИИ-модель (необязательно)
 Без модели вопросы распределяются правилами. Чтобы включить модель:
 ```bash
-ollama pull qwen2.5:3b          # установка: https://ollama.com/download
+ollama pull qwen2.5:7b          # установка: https://ollama.com/download
 ```
 В `.env` добавьте `OLLAMA_URL=http://host.docker.internal:11434` (Docker Desktop) или `http://localhost:11434` (вариант Б), затем `docker compose up -d`.
 
