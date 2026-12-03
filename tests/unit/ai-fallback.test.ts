@@ -9,7 +9,7 @@ function server(handler: http.RequestListener): Promise<{ url: string; close: ()
   return new Promise((resolve) => {
     const s = http.createServer(handler).listen(0, "127.0.0.1", () => {
       const { port } = s.address() as AddressInfo;
-      resolve({ url: `http://127.0.0.1:${port}`, close: () => s.closeAllConnections() && s.close() });
+      resolve({ url: `http://127.0.0.1:${port}`, close: () => { s.closeAllConnections(); s.close(); } });
     });
   });
 }
