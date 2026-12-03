@@ -163,4 +163,58 @@ d("UAT (браузер)", () => {
     await page.getByTestId("faq-empty").waitFor({ timeout: 10000 });
     await page.close();
   }, 30000);
+
+  it("US-18: анонимный вопрос — наставник видит «Аноним», а не имя", async () => {
+    const stamp2 = Date.now().toString(36);
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    await login(page, "employee4@demo.local");
+    await page.waitForURL("**/dashboard");
+    await page.goto(`${BASE}/courses/excel-from-scratch/lessons/introduction-to-excel`, { waitUntil: "networkidle" });
+    await page.getByRole("checkbox", { name: /анонимн/i }).check();
+    await page.getByPlaceholder(/ВПР/).fill(`Можно перенести дедлайн? ${stamp2}`);
+    await page.getByPlaceholder(/ВПР/).press("Enter");
+    await page.getByTestId("question").filter({ hasText: stamp2 }).waitFor({ timeout: 10000 });
+    await ctx.close();
+
+    const ctx2 = await browser.newContext();
+    const m = await ctx2.newPage();
+    await login(m, "mentor@demo.local");
+    await m.waitForURL("**/mentor");
+    const item = m.locator("li").filter({ hasText: stamp2 });
+    await item.waitFor({ timeout: 10000 });
+    const text = await item.innerText();
+    expect(text).toMatch(/Аноним/);
+    expect(text).not.toMatch(/Ерлан/); // employee4 — Ерлан
+    await ctx2.close();
+  }, 60000);
+
+  it("US-20: наставник берёт новичка под крыло, новичок видит имя наставника", async () => {
+    const stamp3 = Date.now().toString(36);
+    const email = `wing-ui-${stamp3}@demo.local`;
+    const ctx = await browser.newContext();
+    const a = await ctx.newPage();
+    await login(a, process.env.ADMIN_EMAIL ?? "admin@demo.local", process.env.ADMIN_PASSWORD ?? "");
+    await a.waitForURL("**/admin");
+    const res = await a.request.post(`${BASE}/api/admin/users`, {
+      data: { name: `Новичок ${stamp3}`, email, password: PW, role: "employee" },
+    });
+    expect(res.status()).toBe(201);
+    await ctx.close();
+
+    const ctx2 = await browser.newContext();
+    const m = await ctx2.newPage();
+    await login(m, "mentor@demo.local");
+    await m.waitForURL("**/mentor");
+    await m.locator("li").filter({ hasText: `Новичок ${stamp3}` }).getByRole("button").click();
+    await m.getByRole("cell", { name: new RegExp(email) }).or(m.getByText(email)).first().waitFor({ timeout: 10000 });
+    await ctx2.close();
+
+    const ctx3 = await browser.newContext();
+    const n = await ctx3.newPage();
+    await login(n, email);
+    await n.waitForURL("**/dashboard");
+    await n.getByTestId("my-mentor").filter({ hasText: "Демо наставник" }).waitFor({ timeout: 10000 });
+    await ctx3.close();
+  }, 60000);
 });
