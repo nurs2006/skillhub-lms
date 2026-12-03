@@ -1,0 +1,887 @@
+{
+ "as_of": "2026-12-03",
+ "repo": "nurs2006/skillhub-lms",
+ "milestones": [
+  {
+   "id": "M1",
+   "short": "интервью и ADR",
+   "name": "Gate 1: интервью, ADR-0002, размещение",
+   "plan": "2026-10-19",
+   "fact": "2026-10-19",
+   "status": "done",
+   "evidence": "2 интервью 02.10 (docs/requirements/interviews.md), ADR-0002; размещение не согласовано — план Б (D-01)"
+  },
+  {
+   "id": "M2",
+   "short": "прогресс и роли",
+   "name": "Gate 2: серверный прогресс, роли, закрытая админка",
+   "plan": "2026-11-09",
+   "fact": null,
+   "status": "done",
+   "evidence": "US-01…US-04 закрыты; e2e-тесты доступа к маршрутам; дата факта до переноса в GitHub не зафиксирована"
+  },
+  {
+   "id": "M3",
+   "short": "MVP и панель",
+   "name": "Gate 3: панель наставника, MVP закрыт",
+   "plan": "2026-11-30",
+   "fact": "2026-12-02",
+   "status": "done",
+   "evidence": "панель, FAQ, анонимный вопрос, «взять под крыло» в main; курс заказчика не получен (D-02, план Б)"
+  },
+  {
+   "id": "M4",
+   "short": "готовность",
+   "name": "Gate 4: нагрузка, UAT, сканеры, откат",
+   "plan": "2026-12-07",
+   "fact": null,
+   "status": "at_risk",
+   "evidence": "локально пройдены: k6 p95 166 мс, учения бэкапа в Docker, автопрогон UAT, gitleaks/Trivy; нет сервера пилота и UAT с заказчиком"
+  },
+  {
+   "id": "M5",
+   "short": "релиз v1.0",
+   "name": "Релиз v1.0: тег, инструкция, runbook",
+   "plan": "2026-12-14",
+   "fact": null,
+   "status": "planned",
+   "evidence": "v0.9.0 выпущен 02.12; runbook kk/ru есть"
+  }
+ ],
+ "scope": {
+  "planned_stories": 20,
+  "done_stories": 17,
+  "mvp_total": 15,
+  "mvp_done": 12
+ },
+ "stories": [
+  {
+   "number": 30,
+   "title": "Отложено после MVP: рейтинги, геймификация, видео, мобильное приложение",
+   "state": "open",
+   "state_reason": null,
+   "closed_at": null,
+   "mvp": false,
+   "priority": "Could",
+   "size": null,
+   "epic": null
+  },
+  {
+   "number": 29,
+   "title": "US-21: Вопрос одним сообщением без длинной формы",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T18:14:57Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "S",
+   "epic": "Обучение"
+  },
+  {
+   "number": 28,
+   "title": "US-20: Взять новичка под крыло",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T20:04:05Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "S",
+   "epic": "Панель наставника"
+  },
+  {
+   "number": 27,
+   "title": "US-19: FAQ / база знаний с поиском",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T20:35:27Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "M",
+   "epic": "Контент"
+  },
+  {
+   "number": 26,
+   "title": "US-18: Задать вопрос анонимно",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T19:56:12Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "S",
+   "epic": "Обучение"
+  },
+  {
+   "number": 24,
+   "title": "Перенос курса заказчика",
+   "state": "open",
+   "state_reason": null,
+   "closed_at": null,
+   "mvp": false,
+   "priority": null,
+   "size": null,
+   "epic": "Контент"
+  },
+  {
+   "number": 17,
+   "title": "US-17: Задать вопрос и получить ссылку на нужный урок",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:22:36Z",
+   "mvp": false,
+   "priority": "Should",
+   "size": "M",
+   "epic": "Обучение"
+  },
+  {
+   "number": 16,
+   "title": "US-16: Инструкцию и runbook на двух языках",
+   "state": "open",
+   "state_reason": null,
+   "closed_at": null,
+   "mvp": true,
+   "priority": "MVP",
+   "size": "S",
+   "epic": "Эксплуатация"
+  },
+  {
+   "number": 15,
+   "title": "US-15: Журнал действий",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:22:30Z",
+   "mvp": false,
+   "priority": "Should",
+   "size": "S",
+   "epic": "Эксплуатация"
+  },
+  {
+   "number": 14,
+   "title": "US-14: Ежедневную копию и восстановление",
+   "state": "open",
+   "state_reason": null,
+   "closed_at": null,
+   "mvp": true,
+   "priority": "MVP",
+   "size": "S",
+   "epic": "Эксплуатация"
+  },
+  {
+   "number": 13,
+   "title": "US-13: Короткий тест после урока",
+   "state": "open",
+   "state_reason": null,
+   "closed_at": null,
+   "mvp": false,
+   "priority": "Could",
+   "size": "M",
+   "epic": "Обучение"
+  },
+  {
+   "number": 12,
+   "title": "US-12: Проверку типа и размера файлов",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:22:23Z",
+   "mvp": false,
+   "priority": "Should",
+   "size": "S",
+   "epic": "Контент"
+  },
+  {
+   "number": 11,
+   "title": "US-11: Публиковать курс без программиста",
+   "state": "open",
+   "state_reason": null,
+   "closed_at": null,
+   "mvp": true,
+   "priority": "MVP",
+   "size": "M",
+   "epic": "Контент"
+  },
+  {
+   "number": 10,
+   "title": "US-10: Экспорт отчёта в CSV",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:22:18Z",
+   "mvp": false,
+   "priority": "Should",
+   "size": "S",
+   "epic": "Панель наставника"
+  },
+  {
+   "number": 9,
+   "title": "US-09: Видеть «застрял» — 7 дней без активности",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:22:14Z",
+   "mvp": false,
+   "priority": "Should",
+   "size": "S",
+   "epic": "Панель наставника"
+  },
+  {
+   "number": 8,
+   "title": "US-08: Назначать курс сотруднику или группе",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:22:10Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "S",
+   "epic": "Панель наставника"
+  },
+  {
+   "number": 7,
+   "title": "US-07: Видеть подопечных и процент",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:22:06Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "M",
+   "epic": "Панель наставника"
+  },
+  {
+   "number": 6,
+   "title": "US-06: Сохранять язык в профиле",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:22:01Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "S",
+   "epic": "Обучение"
+  },
+  {
+   "number": 5,
+   "title": "US-05: Продолжать с места на другом устройстве",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:21:57Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "S",
+   "epic": "Обучение"
+  },
+  {
+   "number": 4,
+   "title": "US-04: Сохранять прогресс на сервере",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:21:53Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "M",
+   "epic": "Обучение"
+  },
+  {
+   "number": 3,
+   "title": "US-03: Закрытую админку",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:21:49Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "S",
+   "epic": "Доступ"
+  },
+  {
+   "number": 2,
+   "title": "US-02: Чтобы система различала роли",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:21:45Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "M",
+   "epic": "Доступ"
+  },
+  {
+   "number": 1,
+   "title": "US-01: Входить по логину и паролю",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-02T08:21:41Z",
+   "mvp": true,
+   "priority": "MVP",
+   "size": "S",
+   "epic": "Доступ"
+  }
+ ],
+ "tasks": [
+  {
+   "number": 33,
+   "title": "Лимит размера и частоты запросов в Caddy (угроза № 6, DoS)",
+   "state": "open",
+   "labels": [
+    "risk",
+    "epic:Эксплуатация"
+   ],
+   "created_at": "2026-12-02T18:41:52Z",
+   "closed_at": null
+  },
+  {
+   "number": 32,
+   "title": "Собрать ≥ 20 частых вопросов новичков от наставников (D-05)",
+   "state": "open",
+   "labels": [
+    "risk",
+    "epic:Контент",
+    "needs-sponsor"
+   ],
+   "created_at": "2026-12-02T18:27:06Z",
+   "closed_at": null
+  },
+  {
+   "number": 31,
+   "title": "Интервью с наставником: проверить «взять под крыло»",
+   "state": "open",
+   "labels": [
+    "tech"
+   ],
+   "created_at": "2026-12-02T18:15:00Z",
+   "closed_at": null
+  },
+  {
+   "number": 25,
+   "title": "Обновить Next.js до ветки без уязвимости postcss",
+   "state": "open",
+   "labels": [
+    "tech",
+    "epic:Эксплуатация"
+   ],
+   "created_at": "2026-12-02T08:22:48Z",
+   "closed_at": null
+  },
+  {
+   "number": 23,
+   "title": "Разговор с ответственным за ПДн",
+   "state": "open",
+   "labels": [
+    "risk",
+    "needs-sponsor"
+   ],
+   "created_at": "2026-12-02T08:22:45Z",
+   "closed_at": null
+  },
+  {
+   "number": 22,
+   "title": "Интервью с заказчиком: замена допущений [Д]",
+   "state": "open",
+   "labels": [
+    "risk",
+    "needs-sponsor"
+   ],
+   "created_at": "2026-12-02T08:22:43Z",
+   "closed_at": null
+  },
+  {
+   "number": 21,
+   "title": "Прогон LLM на evals (holdout2) через Ollama",
+   "state": "closed",
+   "labels": [
+    "tech"
+   ],
+   "created_at": "2026-12-02T08:22:42Z",
+   "closed_at": "2026-12-03T07:01:49Z"
+  },
+  {
+   "number": 20,
+   "title": "HTTPS на стенде пилота",
+   "state": "open",
+   "labels": [
+    "tech",
+    "epic:Эксплуатация"
+   ],
+   "created_at": "2026-12-02T08:22:40Z",
+   "closed_at": null
+  },
+  {
+   "number": 19,
+   "title": "Включить защиту ветки main (Rulesets)",
+   "state": "closed",
+   "labels": [
+    "tech",
+    "epic:Эксплуатация"
+   ],
+   "created_at": "2026-12-02T08:22:39Z",
+   "closed_at": "2026-12-03T06:16:20Z"
+  },
+  {
+   "number": 18,
+   "title": "Учения восстановления на сервере пилота",
+   "state": "open",
+   "labels": [
+    "risk",
+    "epic:Эксплуатация"
+   ],
+   "created_at": "2026-12-02T08:22:38Z",
+   "closed_at": null
+  }
+ ],
+ "flow": {
+  "merged_prs": 9,
+  "open_prs_wip": 0,
+  "cycle_time_h_median": 0.18,
+  "cycle_time_h_p85": 1.13,
+  "prs": [
+   {
+    "number": 34,
+    "title": "US-18: анонимный вопрос наставнику",
+    "created_at": "2026-12-02T18:54:04Z",
+    "merged_at": "2026-12-02T19:56:11Z",
+    "first_commit_at": "2026-12-02T18:53:55+00:00",
+    "cycle_h": 1.04,
+    "review_h": 1.04
+   },
+   {
+    "number": 35,
+    "title": "US-20: взять новичка под крыло",
+    "created_at": "2026-12-02T18:55:58Z",
+    "merged_at": "2026-12-02T20:04:03Z",
+    "first_commit_at": "2026-12-02T18:55:55+00:00",
+    "cycle_h": 1.14,
+    "review_h": 1.13
+   },
+   {
+    "number": 36,
+    "title": "ЛЗ 9: процесс спринтов и выгрузка метрик",
+    "created_at": "2026-12-02T18:57:03Z",
+    "merged_at": "2026-12-02T20:04:11Z",
+    "first_commit_at": "2026-12-02T18:57:00+00:00",
+    "cycle_h": 1.12,
+    "review_h": 1.12
+   },
+   {
+    "number": 37,
+    "title": "US-19: FAQ с поиском",
+    "created_at": "2026-12-02T20:32:55Z",
+    "merged_at": "2026-12-02T20:35:25Z",
+    "first_commit_at": "2026-12-02T20:32:51+00:00",
+    "cycle_h": 0.04,
+    "review_h": 0.04
+   },
+   {
+    "number": 38,
+    "title": "ЛЗ 10: релизный workflow и дашборд DORA",
+    "created_at": "2026-12-02T20:37:17Z",
+    "merged_at": "2026-12-02T20:39:29Z",
+    "first_commit_at": "2026-12-02T20:37:14+00:00",
+    "cycle_h": 0.04,
+    "review_h": 0.04
+   },
+   {
+    "number": 39,
+    "title": "ЛЗ 10: DORA после релиза v0.9.0",
+    "created_at": "2026-12-02T20:55:18Z",
+    "merged_at": "2026-12-02T20:57:45Z",
+    "first_commit_at": "2026-12-02T20:55:14+00:00",
+    "cycle_h": 0.04,
+    "review_h": 0.04
+   },
+   {
+    "number": 40,
+    "title": "ЛЗ 11: тесты доступности и отказоустойчивости, UAT новых функций",
+    "created_at": "2026-12-03T06:27:13Z",
+    "merged_at": "2026-12-03T06:38:42Z",
+    "first_commit_at": "2026-12-03T06:27:09+00:00",
+    "cycle_h": 0.19,
+    "review_h": 0.19
+   },
+   {
+    "number": 41,
+    "title": "ЛЗ 12: реальный замер LLM-маршрутизатора и стоимость",
+    "created_at": "2026-12-03T06:59:31Z",
+    "merged_at": "2026-12-03T07:01:47Z",
+    "first_commit_at": "2026-12-03T06:59:14+00:00",
+    "cycle_h": 0.04,
+    "review_h": 0.04
+   },
+   {
+    "number": 42,
+    "title": "ЛЗ 13: ИИ-ассистент статус-отчёта по расписанию",
+    "created_at": "2026-12-03T07:41:37Z",
+    "merged_at": "2026-12-03T07:52:34Z",
+    "first_commit_at": "2026-12-03T07:41:33+00:00",
+    "cycle_h": 0.18,
+    "review_h": 0.18
+   }
+  ]
+ },
+ "dora": {
+  "period": "2026-11-01 — 2026-12-03",
+  "weeks": 4.6,
+  "releases": 1,
+  "deploys_per_week": 0.22,
+  "main_integrations": 27,
+  "main_integrations_per_week": 5.9,
+  "merged_prs": 9,
+  "lead_time_hours_median": 0.2,
+  "change_failure_rate": 0.148,
+  "main_ci_runs": 27,
+  "main_ci_failed": 4,
+  "time_to_restore_hours_median": 0.58,
+  "hours_main_red_total": 0.58,
+  "exported_at": "2026-12-03T07:54:55+00:00",
+  "levels": {
+   "deployment_frequency": "low",
+   "lead_time": "elite",
+   "change_failure_rate": "medium",
+   "time_to_restore": "elite"
+  }
+ },
+ "budget": {
+  "hours_plan": 200,
+  "hours_reserve": 30,
+  "rate_kzt": 4444,
+  "labor_plan_kzt": 888800,
+  "server_kzt_month": 14450,
+  "server_months_plan": 1,
+  "source": "docs/business/charter.md",
+  "hours_fact": null,
+  "earned_value_kzt": 755480,
+  "server_spent_kzt": 0,
+  "server_note": "сервер пилота не арендован (D-01: развёртывание проверено в Docker, VPS не арендован) — расходов 0 ₸"
+ },
+ "risks": [
+  {
+   "id": "R-01",
+   "text": "Если заказчик недоступен, то допущения [Д] останутся непроверенными и бизнес-кейс не будет принят",
+   "p": 0.6,
+   "impact_h": 30.0,
+   "emv_h": 18.0,
+   "owner": "Ұлдана",
+   "strategy": "Снизить",
+   "trigger": "5 рабочих дней без ответа на пакет вопросов",
+   "review": "07.12.2026",
+   "status": "открыт"
+  },
+  {
+   "id": "R-02",
+   "text": "Если трудоёмкость выше плана (49 % TCO; при +30 % затрат ROI < 0), то MVP не успеет к 14.12 и проект станет убыточным",
+   "p": 0.4,
+   "impact_h": 40.0,
+   "emv_h": 16.0,
+   "owner": "Ұлдана",
+   "strategy": "Снизить",
+   "trigger": "Факт спринта > 130 % плана в SP",
+   "review": "21.12.2026",
+   "status": "снижен: ядро в коде"
+  },
+  {
+   "id": "R-03",
+   "text": "Если ёмкость упадёт из-за сессии и работы, то сдвинется M4",
+   "p": 0.5,
+   "impact_h": 24.0,
+   "emv_h": 12.0,
+   "owner": "Ұлдана",
+   "strategy": "Принять + снизить",
+   "trigger": "< 8 ч в неделю у любой из нас две недели подряд",
+   "review": "07.12.2026",
+   "status": "открыт"
+  },
+  {
+   "id": "R-04",
+   "text": "Если в публичный репозиторий попадёт секрет, то возможна компрометация",
+   "p": 0.2,
+   "impact_h": 16.0,
+   "emv_h": 3.2,
+   "owner": "Нұрсұлу",
+   "strategy": "Снизить",
+   "trigger": "gitleaks в CI находит секрет",
+   "review": "21.12.2026",
+   "status": "снижен: gitleaks зелёный"
+  },
+  {
+   "id": "R-05",
+   "text": "Если ПДн студентов размещены не по правилам, то запуск запретят",
+   "p": 0.3,
+   "impact_h": 40.0,
+   "emv_h": 12.0,
+   "owner": "Ұлдана",
+   "strategy": "Избежать",
+   "trigger": "Отрицательный ответ ИТ или юриста",
+   "review": "07.12.2026",
+   "status": "открыт"
+  },
+  {
+   "id": "R-06",
+   "text": "Если заказчик выберет Moodle, то разработка окажется не нужна",
+   "p": 0.3,
+   "impact_h": 60.0,
+   "emv_h": 18.0,
+   "owner": "Ұлдана",
+   "strategy": "Принять",
+   "trigger": "Три гипотезы ADR-0002 не подтверждены",
+   "review": "21.12.2026",
+   "status": "открыт"
+  },
+  {
+   "id": "R-07",
+   "text": "Если при переходе с localStorage потеряется прогресс, то пользователи перестанут доверять системе",
+   "p": 0.3,
+   "impact_h": 8.0,
+   "emv_h": 2.4,
+   "owner": "Нұрсұлу",
+   "strategy": "Снизить",
+   "trigger": "Расхождение при пробной миграции",
+   "review": "—",
+   "status": "снижен: реализовано"
+  },
+  {
+   "id": "R-08",
+   "text": "Если код, написанный с ИИ, содержит ошибки, то в пилот попадут дефекты",
+   "p": 0.5,
+   "impact_h": 16.0,
+   "emv_h": 8.0,
+   "owner": "Нұрсұлу",
+   "strategy": "Снизить",
+   "trigger": "Падение тестов или дефект в UAT",
+   "review": "21.12.2026",
+   "status": "снижен"
+  },
+  {
+   "id": "R-09",
+   "text": "Если после защиты некому сопровождать систему, то она деградирует",
+   "p": 0.7,
+   "impact_h": 10.0,
+   "emv_h": 7.0,
+   "owner": "Ұлдана",
+   "strategy": "Передать",
+   "trigger": "Нет владельца у заказчика к 14.12",
+   "review": "14.12.2026",
+   "status": "открыт"
+  },
+  {
+   "id": "R-10",
+   "text": "Если админка доступна без пароля, то любой может менять курсы",
+   "p": 0.05,
+   "impact_h": 20.0,
+   "emv_h": 1.0,
+   "owner": "Нұрсұлу",
+   "strategy": "Избежать",
+   "trigger": "Ручная проверка маршрутов / e2e",
+   "review": "—",
+   "status": "закрыт"
+  },
+  {
+   "id": "R-11",
+   "text": "Если пароли подберут перебором, то аккаунт будет захвачен",
+   "p": 0.2,
+   "impact_h": 8.0,
+   "emv_h": 1.6,
+   "owner": "Нұрсұлу",
+   "strategy": "Снизить",
+   "trigger": "Всплеск ответов 401 в логах",
+   "review": "21.12.2026",
+   "status": "снижен"
+  },
+  {
+   "id": "R-12",
+   "text": "Если загрузят вредоносный файл, то пользователи будут заражены",
+   "p": 0.2,
+   "impact_h": 12.0,
+   "emv_h": 2.4,
+   "owner": "Нұрсұлу",
+   "strategy": "Снизить",
+   "trigger": "Отказы проверки сигнатуры в логах",
+   "review": "21.12.2026",
+   "status": "снижен"
+  },
+  {
+   "id": "R-13",
+   "text": "Если резервная копия не восстанавливается, то данные будут потеряны",
+   "p": 0.2,
+   "impact_h": 30.0,
+   "emv_h": 6.0,
+   "owner": "Нұрсұлу",
+   "strategy": "Снизить",
+   "trigger": "Учения восстановления провалены",
+   "review": "07.12.2026",
+   "status": "снижен: учения в Docker пройдены"
+  },
+  {
+   "id": "R-14",
+   "text": "Если сервер пилота выдадут поздно, то не будет нагрузки и учений на стенде",
+   "p": 0.5,
+   "impact_h": 12.0,
+   "emv_h": 6.0,
+   "owner": "Ұлдана",
+   "strategy": "Снизить",
+   "trigger": "Нет доступа к серверу к 30.11",
+   "review": "07.12.2026",
+   "status": "сработал → план Б"
+  },
+  {
+   "id": "R-15",
+   "text": "Если материалы курса придут поздно, то UAT пройдёт на демо-курсе",
+   "p": 0.5,
+   "impact_h": 10.0,
+   "emv_h": 5.0,
+   "owner": "Ұлдана",
+   "strategy": "Принять",
+   "trigger": "Нет материалов к 16.11",
+   "review": "07.12.2026",
+   "status": "сработал → принят"
+  },
+  {
+   "id": "R-16",
+   "text": "Если новички не освоят интерфейс, то эффект не наступит",
+   "p": 0.3,
+   "impact_h": 16.0,
+   "emv_h": 4.8,
+   "owner": "Нұрсұлу",
+   "strategy": "Снизить",
+   "trigger": "НФТ-09: < 4 из 5 новичков без помощи",
+   "review": "21.12.2026",
+   "status": "открыт"
+  },
+  {
+   "id": "R-17",
+   "text": "Если в зависимостях есть уязвимость, то через Next.js возможна атака",
+   "p": 0.3,
+   "impact_h": 8.0,
+   "emv_h": 2.4,
+   "owner": "Нұрсұлу",
+   "strategy": "Снизить",
+   "trigger": "npm audit / Trivy",
+   "review": "15.01.2027",
+   "status": "снижен"
+  },
+  {
+   "id": "R-18",
+   "text": "Если наставники не будут пользоваться панелью, то статус новичков останется невидимым",
+   "p": 0.3,
+   "impact_h": 12.0,
+   "emv_h": 3.6,
+   "owner": "Ұлдана",
+   "strategy": "Снизить",
+   "trigger": "< 50 % наставников заходят раз в неделю",
+   "review": "21.12.2026",
+   "status": "открыт"
+  },
+  {
+   "id": "R-19",
+   "text": "Если два администратора одновременно правят курсы (JSON-файл), то правка потеряется",
+   "p": 0.1,
+   "impact_h": 4.0,
+   "emv_h": 0.4,
+   "owner": "Нұрсұлу",
+   "strategy": "Принять",
+   "trigger": "Жалоба администратора",
+   "review": "—",
+   "status": "принят"
+  },
+  {
+   "id": "R-20",
+   "text": "Если одна из участниц выбывает, то ёмкость уменьшится вдвое",
+   "p": 0.1,
+   "impact_h": 80.0,
+   "emv_h": 8.0,
+   "owner": "Ұлдана",
+   "strategy": "Принять",
+   "trigger": "Отсутствие > 1 недели",
+   "review": "21.12.2026",
+   "status": "открыт"
+  },
+  {
+   "id": "R-21",
+   "text": "Если анонимностью будут злоупотреблять (оскорбления, спам), то наставники перестанут отвечать",
+   "p": 0.3,
+   "impact_h": 8.0,
+   "emv_h": 2.4,
+   "owner": "Ұлдана",
+   "strategy": "Снизить",
+   "trigger": "≥ 3 жалоб наставников за неделю",
+   "review": "21.12.2026",
+   "status": "новый (интервью)"
+  },
+  {
+   "id": "R-22",
+   "text": "Если наставники не дадут 20 частых вопросов к 07.12 (D-05), то FAQ будет пустым",
+   "p": 0.5,
+   "impact_h": 8.0,
+   "emv_h": 4.0,
+   "owner": "Нұрсұлу",
+   "strategy": "Снизить",
+   "trigger": "Нет списка к 07.12",
+   "review": "07.12.2026",
+   "status": "новый (интервью)"
+  },
+  {
+   "id": "R-23",
+   "text": "Если продукт сместится к «чату для новичков» без пересмотра бизнес-кейса, то расчёт эффекта окажется неверным",
+   "p": 0.4,
+   "impact_h": 12.0,
+   "emv_h": 4.8,
+   "owner": "Ұлдана",
+   "strategy": "Снизить",
+   "trigger": "Метрика заказчика (доходимость 1-го месяца) не считается в модели",
+   "review": "21.12.2026",
+   "status": "новый (интервью)"
+  }
+ ],
+ "dependencies": [
+  {
+   "id": "D-01",
+   "what": "Решение о размещении сервера пилота",
+   "from": "ИТ-администратор заказчика",
+   "owner": "Ұлдана",
+   "confirm_by": "26.10.2026",
+   "blocks": "5.1 нагрузка, 5.3 учения, релиз",
+   "plan_b": "VPS команды в РК (ps.kz Basic-3, 14 450 ₸/мес) с обезличенными данными",
+   "status": "⏳ не получено → работает план Б: Docker-развёртывание проверено, сервер не арендован"
+  },
+  {
+   "id": "D-02",
+   "what": "Материалы одного курса",
+   "from": "Заказчик (Т. Кокеновна)",
+   "owner": "Ұлдана",
+   "confirm_by": "16.11.2026",
+   "blocks": "4.2, UAT",
+   "plan_b": "Пилот на курсе «Excel с нуля»",
+   "status": "⏳ не получены → план Б"
+  },
+  {
+   "id": "D-03",
+   "what": "Позиция по персональным данным студентов",
+   "from": "Ответственный за ПДн у заказчика",
+   "owner": "Ұлдана",
+   "confirm_by": "02.11.2026",
+   "blocks": "Релиз с реальными данными",
+   "plan_b": "Пилот только с согласия участников, минимум полей",
+   "status": "⏳ задача #23"
+  },
+  {
+   "id": "D-04",
+   "what": "Участники UAT: 5 новичков",
+   "from": "Заказчик",
+   "owner": "Ұлдана",
+   "confirm_by": "30.11.2026",
+   "blocks": "5.2, НФТ-09",
+   "plan_b": "UAT с другой учебной командой",
+   "status": "⏳"
+  },
+  {
+   "id": "D-05",
+   "what": "Список ≥ 20 частых вопросов новичков с ответами",
+   "from": "Наставники заказчика",
+   "owner": "Нұрсұлу",
+   "confirm_by": "07.12.2026",
+   "blocks": "4.1 FAQ (US-19)",
+   "plan_b": "Наполнить из вопросов, собранных в продукте (раздел «Вопросы сотрудников»), и evals ЛЗ 12",
+   "status": "⏳ новая, после интервью"
+  },
+  {
+   "id": "D-06",
+   "what": "Интервью с наставником про «взять под крыло»",
+   "from": "Наставник (старший студент / джуниор)",
+   "owner": "Ұлдана",
+   "confirm_by": "07.12.2026",
+   "blocks": "3.5 (US-20)",
+   "plan_b": "Реализовать минимальный вариант, проверить на UAT",
+   "status": "⏳ задача #31"
+  }
+ ]
+}

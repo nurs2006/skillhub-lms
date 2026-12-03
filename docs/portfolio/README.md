@@ -10,7 +10,7 @@
 6. [Стейкхолдеры](../requirements/stakeholders.md) · 7. [Бэклог и story map](../requirements/backlog.md) · 8. [НФТ](../requirements/nfr.md)
 9. [WBS, RACI, capacity](../plan/wbs.md) · 10. [Прогноз](../plan/forecast.md) · 11. [RAID и модель угроз](../security/raid.md)
 12. [SoW, SLA, бюджет](../plan/sow.md) · 13. [CI и релизы](../ops/release-plan.md) · 14. [Тест-план, UAT, postmortem, runbook](../qa/test-plan.md)
-15. [Evals ИИ-функции](../../evals/README.md) и [WSJF / статус](wsjf.md)
+15. [Evals ИИ-функции](../../evals/README.md), [WSJF](wsjf.md), [дашборд проекта](../../notebooks/project_dashboard.ipynb), [статус-отчёт и срыв срока](status-report.md), [план изменений](change-management.md)
 
 ## Прогноз против факта (на 02.12.2026)
 | Параметр | План | Факт | Комментарий |

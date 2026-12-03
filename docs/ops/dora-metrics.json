@@ -1,22 +1,22 @@
 {
- "period": "2026-11-01 — 2026-12-02",
- "weeks": 4.4,
+ "period": "2026-11-01 — 2026-12-03",
+ "weeks": 4.6,
  "releases": 1,
- "deploys_per_week": 0.23,
- "main_integrations": 23,
- "main_integrations_per_week": 5.2,
- "merged_prs": 5,
- "lead_time_hours_median": 1.0,
- "change_failure_rate": 0.174,
- "main_ci_runs": 23,
+ "deploys_per_week": 0.22,
+ "main_integrations": 27,
+ "main_integrations_per_week": 5.9,
+ "merged_prs": 9,
+ "lead_time_hours_median": 0.2,
+ "change_failure_rate": 0.148,
+ "main_ci_runs": 27,
  "main_ci_failed": 4,
  "time_to_restore_hours_median": 0.58,
  "hours_main_red_total": 0.58,
- "exported_at": "2026-12-02T20:54:44+00:00",
+ "exported_at": "2026-12-03T07:54:55+00:00",
  "levels": {
   "deployment_frequency": "low",
   "lead_time": "elite",
-  "change_failure_rate": "low",
+  "change_failure_rate": "medium",
   "time_to_restore": "elite"
  }
 }
