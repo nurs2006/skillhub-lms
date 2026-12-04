@@ -13,6 +13,8 @@
 15. [Evals ИИ-функции](../../evals/README.md), [WSJF](wsjf.md), [дашборд проекта](../../notebooks/project_dashboard.ipynb), [статус-отчёт и срыв срока](status-report.md), [план изменений](change-management.md)
 
 ## Прогноз против факта (на 04.12.2026)
+**Все ссылки по неделям:** [links-by-week.md](links-by-week.md) (Word: [SkillHub_siltemeler.docx](SkillHub_siltemeler.docx))
+
 **ЛЗ 15:** [сверка портфолио со списком курса](final-checklist.md) · [презентация защиты](SkillHub_qorgau.pptx) · [итоговая ретроспектива и уроки](lessons-learned.md) · [роли на защите](defense-roles.md) · собеседование: [Ұлдана](interview-prep.md), [Нұрсұлу](interview-prep-nursulu.md) · [резюме Ұлданы](resume-draft.md)
 
 | Параметр | План | Факт | Комментарий |
