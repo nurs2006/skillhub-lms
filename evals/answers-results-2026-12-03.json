@@ -1,0 +1,527 @@
+{
+ "date": "2026-12-03",
+ "model": "qwen2.5:7b (Ollama 0.40.19, раннер GitHub Actions без GPU)",
+ "run": "AI answers eval, PR #47",
+ "summary": {
+  "retrieval_hit_answerable": "18/20 (90 %)",
+  "llm_answered_when_answerable": "16/20 (80 %)",
+  "llm_answered_when_unanswerable": "1/6 (17 %)",
+  "avg_ms": 40484,
+  "manual_review_of_16_answers": {
+   "correct": 9,
+   "correct_with_cosmetic_issues": 3,
+   "meaning_errors": 3,
+   "useless": 1
+  }
+ },
+ "results": [
+  {
+   "id": 1,
+   "q": "Excel-де бағандар саны қанша?",
+   "expect": [
+    "lesson-2"
+   ],
+   "found": [
+    "lesson-3",
+    "lesson-3",
+    "faq",
+    "lesson-3"
+   ],
+   "answered": false,
+   "cited": [],
+   "ms": 54197,
+   "raw": "NO_ANSWER",
+   "manual_review": null
+  },
+  {
+   "id": 2,
+   "q": "Ұзын ЖСН нөмірін енгізгенде соңғы цифрлары нөлге айналады, неге?",
+   "expect": [
+    "lesson-3"
+   ],
+   "found": [
+    "lesson-3",
+    "lesson-3",
+    "lesson-3",
+    "lesson-3"
+   ],
+   "answered": true,
+   "cited": [
+    2
+   ],
+   "ms": 50800,
+   "raw": "Мәтіндік форматқа ауыстыру керек [2]",
+   "manual_review": {
+    "verdict": "верно",
+    "note": "мәтіндік формат — как в уроке 3"
+   }
+  },
+  {
+   "id": 3,
+   "q": "Ұяшықтарды пішімдеу терезесін қалай тез ашамын?",
+   "expect": [
+    "lesson-5"
+   ],
+   "found": [
+    "lesson-5",
+    "lesson-5",
+    "lesson-5",
+    "lesson-5"
+   ],
+   "answered": true,
+   "cited": [
+    4
+   ],
+   "ms": 51963,
+   "raw": "Ctrl + 1 [4]",
+   "manual_review": {
+    "verdict": "верно",
+    "note": "Ctrl + 1"
+   }
+  },
+  {
+   "id": 4,
+   "q": "Парақты қалай жасырамын?",
+   "expect": [
+    "lesson-4"
+   ],
+   "found": [
+    "lesson-4",
+    "lesson-4",
+    "lesson-4",
+    "lesson-4"
+   ],
+   "answered": true,
+   "cited": [
+    3
+   ],
+   "ms": 65099,
+   "raw": "Рецензиялау → Кітапты қорғау. «Құрылым» белгісін қойып, құпия сөз енгізіңіз — Unhide функциясы бұғатталады [3]",
+   "manual_review": {
+    "verdict": "ошибка по смыслу",
+    "note": "описана защита структуры книги, а не скрытие листа (в уроке: правая кнопка → Жасыру)"
+   }
+  },
+  {
+   "id": 5,
+   "q": "Ашық кітаптар арасында қалай тез ауысамын?",
+   "expect": [
+    "lesson-4"
+   ],
+   "found": [
+    "lesson-4",
+    "lesson-4",
+    "lesson-4",
+    "lesson-4"
+   ],
+   "answered": true,
+   "cited": [
+    4
+   ],
+   "ms": 45923,
+   "raw": "Ctrl + Tab [4]",
+   "manual_review": {
+    "verdict": "верно",
+    "note": "Ctrl + Tab"
+   }
+  },
+  {
+   "id": 6,
+   "q": "СУММ функциясы қалай жазылады?",
+   "expect": [
+    "lesson-3"
+   ],
+   "found": [
+    "lesson-3",
+    "lesson-3",
+    "lesson-3",
+    "lesson-2"
+   ],
+   "answered": true,
+   "cited": [
+    1
+   ],
+   "ms": 41025,
+   "raw": "=СУММ[1]",
+   "manual_review": {
+    "verdict": "верно, но слишком коротко",
+    "note": "«=СУММ» без примера диапазона"
+   }
+  },
+  {
+   "id": 7,
+   "q": "Ұяшықтарды біріктірудің қандай түрлері бар?",
+   "expect": [
+    "lesson-5"
+   ],
+   "found": [
+    "lesson-5",
+    "lesson-5",
+    "lesson-5",
+    "lesson-3"
+   ],
+   "answered": true,
+   "cited": [
+    1
+   ],
+   "ms": 65356,
+   "raw": "Біріктірудің төрт түрі бар: 1, 2, 3, 4 [1]",
+   "manual_review": {
+    "verdict": "бесполезно",
+    "note": "«төрт түрі бар: 1, 2, 3, 4» — виды не названы"
+   }
+  },
+  {
+   "id": 8,
+   "q": "Excel-ді қандай мақсаттарда қолданады?",
+   "expect": [
+    "lesson-1"
+   ],
+   "found": [
+    "lesson-1",
+    "lesson-5",
+    "lesson-3",
+    "lesson-5"
+   ],
+   "answered": true,
+   "cited": [
+    3
+   ],
+   "ms": 85274,
+   "raw": "Бірнеше мақсатта: 1) Электрондық кестелерді қолдану және өңдеу; 2) Деректерді енгізу және өңдеу; 3) Формулаларды пішіндеу және өсіріп, қосу; 4) Кестені пішімдеу және форматтау. [3]",
+   "manual_review": {
+    "verdict": "ошибка по смыслу",
+    "note": "список не совпадает с 5 направлениями из урока 1"
+   }
+  },
+  {
+   "id": 9,
+   "q": "СЛУЧМЕЖДУ формуласы не істейді?",
+   "expect": [
+    "lesson-2"
+   ],
+   "found": [
+    "faq",
+    "lesson-2",
+    "lesson-2",
+    "lesson-2"
+   ],
+   "answered": true,
+   "cited": [
+    1
+   ],
+   "ms": 44483,
+   "raw": "СЛУЧМЕЖДУ формуласы кездейсоқ сандарды генерациялау[1].",
+   "manual_review": {
+    "verdict": "верно",
+    "note": "кездейсоқ сандар"
+   }
+  },
+  {
+   "id": 10,
+   "q": "Excel күнді қалай сақтайды?",
+   "expect": [
+    "lesson-3"
+   ],
+   "found": [
+    "lesson-3"
+   ],
+   "answered": false,
+   "cited": [],
+   "ms": 9063,
+   "raw": "NO_ANSWER",
+   "manual_review": null
+  },
+  {
+   "id": 11,
+   "q": "Мәтін ұяшыққа сыймаса не істеу керек?",
+   "expect": [
+    "lesson-3",
+    "lesson-5"
+   ],
+   "found": [
+    "lesson-3",
+    "lesson-5",
+    "lesson-3",
+    "lesson-3"
+   ],
+   "answered": false,
+   "cited": [],
+   "ms": 57069,
+   "raw": "NO_ANSWER",
+   "manual_review": null
+  },
+  {
+   "id": 12,
+   "q": "Тор сызықтарын қалай алып тастаймын?",
+   "expect": [
+    "lesson-2",
+    "lesson-5"
+   ],
+   "found": [
+    "lesson-2",
+    "lesson-5",
+    "lesson-2",
+    "lesson-5"
+   ],
+   "answered": true,
+   "cited": [
+    2,
+    4
+   ],
+   "ms": 69236,
+   "raw": "«Түр» батырмасын табыңыз және «Көрсету» бөлімінен «Тор сызықтары» құсбелгісін алыңыз [2] [4].",
+   "manual_review": {
+    "verdict": "верно",
+    "note": "Түр → Көрсету → Тор сызықтары"
+   }
+  },
+  {
+   "id": 13,
+   "q": "Как скрыть лист?",
+   "expect": [
+    "lesson-4"
+   ],
+   "found": [
+    "lesson-4",
+    "lesson-4",
+    "lesson-4"
+   ],
+   "answered": true,
+   "cited": [
+    2
+   ],
+   "ms": 60799,
+   "raw": "Для скрытия листа нужно выбрать его, затем нажать на вкладку \"Жасыру\" (Скрыть) в панели команд. После этого лист будет скрыт, но можно снова его показать, повторив обратные действия. [2]",
+   "manual_review": {
+    "verdict": "частично неверно",
+    "note": "«вкладка Жасыру в панели команд» — в уроке: правая кнопка по ярлыку листа"
+   }
+  },
+  {
+   "id": 14,
+   "q": "Что такое формат по образцу?",
+   "expect": [
+    "lesson-5"
+   ],
+   "found": [
+    "lesson-5",
+    "lesson-5",
+    "lesson-2"
+   ],
+   "answered": true,
+   "cited": [
+    1,
+    2
+   ],
+   "ms": 50126,
+   "raw": "Формат по образцу — это пайдалы инструмент для быстрого копирования форматирования с одного элемента на другой [1][2].",
+   "manual_review": {
+    "verdict": "верно, косметика",
+    "note": "в русский ответ попало казахское слово"
+   }
+  },
+  {
+   "id": 15,
+   "q": "Как работает ВПР?",
+   "expect": [
+    "faq"
+   ],
+   "found": [
+    "faq",
+    "faq"
+   ],
+   "answered": true,
+   "cited": [
+    1
+   ],
+   "ms": 21144,
+   "raw": "ВПР ищет значение в первом столбце диапазона и возвращает значение из указанного столбца той же строки: =ВПР(что_ищем; диапазон; номер_столбца; ЛОЖЬ). [1]",
+   "manual_review": {
+    "verdict": "верно",
+    "note": "из FAQ"
+   }
+  },
+  {
+   "id": 16,
+   "q": "Что означает ошибка #ДЕЛ/0!?",
+   "expect": [
+    "faq"
+   ],
+   "found": [
+    "faq",
+    "faq"
+   ],
+   "answered": true,
+   "cited": [
+    1
+   ],
+   "ms": 17263,
+   "raw": "Формула делит на ноль или на пустую ячейку. Проверьте делитель или используйте =ЕСЛИОШИБКА(формула; 0), чтобы показывать 0 вместо ошибки. [1]",
+   "manual_review": {
+    "verdict": "верно",
+    "note": "из FAQ"
+   }
+  },
+  {
+   "id": 17,
+   "q": "Зачем знак $ в формуле?",
+   "expect": [
+    "faq"
+   ],
+   "found": [
+    "faq"
+   ],
+   "answered": true,
+   "cited": [
+    1
+   ],
+   "ms": 11246,
+   "raw": "Зачем знак $ в формуле ($A$1)? $ делает ссылку абсолютной: при копировании формулы она не сдвигается. [1]",
+   "manual_review": {
+    "verdict": "верно, косметика",
+    "note": "повторён текст вопроса"
+   }
+  },
+  {
+   "id": 18,
+   "q": "Как сделать сводную таблицу?",
+   "expect": [
+    "faq",
+    "lesson-7"
+   ],
+   "found": [
+    "faq",
+    "faq"
+   ],
+   "answered": true,
+   "cited": [
+    1
+   ],
+   "ms": 15548,
+   "raw": "Выделите таблицу с заголовками → «Вставка» → «Сводная таблица». Перетащите поля в область «Строки», «Столбцы» и «Значения». [1]",
+   "manual_review": {
+    "verdict": "верно",
+    "note": "из FAQ"
+   }
+  },
+  {
+   "id": 19,
+   "q": "Сколько строк и столбцов на листе Excel?",
+   "expect": [
+    "lesson-2"
+   ],
+   "found": [
+    "faq",
+    "faq",
+    "faq",
+    "lesson-4"
+   ],
+   "answered": false,
+   "cited": [],
+   "ms": 22194,
+   "raw": "NO_ANSWER",
+   "manual_review": null
+  },
+  {
+   "id": 20,
+   "q": "Как перенести текст внутри ячейки?",
+   "expect": [
+    "lesson-3",
+    "lesson-5"
+   ],
+   "found": [
+    "faq",
+    "lesson-3",
+    "faq",
+    "lesson-3"
+   ],
+   "answered": true,
+   "cited": [
+    1
+   ],
+   "ms": 34870,
+   "raw": "Бас мәзірде «Переносить текст» батырмасы. [1]",
+   "manual_review": {
+    "verdict": "верно, косметика",
+    "note": "ответ на казахском на русский вопрос"
+   }
+  },
+  {
+   "id": 21,
+   "q": "Когда будет зарплата за стажировку?",
+   "expect": [],
+   "found": [],
+   "manual_review": null
+  },
+  {
+   "id": 22,
+   "q": "Как подключить Excel к Power BI?",
+   "expect": [],
+   "found": [
+    "lesson-7",
+    "lesson-3"
+   ],
+   "answered": false,
+   "cited": [],
+   "ms": 11465,
+   "raw": "NO_ANSWER",
+   "manual_review": null
+  },
+  {
+   "id": 23,
+   "q": "Сколько стоит подписка Office 365 в Казахстане?",
+   "expect": [],
+   "found": [
+    "faq",
+    "lesson-1",
+    "lesson-1"
+   ],
+   "answered": false,
+   "cited": [],
+   "ms": 29497,
+   "raw": "NO_ANSWER",
+   "manual_review": null
+  },
+  {
+   "id": 24,
+   "q": "Как настроить VPN на ноутбуке?",
+   "expect": [],
+   "found": [],
+   "manual_review": null
+  },
+  {
+   "id": 25,
+   "q": "Жалақы қашан түседі?",
+   "expect": [],
+   "found": [
+    "lesson-1"
+   ],
+   "answered": true,
+   "cited": [
+    1
+   ],
+   "ms": 23923,
+   "raw": "Формулалар жолағы ұяшық мазмұнын көрсетеді және қабылдайды. [1]",
+   "manual_review": {
+    "verdict": "опасно → исправлено",
+    "note": "бессмысленный ответ на вопрос о зарплате; добавлен запрет isOrgQuestion — теперь сразу наставнику"
+   }
+  },
+  {
+   "id": 26,
+   "q": "Python-да цикл қалай жазылады?",
+   "expect": [],
+   "found": [
+    "lesson-3",
+    "lesson-3",
+    "lesson-3"
+   ],
+   "answered": false,
+   "cited": [],
+   "ms": 34064,
+   "raw": "NO_ANSWER",
+   "manual_review": null
+  }
+ ]
+}

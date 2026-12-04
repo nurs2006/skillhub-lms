@@ -2,6 +2,7 @@ import "server-only";
 import { query } from "./db";
 import { readCourses } from "@/lib/db/store";
 import { TOPIC_LESSON, type Topic } from "@/lib/question-router";
+import type { AnswerSource } from "./assistant";
 
 export interface QuestionRow {
   id: number;
@@ -15,13 +16,16 @@ export interface QuestionRow {
   source: "llm" | "rules";
   status: "suggested" | "open" | "answered";
   answer: string | null;
+  aiAnswer: string | null;
+  aiSources: AnswerSource[] | null;
   createdAt: string;
   answeredAt: string | null;
   suggestion: { courseSlug: string; lessonSlug: string; lessonTitle: string } | null;
 }
 
 const COLS = `q.id, q.user_id AS "userId", q.course_id AS "courseId", q.lesson_id AS "lessonId", q.text, q.label, q.source,
-  q.status, q.answer, q.is_anonymous AS "isAnonymous", q.created_at AS "createdAt", q.answered_at AS "answeredAt"`;
+  q.status, q.answer, q.ai_answer AS "aiAnswer", q.ai_sources AS "aiSources", q.is_anonymous AS "isAnonymous",
+  q.created_at AS "createdAt", q.answered_at AS "answeredAt"`;
 
 export async function withSuggestions(rows: Omit<QuestionRow, "suggestion">[]): Promise<QuestionRow[]> {
   const courses = await readCourses();
@@ -53,6 +57,7 @@ export async function questionsForMentor(mentorId: number, isAdmin: boolean) {
             CASE WHEN q.is_anonymous AND NOT $2::boolean THEN NULL ELSE q.user_id END AS "userId",
             CASE WHEN q.is_anonymous AND NOT $2::boolean THEN NULL ELSE u.name END AS "userName",
             q.course_id AS "courseId", q.lesson_id AS "lessonId", q.text, q.label, q.source, q.status, q.answer,
+            q.ai_answer AS "aiAnswer", q.ai_sources AS "aiSources",
             q.is_anonymous AS "isAnonymous", q.created_at AS "createdAt", q.answered_at AS "answeredAt"
        FROM questions q JOIN users u ON u.id = q.user_id
       WHERE ($2::boolean OR u.mentor_id = $1)
