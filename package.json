@@ -14,7 +14,8 @@
     "db:migrate": "node --env-file-if-exists=.env scripts/db-migrate.mjs",
     "db:seed": "node --env-file-if-exists=.env scripts/db-seed.mjs",
     "test:uat": "vitest run tests/browser",
-    "db:seed-faq": "node --env-file-if-exists=.env scripts/db-seed-faq.mjs"
+    "db:seed-faq": "node --env-file-if-exists=.env scripts/db-seed-faq.mjs",
+    "test:coverage": "vitest run tests/unit --coverage"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -35,6 +36,7 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.1.0",
     "playwright": "^1.63.0",

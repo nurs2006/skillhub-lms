@@ -8,3 +8,4 @@ node_modules/
 backups/
 .ipynb_checkpoints/
 __pycache__/
+coverage
