@@ -33,8 +33,8 @@ MILESTONES = [
      "status": "done", "evidence": "панель, FAQ, анонимный вопрос, «взять под крыло» в main; курс заказчика не получен (D-02, план Б)"},
     {"id": "M4", "short": "готовность", "name": "Gate 4: нагрузка, UAT, сканеры, откат", "plan": "2026-12-07", "fact": None,
      "status": "at_risk", "evidence": "локально пройдены: k6 p95 166 мс, учения бэкапа в Docker, автопрогон UAT, gitleaks/Trivy; нет сервера пилота и UAT с заказчиком"},
-    {"id": "M5", "short": "релиз v1.0", "name": "Релиз v1.0: тег, инструкция, runbook", "plan": "2026-12-14", "fact": None,
-     "status": "planned", "evidence": "v0.9.0 выпущен 02.12; runbook kk/ru есть"},
+    {"id": "M5", "short": "релиз v1.0", "name": "Релиз v1.0: тег, инструкция, runbook", "plan": "2026-12-14", "fact": "2026-12-04",
+     "status": "done", "evidence": "v1.0.0 выпущен 04.12 досрочно, образ в GHCR; runbook kk/ru есть"},
 ]
 
 BUDGET = {"hours_plan": 200, "hours_reserve": 30, "rate_kzt": 4444, "labor_plan_kzt": 888800,
