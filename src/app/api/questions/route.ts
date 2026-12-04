@@ -7,6 +7,7 @@ import { isOrgQuestion } from "@/lib/assistant";
 import { findCourseLesson } from "@/lib/server/courses";
 import { questionsOfUser, withSuggestions } from "@/lib/server/questions";
 import { TOPIC_LESSON } from "@/lib/question-router";
+import { limited } from "@/lib/server/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -23,6 +24,8 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await requireUser();
   if (!auth.ok) return auth.response;
+  const tooMany = limited("question", auth.user.id);
+  if (tooMany) return tooMany;
   const body = (await request.json().catch(() => ({}))) as { courseId?: string; lessonId?: string; text?: string; anonymous?: boolean };
   const text = typeof body.text === "string" ? body.text.trim() : "";
   if (text.length < 3 || text.length > 1000) {

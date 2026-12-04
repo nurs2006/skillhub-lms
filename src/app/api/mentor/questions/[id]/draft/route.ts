@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/server/auth";
 import { query } from "@/lib/server/db";
 import { answerQuestion } from "@/lib/server/assistant";
+import { limited } from "@/lib/server/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -12,6 +13,8 @@ export const runtime = "nodejs";
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireUser(["mentor", "admin"]);
   if (!auth.ok) return auth.response;
+  const tooMany = limited("draft", auth.user.id);
+  if (tooMany) return tooMany;
   const { id } = await params;
   const rows = await query<{ text: string }>(
     `SELECT q.text FROM questions q JOIN users u ON u.id = q.user_id

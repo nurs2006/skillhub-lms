@@ -27,6 +27,8 @@ jobs:
       SEED_DEMO: "1"
       SEED_DEMO_PASSWORD: ci-demo-password
       INSECURE_COOKIES: "1"
+      # автотесты входят десятки раз в минуту с одного адреса; сам лимит проверяют модульные тесты (rate-limit.test.ts)
+      RATE_LIMIT_MULTIPLIER: "50"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
