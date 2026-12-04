@@ -8,10 +8,13 @@ import {
   touchActivity,
 } from "@/lib/server/auth";
 import { homeForRole } from "@/lib/roles";
+import { clientIp, limited } from "@/lib/server/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  const tooMany = limited("login", clientIp(request));
+  if (tooMany) return tooMany;
   let body: { email?: string; password?: string };
   try {
     body = await request.json();

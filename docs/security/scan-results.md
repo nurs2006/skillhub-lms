@@ -5,6 +5,7 @@
 | `npm audit --omit=dev` (до) | локально | 1 critical (next ≤ 15.5.x), 2 high (postcss в next, sharp) |
 | `npm audit fix` | локально | next → 15.5.29, sharp → 0.35.6 |
 | `npm audit --omit=dev` (после) | локально | 0 critical; 1 high (postcss внутри next, только во время сборки собственного CSS), 1 moderate |
+| `npm audit` (04.12.2026, после overrides postcss ^8.5.34 и `npm audit fix`) | локально | **0 уязвимостей** (#25) |
 | GitHub Actions `build-test` | CI, push 21ff16f | ✅ успешно (линт, типы, i18n, unit, миграции, сборка, e2e) |
 | gitleaks + Trivy | CI (`security` job) | ❌ первые прогоны падали на шаге «Set up job»: тег `aquasecurity/trivy-action@0.28.0` не существует. Исправлено: действие закреплено по SHA версии v0.36.0. **Прогон после исправления — ✅ 0 секретов, 0 критичных уязвимостей** ([run](https://github.com/nurs2006/skillhub-lms/actions/runs/46841953367)) |
 | Ручная проверка истории git | локально | в репозитории нет `.env`; демо-пароли заданы только переменными окружения |
