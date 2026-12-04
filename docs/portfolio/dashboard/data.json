@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "repo": "nurs2006/skillhub-lms",
  "milestones": [
   {
@@ -43,9 +43,9 @@
    "short": "релиз v1.0",
    "name": "Релиз v1.0: тег, инструкция, runbook",
    "plan": "2026-12-14",
-   "fact": null,
-   "status": "planned",
-   "evidence": "v0.9.0 выпущен 02.12; runbook kk/ru есть"
+   "fact": "2026-12-04",
+   "status": "done",
+   "evidence": "v1.0.0 выпущен 04.12 досрочно, образ в GHCR; runbook kk/ru есть"
   }
  ],
  "scope": {
@@ -55,6 +55,17 @@
   "mvp_done": 12
  },
  "stories": [
+  {
+   "number": 46,
+   "title": "Запрос на изменение: ИИ отвечает по материалам курса со ссылками (RAG)",
+   "state": "closed",
+   "state_reason": "completed",
+   "closed_at": "2026-12-04T02:34:14Z",
+   "mvp": false,
+   "priority": null,
+   "size": null,
+   "epic": null
+  },
   {
    "number": 30,
    "title": "Отложено после MVP: рейтинги, геймификация, видео, мобильное приложение",
@@ -313,13 +324,13 @@
   {
    "number": 33,
    "title": "Лимит размера и частоты запросов в Caddy (угроза № 6, DoS)",
-   "state": "open",
+   "state": "closed",
    "labels": [
     "risk",
     "epic:Эксплуатация"
    ],
    "created_at": "2026-12-02T18:41:52Z",
-   "closed_at": null
+   "closed_at": "2026-12-04T09:56:37Z"
   },
   {
    "number": 32,
@@ -346,13 +357,13 @@
   {
    "number": 25,
    "title": "Обновить Next.js до ветки без уязвимости postcss",
-   "state": "open",
+   "state": "closed",
    "labels": [
     "tech",
     "epic:Эксплуатация"
    ],
    "created_at": "2026-12-02T08:22:48Z",
-   "closed_at": null
+   "closed_at": "2026-12-04T09:56:38Z"
   },
   {
    "number": 23,
@@ -421,10 +432,10 @@
   }
  ],
  "flow": {
-  "merged_prs": 9,
+  "merged_prs": 14,
   "open_prs_wip": 0,
-  "cycle_time_h_median": 0.18,
-  "cycle_time_h_p85": 1.13,
+  "cycle_time_h_median": 0.61,
+  "cycle_time_h_p85": 8.84,
   "prs": [
    {
     "number": 34,
@@ -506,26 +517,71 @@
     "first_commit_at": "2026-12-03T07:41:33+00:00",
     "cycle_h": 0.18,
     "review_h": 0.18
+   },
+   {
+    "number": 43,
+    "title": "ЛЗ 14: дашборд проекта, WSJF, статус-отчёт и срыв срока",
+    "created_at": "2026-12-03T08:00:26Z",
+    "merged_at": "2026-12-03T08:03:02Z",
+    "first_commit_at": "2026-12-03T08:00:22+00:00",
+    "cycle_h": 0.04,
+    "review_h": 0.04
+   },
+   {
+    "number": 44,
+    "title": "Портфолио: актуальные цифры по тестам и ИИ",
+    "created_at": "2026-12-03T11:31:50Z",
+    "merged_at": "2026-12-03T13:08:51Z",
+    "first_commit_at": "2026-12-03T11:31:46+00:00",
+    "cycle_h": 1.62,
+    "review_h": 1.62
+   },
+   {
+    "number": 45,
+    "title": "ЛЗ 15: защита, ретроспектива, портфолио, собеседование",
+    "created_at": "2026-12-03T13:23:42Z",
+    "merged_at": "2026-12-04T02:34:03Z",
+    "first_commit_at": "2026-12-03T13:23:38+00:00",
+    "cycle_h": 13.17,
+    "review_h": 13.17
+   },
+   {
+    "number": 47,
+    "title": "ИИ-помощник: ответы по материалам курса со ссылками + черновик наставнику",
+    "created_at": "2026-12-03T15:19:02Z",
+    "merged_at": "2026-12-04T02:34:12Z",
+    "first_commit_at": "2026-12-03T15:18:58+00:00",
+    "cycle_h": 11.25,
+    "review_h": 11.25
+   },
+   {
+    "number": 49,
+    "title": "Лимиты, 0 уязвимостей, Спринт 1, ретроспектива, релиз v1.0",
+    "created_at": "2026-12-04T08:44:31Z",
+    "merged_at": "2026-12-04T09:56:36Z",
+    "first_commit_at": "2026-12-04T08:25:43+00:00",
+    "cycle_h": 1.51,
+    "review_h": 1.2
    }
   ]
  },
  "dora": {
-  "period": "2026-11-01 — 2026-12-03",
-  "weeks": 4.6,
-  "releases": 1,
-  "deploys_per_week": 0.22,
-  "main_integrations": 27,
-  "main_integrations_per_week": 5.9,
-  "merged_prs": 9,
-  "lead_time_hours_median": 0.2,
-  "change_failure_rate": 0.148,
-  "main_ci_runs": 27,
+  "period": "2026-11-01 — 2026-12-04",
+  "weeks": 4.7,
+  "releases": 2,
+  "deploys_per_week": 0.42,
+  "main_integrations": 32,
+  "main_integrations_per_week": 6.8,
+  "merged_prs": 14,
+  "lead_time_hours_median": 0.6,
+  "change_failure_rate": 0.125,
+  "main_ci_runs": 32,
   "main_ci_failed": 4,
   "time_to_restore_hours_median": 0.58,
   "hours_main_red_total": 0.58,
-  "exported_at": "2026-12-03T07:54:55+00:00",
+  "exported_at": "2026-12-04T10:06:20+00:00",
   "levels": {
-   "deployment_frequency": "low",
+   "deployment_frequency": "medium",
    "lead_time": "elite",
    "change_failure_rate": "medium",
    "time_to_restore": "elite"
