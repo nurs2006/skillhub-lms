@@ -1,7 +1,7 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
-import { Bm25, buildAnswerPrompt, parseAnswer, type Hit, type KnowledgeDoc } from "@/lib/assistant";
+import { Bm25, buildAnswerPrompt, isOrgQuestion, parseAnswer, type Hit, type KnowledgeDoc } from "@/lib/assistant";
 import { query } from "./db";
 
 export interface AnswerSource {
@@ -62,6 +62,7 @@ const toSource = (h: Hit, i: number): AnswerSource => ({
  * Без модели, по тайм-ауту или при невалидном ответе возвращаются только найденные источники — вопрос не теряется.
  */
 export async function answerQuestion(question: string, audience: "learner" | "mentor" = "learner"): Promise<AssistantAnswer> {
+  if (isOrgQuestion(question)) return { answer: null, sources: [], source: "search" }; // только наставник
   const hits = await retrieve(question);
   const sources = hits.map(toSource);
   const url = process.env.OLLAMA_URL;

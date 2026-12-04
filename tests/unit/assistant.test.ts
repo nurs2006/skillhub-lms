@@ -2,7 +2,7 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
-import { Bm25, buildAnswerPrompt, detectLang, parseAnswer, tokenize, type KnowledgeDoc } from "@/lib/assistant";
+import { Bm25, buildAnswerPrompt, detectLang, isOrgQuestion, parseAnswer, tokenize, type KnowledgeDoc } from "@/lib/assistant";
 import { answerQuestion } from "@/lib/server/assistant";
 
 const docs: KnowledgeDoc[] = [
@@ -41,6 +41,16 @@ describe("поиск по материалам", () => {
     expect(detectLang("Парақты қалай жасырамын?")).toBe("kz");
     expect(detectLang("Как скрыть лист?")).toBe("ru");
     expect(buildAnswerPrompt("Парақты қалай жасырамын?", [])).toContain("на казахском");
+  });
+});
+
+describe("организационные вопросы — только наставнику", () => {
+  it("зарплата, пароль, отпуск не обрабатываются ИИ", async () => {
+    expect(isOrgQuestion("Жалақы қашан түседі?")).toBe(true);
+    expect(isOrgQuestion("Я забыл пароль")).toBe(true);
+    expect(isOrgQuestion("Как скрыть лист?")).toBe(false);
+    const r = await answerQuestion("Жалақы қашан түседі?");
+    expect(r).toEqual({ answer: null, sources: [], source: "search" });
   });
 });
 

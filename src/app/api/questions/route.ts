@@ -3,6 +3,7 @@ import { requireUser, touchActivity } from "@/lib/server/auth";
 import { query } from "@/lib/server/db";
 import { classifyQuestion } from "@/lib/server/ai";
 import { answerQuestion } from "@/lib/server/assistant";
+import { isOrgQuestion } from "@/lib/assistant";
 import { findCourseLesson } from "@/lib/server/courses";
 import { questionsOfUser, withSuggestions } from "@/lib/server/questions";
 import { TOPIC_LESSON } from "@/lib/question-router";
@@ -36,7 +37,7 @@ export async function POST(request: Request) {
   const [{ topic, source }, ai] = await Promise.all([classifyQuestion(text), answerQuestion(text)]);
   const hasLesson = topic !== "mentor" && Boolean(TOPIC_LESSON[courseId]?.[topic]);
   // Организационный вопрос (тема mentor) всегда идёт наставнику, даже если поиск что-то нашёл.
-  const status = topic !== "mentor" && (ai.answer || hasLesson) ? "suggested" : "open";
+  const status = topic !== "mentor" && !isOrgQuestion(text) && (ai.answer || hasLesson) ? "suggested" : "open";
   const rows = await query(
     `INSERT INTO questions (user_id, course_id, lesson_id, text, label, source, status, is_anonymous, ai_answer, ai_sources)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
