@@ -1,8 +1,11 @@
 // Угроза № 6 (#33): ограничение частоты входа и запросов к ИИ.
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { clientIp, hit } from "@/lib/server/rate-limit";
 
-afterEach(() => { delete process.env.RATE_LIMIT_MULTIPLIER; });
+// В CI задан RATE_LIMIT_MULTIPLIER=50 для интеграционных тестов — здесь проверяем настоящий лимит.
+const saved = process.env.RATE_LIMIT_MULTIPLIER;
+beforeEach(() => { process.env.RATE_LIMIT_MULTIPLIER = "1"; });
+afterEach(() => { if (saved === undefined) delete process.env.RATE_LIMIT_MULTIPLIER; else process.env.RATE_LIMIT_MULTIPLIER = saved; });
 
 describe("ограничение частоты запросов", () => {
   it("пропускает до лимита, затем 429 с Retry-After", () => {
