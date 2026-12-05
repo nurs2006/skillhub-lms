@@ -1,4 +1,4 @@
-// Бөлек есеп: ЗЖ 14 және ЗЖ 15 → docs/portfolio/SkillHub_ZJ14-15.docx
+// Бөлек есептер: ЗЖ 14 → SkillHub_ZJ14.docx, ЗЖ 15 → SkillHub_ZJ15.docx (docs/portfolio/)
 // Іске қосу (репозиторий түбірінен): NODE_PATH=/opt/node-tools/node_modules node scripts/docs/build_lz14_15.js
 const fs = require("fs");
 const {
@@ -71,14 +71,13 @@ function IMG(path, widthPx, caption) {
   kids.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [run(caption, { italics: true, size: 20 })] }));
 }
 
-// ---------------- Титул ----------------
+function titlePage(no, name) {
 center("IT ЖОБАЛАРДЫ ЖОСПАРЛАУ", { bold: true, size: 28 });
 center("пәні бойынша");
 kids.push(new Paragraph({ spacing: { before: 1800 }, children: [] }));
 center("ЕСЕП", { bold: true, size: 36 });
-center("№14 және №15 зертханалық жұмыстар", { bold: true, size: 28 });
-center("ЗЖ 14. Портфельді басымдықтау және басшылыққа статус-есеп", { size: 26 });
-center("ЗЖ 15. Жобаны қорғау және портфолио", { size: 26 }, 240);
+center(`№${no} зертханалық жұмыс`, { bold: true, size: 28 });
+center(name, { size: 26 }, 240);
 center("SkillHub for Teams — корпоративтік оқыту платформасы", { italics: true, size: 26 });
 kids.push(new Paragraph({ spacing: { before: 1400 }, children: [] }));
 T(["Өріс", "Мәлімет"], [
@@ -89,7 +88,9 @@ T(["Өріс", "Мәлімет"], [
   ["Есеп күні", "05.12.2026"],
 ], [1, 3]);
 BR();
+}
 
+function lz14() {
 // ---------------- ЗЖ 14 ----------------
 H1("ЗЖ 14. Портфельді басымдықтау және басшылыққа статус-есеп");
 P("**Мақсаты:** жоба бастамаларын WSJF әдісімен басымдықтау, басшыға арналған дашборд пен бір беттік статус-есеп жасау, мерзім кешіккенде шешім нұсқаларын (мерзім / көлем / ресурс) бағалау және тапсырыс берушідегі өзгерістерді басқару жоспарын құру.");
@@ -160,8 +161,9 @@ LINKS([
   ["docs/portfolio/status-report.md", "Статус-есеп және кешігудің үш нұсқасы"],
   ["docs/portfolio/change-management.md", "Өзгерістерді басқару жоспары"],
 ]);
-BR();
+}
 
+function lz15() {
 // ---------------- ЗЖ 15 ----------------
 H1("ЗЖ 15. Жобаны қорғау және портфолио");
 P("**Мақсаты:** жобаны 15 минутта қорғауға дайындау (мәселе, тірі демо, экономика, болжам мен факт, метрикалар, тәуекелдер, сабақтар), портфолионы курстың міндетті артефактілер тізімімен салыстыру, қорытынды ретроспектива жүргізу.");
@@ -238,13 +240,14 @@ LINKS([
   [`${REPO}/releases/tag/v1.0.0`, "v1.0.0 релизі (04.12.2026)"],
 ]);
 
-H1("Қорытынды");
-P("ЗЖ 14-те портфель WSJF бойынша басымдықталды, жоба дашборды мен бір беттік статус-есеп жасалды, мерзім кешігуінің үш нұсқасы бағаланып, Б нұсқасы (көлемді қысқарту, ≈ 138 мың ₸) ұсынылды, өзгерістерді басқару жоспары құрылды. ЗЖ 15-те 15 минуттық қорғау презентациясы мен рөлдер бөлінісі дайындалды, болжам мен факт салыстырылды, қорытынды ретроспектива өткізіліп, портфолио курстың 16 міндетті артефактісімен сверкаланды: 15-і толық дайын, 2-спринт метрикалары спринт соңында (29.12) толтырылады.");
-P("**ЖИ қолданылғанын ашу:** құжаттар мен код дайындауда Claude (Anthropic) ассистенті пайдаланылды; әр сан дереккөзбен тексерілді, мазмұнға команда жауап береді. Белгі **[Д]** — болжамды баға.");
+}
 
+const AI_NOTE = "**ЖИ қолданылғанын ашу:** құжаттар мен код дайындауда Claude (Anthropic) ассистенті пайдаланылды; әр сан дереккөзбен тексерілді, мазмұнға команда жауап береді. Белгі **[Д]** — болжамды баға.";
+
+function save(file, title) {
 const doc = new Document({
   creator: "Досмахан Ұлдана, Жігерлі Нұрсұлу",
-  title: "SkillHub for Teams — ЗЖ 14–15 есебі",
+  title,
   styles: {
     default: { document: { run: { font: FONT, size: 24 } } },
     paragraphStyles: [
@@ -261,10 +264,29 @@ const doc = new Document({
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 20 })] })] }) },
-    children: kids,
+    children: [...kids],
   }],
 });
-Packer.toBuffer(doc).then((buf) => {
-  fs.writeFileSync("docs/portfolio/SkillHub_ZJ14-15.docx", buf);
-  console.log("saved", buf.length);
+return Packer.toBuffer(doc).then((buf) => {
+  fs.writeFileSync(file, buf);
+  console.log("saved", file, buf.length);
 });
+}
+
+
+(async () => {
+  kids.length = 0;
+  titlePage(14, "Портфельді басымдықтау және басшылыққа статус-есеп");
+  lz14();
+  H1("Қорытынды");
+  P("Портфель WSJF бойынша басымдықталды, жоба дашборды мен бір беттік статус-есеп жасалды, мерзім кешігуінің үш нұсқасы бағаланып, Б нұсқасы (көлемді қысқарту, ≈ 138 мың ₸) ұсынылды, тапсырыс берушідегі өзгерістерді басқару жоспары құрылды.");
+  P(AI_NOTE);
+  await save("docs/portfolio/SkillHub_ZJ14.docx", "SkillHub for Teams — ЗЖ 14 есебі");
+  kids.length = 0;
+  titlePage(15, "Жобаны қорғау және портфолио");
+  lz15();
+  H1("Қорытынды");
+  P("15 минуттық қорғау презентациясы мен рөлдер бөлінісі дайындалды, болжам мен факт салыстырылды, қорытынды ретроспектива өткізіліп, портфолио курстың 16 міндетті артефактісімен салыстырылды: 15-і толық дайын, 2-спринт метрикалары спринт соңында (29.12) толтырылады.");
+  P(AI_NOTE);
+  await save("docs/portfolio/SkillHub_ZJ15.docx", "SkillHub for Teams — ЗЖ 15 есебі");
+})();
