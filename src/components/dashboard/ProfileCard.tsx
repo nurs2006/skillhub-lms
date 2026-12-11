@@ -8,11 +8,12 @@ import { Mail, Calendar } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 interface ProfileCardProps {
-  profile: StudentProfile;
+  profile: StudentProfile & { role?: "employee" | "mentor" | "admin" };
 }
 
 export function ProfileCard({ profile }: ProfileCardProps) {
   const t = useTranslations("dashboard");
+  const tr = useTranslations("common.roles");
 
   return (
     <Card className="p-6">
@@ -22,16 +23,18 @@ export function ProfileCard({ profile }: ProfileCardProps) {
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
             {profile.name}
           </h2>
-          <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">{profile.bio}</p>
+          <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">{profile.role ? tr(profile.role) : profile.bio}</p>
           <div className="flex flex-wrap gap-4 text-sm text-slate-500 dark:text-slate-400">
             <span className="flex items-center gap-1">
               <Mail className="h-4 w-4" />
               {profile.email}
             </span>
-            <span className="flex items-center gap-1">
-              <Calendar className="h-4 w-4" />
-              {t("joined")} {formatDate(profile.joinedDate)}
-            </span>
+            {profile.joinedDate && (
+              <span className="flex items-center gap-1">
+                <Calendar className="h-4 w-4" />
+                {t("joined")} {formatDate(profile.joinedDate)}
+              </span>
+            )}
           </div>
         </div>
       </div>
