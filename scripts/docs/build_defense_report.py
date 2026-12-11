@@ -63,8 +63,8 @@ class Report:
         st.font.name = FONT; st.font.size = Pt(14)
         st.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
         pf = st.paragraph_format
-        pf.line_spacing = 1.5; pf.space_before = Pt(0); pf.space_after = Pt(0)
-        pf.first_line_indent = Cm(1.25); pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        pf.line_spacing = 1.0; pf.space_before = Pt(0); pf.space_after = Pt(0)
+        pf.first_line_indent = Cm(1.5); pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         for name, size in (("Heading 1", 14), ("Heading 2", 14)):
             h = self.d.styles[name]
             h.font.name = FONT; h.font.size = Pt(size); h.font.bold = True; h.font.italic = False
@@ -78,9 +78,9 @@ class Report:
                 if rf.get(qn(a)) is not None:
                     del rf.attrib[qn(a)]
             p = h.paragraph_format
-            p.first_line_indent = Cm(1.25); p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            p.first_line_indent = Cm(1.5); p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             p.space_before = Pt(12 if name == "Heading 2" else 0); p.space_after = Pt(12)
-            p.line_spacing = 1.5; p.keep_with_next = True
+            p.line_spacing = 1.0; p.keep_with_next = True
 
     # --- мәтін
     def _runs(self, p, text, size=None, bold=False):
@@ -109,7 +109,7 @@ class Report:
         """ГОСТ бойынша тізім: сызықша немесе нөмір, азат жолдан."""
         for i, t in enumerate(items, 1):
             p = self.d.add_paragraph(); f = p.paragraph_format
-            f.first_line_indent = Cm(1.25)
+            f.first_line_indent = Cm(1.5)
             self._runs(p, (f"{i}) " if numbered else "– ") + t)
 
     def note(self, title, text):
@@ -193,7 +193,7 @@ class Report:
 
     def code(self, text):
         p = self.d.add_paragraph(); f = p.paragraph_format
-        f.first_line_indent = Cm(0); f.left_indent = Cm(1.25); f.line_spacing = 1.0; f.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        f.first_line_indent = Cm(0); f.left_indent = Cm(1.5); f.line_spacing = 1.0; f.alignment = WD_ALIGN_PARAGRAPH.LEFT
         r = p.add_run(text); r.font.name = "Courier New"; r.font.size = Pt(11)
 
     def link(self, p, url, text=None, size=12):
@@ -207,12 +207,28 @@ class Report:
 
     # --- мазмұны
     def toc_block(self, entries):
+        """Мазмұны кесте түрінде: бөлім атауы | беті."""
+        t = self.d.add_table(rows=1, cols=2); t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = False
+        widths = (Cm(TEXT_W - 1.8), Cm(1.8))
+        for i, col in enumerate(t.columns):
+            col.width = widths[i]
+
+        def put(cells, a, b, head=False):
+            for c, v, w, al in ((cells[0], a, widths[0], WD_ALIGN_PARAGRAPH.LEFT), (cells[1], b, widths[1], WD_ALIGN_PARAGRAPH.CENTER)):
+                c.width = w
+                if head:
+                    set_cell_shading(c, "D9D9D9")
+                p = c.paragraphs[0]; f = p.paragraph_format
+                f.first_line_indent = Cm(0); f.line_spacing = 1.0; f.alignment = WD_ALIGN_PARAGRAPH.CENTER if head else al
+                f.space_before = Pt(1); f.space_after = Pt(1)
+                self._runs(p, str(v), 13, head)
+
+        put(t.rows[0].cells, "Бөлім", "Беті", True)
+        tr = t.rows[0]._tr.get_or_add_trPr(); th = OxmlElement("w:tblHeader"); th.set(qn("w:val"), "true"); tr.append(th)
         for level, text in entries:
-            p = self.d.add_paragraph(); f = p.paragraph_format
-            f.first_line_indent = Cm(0); f.left_indent = Cm(0.6 * max(0, level - 1)); f.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            f.line_spacing = 1.15; f.space_after = Pt(2)
-            f.tab_stops.add_tab_stop(Cm(TEXT_W), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-            self._runs(p, f"{text}\t{self.toc_pages.get(text, '')}")
+            pad = "      " * max(0, level - 1)
+            put(t.add_row().cells, pad + text, self.toc_pages.get(text, ""))
 
     def save(self, path):
         self.d.save(path)
@@ -972,7 +988,7 @@ def build(toc_entries=None, toc_pages=None):
         "Claude API Pricing [Электрондық ресурс]. — URL: https://platform.claude.com/docs/en/about-claude/pricing (қаралған күні: 03.12.2026).",
     ]
     for i, r in enumerate(refs, 1):
-        p = R.d.add_paragraph(); p.paragraph_format.first_line_indent = Cm(1.25)
+        p = R.d.add_paragraph(); p.paragraph_format.first_line_indent = Cm(1.5)
         R._runs(p, f"{i} {r}")
 
     # ===== Қосымша
@@ -1007,9 +1023,9 @@ def page_map(pdf, entries):
     pages = out.split("\f")
     norm = lambda s: re.sub(r"\s+", " ", s).strip().lower()
     npages = [norm(p) for p in pages]
-    start = next(i for i, p in enumerate(npages) if "мазмұны" in p) + 1
-    while start < len(npages) and npages[start].count("....") > 5:  # мазмұнның жалғасы
-        start += 1
+    toc_start = next(i for i, p in enumerate(npages) if "мазмұны" in p)
+    last = norm(entries[-1][1])
+    start = next(i for i in range(toc_start, len(npages)) if last in npages[i]) + 1  # мазмұнның соңы
     res, cur = {}, start
     for _, text in entries:
         key = norm(text)
