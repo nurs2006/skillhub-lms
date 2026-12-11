@@ -1,6 +1,6 @@
 # ЛЗ 15. Итоговое портфолио: сверка с обязательным списком курса
 
-Сдаётся одним репозиторием: **github.com/nurs2006/skillhub-lms** (+ отчёт [SkillHub_for_Teams_esep.docx](SkillHub_for_Teams_esep.docx) и презентация [SkillHub_qorgau.pptx](SkillHub_qorgau.pptx)).
+Сдаётся одним репозиторием: **github.com/nurs2006/skillhub-lms** (+ отчёт к защите по шаблону курса [SkillHub_qorgau_esebi.docx](SkillHub_qorgau_esebi.docx), сводный отчёт по ЛЗ 1–15 [SkillHub_for_Teams_esep.docx](SkillHub_for_Teams_esep.docx) и презентация [SkillHub_qorgau.pptx](SkillHub_qorgau.pptx)).
 Статус на 03.12.2026: ✅ готово · 🟡 готово частично (что осталось — в комментарии) · ⏳ по плану позже.
 
 | № | Обязательный артефакт (план курса) | Где в репозитории | Статус |

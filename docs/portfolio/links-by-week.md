@@ -168,3 +168,4 @@
 | [interview-prep.md](https://github.com/nurs2006/skillhub-lms/blob/main/docs/portfolio/interview-prep.md) | Сұхбатқа дайындық (Нұрсұлу: interview-prep-nursulu.md) |
 | [resume-draft.md](https://github.com/nurs2006/skillhub-lms/blob/main/docs/portfolio/resume-draft.md) | Түйіндеме нобайы |
 | [SkillHub_for_Teams_esep.docx](https://github.com/nurs2006/skillhub-lms/blob/main/docs/portfolio/SkillHub_for_Teams_esep.docx) | 1-15 ЗЖ бойынша толық есеп |
+| [SkillHub_qorgau_esebi.docx](https://github.com/nurs2006/skillhub-lms/blob/main/docs/portfolio/SkillHub_qorgau_esebi.docx) | Жобаны қорғау есебі (курс шаблоны бойынша, ГОСТ 7.32 рәсімдеуі) |

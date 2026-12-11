@@ -93,7 +93,8 @@ WEEKS = [
    ("docs/portfolio/defense-roles.md", "Қорғаудағы рөлдер мен уақыт бөлінісі"),
    ("docs/portfolio/interview-prep.md", "Сұхбатқа дайындық (Нұрсұлу: interview-prep-nursulu.md)"),
    ("docs/portfolio/resume-draft.md", "Түйіндеме нобайы"),
-   ("docs/portfolio/SkillHub_for_Teams_esep.docx", "1-15 ЗЖ бойынша толық есеп")]),
+   ("docs/portfolio/SkillHub_for_Teams_esep.docx", "1-15 ЗЖ бойынша толық есеп"),
+   ("docs/portfolio/SkillHub_qorgau_esebi.docx", "Жобаны қорғау есебі (курс шаблоны бойынша, ГОСТ 7.32 рәсімдеуі)")]),
 ]
 
 def url(p):
